@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: KODI Skins\n"
 "Report-Msgid-Bugs-To: translations@kodi.tv\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2022-09-03 21:39+0000\n"
+"PO-Revision-Date: 2026-12-14 17:18+0000\n"
 "Last-Translator: Xean <xeanhort007@gmail.com>\n"
 "Language-Team: Catalan (Spain) <https://kodi.weblate.cloud/projects/kodi-add-ons-skins/skin-metropolis/ca_es/>\n"
 "Language: ca_es\n"
@@ -15,15 +15,15 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.14\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 msgctxt "Addon Summary"
 msgid "A Mix of Retro and Modern."
-msgstr ""
+msgstr "Una barreja de retro i modern."
 
 msgctxt "Addon Description"
 msgid "Metropolis is designed to show as much media info as possible with easy to read text and icons. All while trying to keep the skin smooth and simple to use for all family members with multiple themes and customizable menus and views. Credit to Hitcher for Alaska Revisited which was used as a base for Metropolis."
-msgstr ""
+msgstr "Metropolis està dissenyada per mostrar tanta informació dels mitjans com sigui possible amb text i icones fàcils de llegir. Tot això, intentant que l'aparença sigui fluida i senzilla d'utilitzar per a tots els membres de la família, amb diversos temes i menús i vistes personalitzables. Agraïments a Hitcher per Alaska Revisited, que es va fer servir com a base de Metropolis."
 
 msgctxt "#31001"
 msgid "View Options"
@@ -31,7 +31,7 @@ msgstr "Opcions de la vista"
 
 msgctxt "#31002"
 msgid "Home Artwork"
-msgstr ""
+msgstr "Imatges de la pantalla d'inici"
 
 msgctxt "#31004"
 msgid "Debug"
@@ -39,15 +39,15 @@ msgstr "Depuració"
 
 msgctxt "#31005"
 msgid "Enable auto scrolling for text that does not fit on-screen"
-msgstr ""
+msgstr "Habilita el desplaçament automàtic del text que no cap a la pantalla"
 
 msgctxt "#31006"
 msgid "Shorter delay before auto scrolling"
-msgstr ""
+msgstr "Retard més curt abans del desplaçament automàtic"
 
 msgctxt "#31007"
 msgid "ON"
-msgstr ""
+msgstr "ACTIVAT"
 
 msgctxt "#31009"
 msgid "Browser"
@@ -59,58 +59,58 @@ msgstr "N/D"
 
 msgctxt "#31011"
 msgid "Metropolis"
-msgstr ""
+msgstr "Metropolis"
 
 msgctxt "#31012"
 msgid "Increase Star Rating"
-msgstr ""
+msgstr "Augmenta la valoració en estrelles"
 
 msgctxt "#31013"
 msgid "Select Weather icons"
-msgstr ""
+msgstr "Selecciona les icones del temps"
 
 msgctxt "#31014"
 msgid "Select Weather fanart"
-msgstr ""
+msgstr "Selecciona el fanart del temps"
 
 msgctxt "#31015"
 msgid "Select Studio Logo icons"
-msgstr ""
+msgstr "Selecciona les icones de logotips d'estudis"
 
 msgctxt "#31016"
 msgid "Select Record Label icons"
-msgstr ""
+msgstr "Selecciona les icones de segells discogràfics"
 
 msgctxt "#31017"
 msgid "Select Language Flag icons"
-msgstr ""
+msgstr "Selecciona les icones de banderes d'idioma"
 
 msgctxt "#31018"
 msgid "Show User Rating instead of scraped Rating in Media Flag"
-msgstr ""
+msgstr "Mostra la valoració de l'usuari en lloc de l'obtinguda a l'indicador multimèdia"
 
 # empty strings from id 31019 to 31020
 msgctxt "#31021"
 msgid "Decrease Star Rating"
-msgstr ""
+msgstr "Redueix la valoració en estrelles"
 
 # empty strings from id 31022 to 31023
 msgctxt "#31024"
 msgid "Icon Home layout"
-msgstr ""
+msgstr "Disposició de la pantalla d'inici amb icones"
 
 msgctxt "#31025"
 msgid "Horizontal Text Home layout"
-msgstr ""
+msgstr "Disposició de la pantalla d'inici amb text horitzontal"
 
 # empty strings from id 31026 to 31030
 msgctxt "#31031"
 msgid "Hide Movie Watched Status"
-msgstr ""
+msgstr "Oculta l'estat de vist de les pel·lícules"
 
 msgctxt "#31032"
 msgid "Hide TV Watched Status"
-msgstr ""
+msgstr "Oculta l'estat de vist de les sèries"
 
 msgctxt "#31033"
 msgid "Hide Background Fanart"
@@ -118,19 +118,19 @@ msgstr "Amaga el fanart del fons"
 
 msgctxt "#31034"
 msgid "Enable Dynamic Weather Artwork"
-msgstr ""
+msgstr "Habilita les imatges dinàmiques del temps"
 
 msgctxt "#31035"
 msgid "Show Clean Library SubMenu items"
-msgstr ""
+msgstr "Mostra els elements del submenú «Neteja la biblioteca»"
 
 msgctxt "#31036"
 msgid "Hide Widgets until focused"
-msgstr ""
+msgstr "Oculta els ginys fins que se seleccionen"
 
 msgctxt "#31037"
 msgid "Stretch background fanart to fit into viewable area"
-msgstr ""
+msgstr "Estira el fanart del fons per ajustar-lo a l'àrea visible"
 
 msgctxt "#31054"
 msgid "Logo"
@@ -139,21 +139,21 @@ msgstr "Logotip"
 # empty string with id 31055
 msgctxt "#31056"
 msgid "Enable Video/Album Art overlay"
-msgstr ""
+msgstr "Habilita la superposició de la imatge del vídeo/àlbum"
 
 msgctxt "#31057"
 msgid "Enable Song Info text overlay"
-msgstr ""
+msgstr "Habilita la superposició del text d'informació de la cançó"
 
 # empty strings from id 31058 to 31059
 msgctxt "#31060"
 msgid "Show Recently Added Items"
-msgstr ""
+msgstr "Mostra els elements afegits recentment"
 
 # empty strings from id 31061 to 31107
 msgctxt "#31108"
 msgid "Enable Debug Mode"
-msgstr ""
+msgstr "Habilita el mode de depuració"
 
 msgctxt "#31109"
 msgid "Enable Debug Grid"
@@ -162,38 +162,38 @@ msgstr "Activa la graella de depuració"
 # empty strings from id 31110 to 31117
 msgctxt "#31118"
 msgid "Filemanager"
-msgstr ""
+msgstr "Gestor de fitxers"
 
 # empty strings from id 31119 to 31124
 msgctxt "#31125"
 msgid "Hide Video Root"
-msgstr ""
+msgstr "Oculta l'arrel de vídeo"
 
 msgctxt "#31126"
 msgid "Extra Artwork Downloader"
-msgstr ""
+msgstr "Baixador d'imatges addicionals"
 
 msgctxt "#31127"
 msgid "TvTunes Downloader"
-msgstr ""
+msgstr "Baixador de TvTunes"
 
 # empty strings from id 31128 to 31132
 msgctxt "#31133"
 msgid "Mute"
-msgstr ""
+msgstr "Silencia"
 
 # empty strings from id 31134 to 31135
 msgctxt "#31136"
 msgid "Video Info"
-msgstr ""
+msgstr "Informació del vídeo"
 
 msgctxt "#31137"
 msgid "Audio Info"
-msgstr ""
+msgstr "Informació de l'àudio"
 
 msgctxt "#31138"
 msgid "System Info"
-msgstr ""
+msgstr "Informació del sistema"
 
 msgctxt "#31139"
 msgid "Video decoder"
@@ -209,7 +209,7 @@ msgstr "Canals d'àudio"
 
 msgctxt "#31142"
 msgid "CPU used"
-msgstr ""
+msgstr "CPU utilitzada"
 
 msgctxt "#31143"
 msgid "Memory used"
@@ -218,43 +218,43 @@ msgstr "Memòria utilitzada"
 # empty strings from id 31144 to 31158
 msgctxt "#31159"
 msgid "ffx2"
-msgstr ""
+msgstr "ffx2"
 
 msgctxt "#31160"
 msgid "ffx4"
-msgstr ""
+msgstr "ffx4"
 
 msgctxt "#31161"
 msgid "ffx8"
-msgstr ""
+msgstr "ffx8"
 
 msgctxt "#31162"
 msgid "ffx16"
-msgstr ""
+msgstr "ffx16"
 
 msgctxt "#31163"
 msgid "ffx32"
-msgstr ""
+msgstr "ffx32"
 
 msgctxt "#31164"
 msgid "rwx2"
-msgstr ""
+msgstr "rwx2"
 
 msgctxt "#31165"
 msgid "rwx4"
-msgstr ""
+msgstr "rwx4"
 
 msgctxt "#31166"
 msgid "rwx8"
-msgstr ""
+msgstr "rwx8"
 
 msgctxt "#31167"
 msgid "rwx16"
-msgstr ""
+msgstr "rwx16"
 
 msgctxt "#31168"
 msgid "rwx32"
-msgstr ""
+msgstr "rwx32"
 
 msgctxt "#31183"
 msgid "Viewtype"
@@ -266,12 +266,12 @@ msgstr "Actual"
 
 msgctxt "#31208"
 msgid "Last Updated:"
-msgstr ""
+msgstr "Última actualització:"
 
 # empty string with id 31209
 msgctxt "#31210"
 msgid "Default Home layout"
-msgstr ""
+msgstr "Disposició predeterminada de la pantalla d'inici"
 
 msgctxt "#31211"
 msgid "Configure actions that can be used during playback · Configure how media content is played"
@@ -315,7 +315,7 @@ msgstr "S'està reproduint"
 # empty strings from id 31245 to 31248
 msgctxt "#31249"
 msgid "System Music Files"
-msgstr ""
+msgstr "Fitxers de música del sistema"
 
 msgctxt "#31250"
 msgid "Current Selected"
@@ -323,12 +323,12 @@ msgstr "Selecció actual"
 
 msgctxt "#31251"
 msgid "Current Playlist"
-msgstr ""
+msgstr "Llista de reproducció actual"
 
 # empty strings from id 31252 to 31269
 msgctxt "#31270"
 msgid "Enable Custom Button"
-msgstr ""
+msgstr "Habilita el botó personalitzat"
 
 msgctxt "#31271"
 msgid "Favourite"
@@ -344,15 +344,15 @@ msgstr "Element"
 
 msgctxt "#31278"
 msgid "Open Playlist"
-msgstr ""
+msgstr "Obre la llista de reproducció"
 
 msgctxt "#31279"
 msgid "Save Playlist"
-msgstr ""
+msgstr "Desa la llista de reproducció"
 
 msgctxt "#31280"
 msgid "Close Playlist"
-msgstr ""
+msgstr "Tanca la llista de reproducció"
 
 msgctxt "#31281"
 msgid "Items"
@@ -364,7 +364,7 @@ msgstr "Tapa de cartell"
 
 msgctxt "#31283"
 msgid "Poster Fixed"
-msgstr ""
+msgstr "Cartell fix"
 
 msgctxt "#31284"
 msgid "Single Image"
@@ -393,60 +393,60 @@ msgstr "Matriu d'Imatges"
 # empty strings from id 31294 to 31297
 msgctxt "#31298"
 msgid "Panel Square"
-msgstr ""
+msgstr "Plafó quadrat"
 
 msgctxt "#31299"
 msgid "Min"
-msgstr ""
+msgstr "Mín"
 
 # empty strings from id 31300 to 31312
 msgctxt "#31313"
 msgid "Movie Set"
-msgstr ""
+msgstr "Col·lecció de pel·lícules"
 
 # empty strings from id 31314 to 31318
 msgctxt "#31319"
 msgid "Default Lyrics script"
-msgstr ""
+msgstr "Script de lletres predeterminat"
 
 # empty strings from id 31320 to 31321
 msgctxt "#31322"
 msgid "Show Media Totals"
-msgstr ""
+msgstr "Mostra els totals multimèdia"
 
 msgctxt "#31323"
 msgid "Widget Background Display Order"
-msgstr ""
+msgstr "Ordre de visualització del fons dels ginys"
 
 # empty string with id 31323
 msgctxt "#31324"
 msgid "Home Options"
-msgstr ""
+msgstr "Opcions de la pantalla d'inici"
 
 msgctxt "#31325"
 msgid "Image Resources"
-msgstr ""
+msgstr "Recursos d'imatges"
 
 # empty strings from id 31326 to 31327
 msgctxt "#31328"
 msgid "Show Random Items"
-msgstr ""
+msgstr "Mostra elements aleatoris"
 
 msgctxt "#31329"
 msgid "Select item to set up:"
-msgstr ""
+msgstr "Seleccioneu l'element per configurar:"
 
 msgctxt "#31330"
 msgid "Scripts/Extras"
-msgstr ""
+msgstr "Scripts/Extres"
 
 msgctxt "#31331"
 msgid "Home Items"
-msgstr ""
+msgstr "Elements de la pantalla d'inici"
 
 msgctxt "#31332"
 msgid "Enable Extra Fanart"
-msgstr ""
+msgstr "Habilita el fanart addicional"
 
 msgctxt "#31334"
 msgid "Trailers"
@@ -458,60 +458,60 @@ msgstr "Activa el mode quiosc"
 
 msgctxt "#31337"
 msgid "Disable destructive Shutdown items"
-msgstr ""
+msgstr "Inhabilita els elements d'apagada destructius"
 
 msgctxt "#31338"
 msgid "Use simple Media Filter"
-msgstr ""
+msgstr "Utilitza el filtre multimèdia simple"
 
 # empty strings from id 31339 to 31340
 msgctxt "#31341"
 msgid "View information for your computer on such items as your network, graphics, hardware and storage space available"
-msgstr ""
+msgstr "Consulteu la informació de l'ordinador sobre aspectes com la xarxa, els gràfics, el maquinari i l'espai d'emmagatzematge disponible"
 
 msgctxt "#31342"
 msgid "Create and modify multiple user profiles for Kodi so that each member of your household can have their own video or music library"
-msgstr ""
+msgstr "Creeu i modifiqueu diversos perfils d'usuari de Kodi perquè cada membre de la llar pugui tenir la seva pròpia biblioteca de vídeo o música"
 
 msgctxt "#31343"
 msgid "Action films usually include high energy, big-budget physical stunts and chases, possibly with rescues, battles, fights, escapes, destructive crises (floods, explosions, natural disasters, fires, etc.), non-stop motion, spectacular rhythm and pacing, and adventurous, often two-dimensional 'good-guy' heroes (or recently, heroines) battling 'bad guys' - all designed for pure audience escapism."
-msgstr ""
+msgstr "Les pel·lícules d'acció solen incloure escenes de risc i persecucions físiques d'alta energia i gran pressupost, possiblement amb rescats, batalles, baralles, fugides, crisis destructives (inundacions, explosions, desastres naturals, incendis, etc.), moviment incessant, un ritme espectacular i herois aventurers (o, recentment, heroïnes), sovint bidimensionals, que fan de «bons» i lluiten contra els «dolents»; tot pensat per a la pura evasió del públic."
 
 msgctxt "#31344"
 msgid "Adventure films are usually exciting stories, with new experiences or exotic locales, very similar to or often paired with the action film genre. They can include traditional swashbucklers, serialized films, and historical spectacles, searches or expeditions for lost continents, \"jungle\" and \"desert\" epics, treasure hunts, disaster films, or searches for the unknown."
-msgstr ""
+msgstr "Les pel·lícules d'aventures solen ser històries emocionants, amb noves experiències o indrets exòtics, molt semblants al gènere d'acció o sovint combinades amb ell. Poden incloure les clàssiques pel·lícules d'espadatxins, pel·lícules en sèrie i espectacles històrics, recerques o expedicions de continents perduts, èpiques de «jungla» i de «desert», caceres de tresors, pel·lícules de desastres o recerques del que és desconegut."
 
 msgctxt "#31345"
 msgid "Action and Adventure movies are in most cases a cross over of each other. They usually have a continuous high level of energy, complicated stunts and other activities of such nature, chases, battles, disasters of all natures, explosions, historical figures, explorations, conquests, etc; and last, but not least, heroes."
-msgstr ""
+msgstr "Les pel·lícules d'acció i les d'aventures, en la majoria dels casos, es barregen entre elles. Solen tenir un nivell d'energia alt i continu, escenes de risc complicades i altres activitats d'aquesta mena, persecucions, batalles, desastres de tota mena, explosions, personatges històrics, exploracions, conquestes, etc.; i, per acabar, però no menys important, herois."
 
 msgctxt "#31346"
 msgid "This genre really began in 1970 as a sub-genre of Drama. They are films which explain human social and sexual values on a scale that only people over the age of 17 can really understand."
-msgstr ""
+msgstr "Aquest gènere va començar realment el 1970 com a subgènere del drama. Són pel·lícules que expliquen els valors socials i sexuals humans a un nivell que només les persones de més de 17 anys poden entendre de debò."
 
 msgctxt "#31347"
 msgid "Animations are not a strictly-defined genre category, but rather a film technique, noted for frame-by-frame creation. This includes claymation (use of clay objects), anime (a style of animation with its roots in Japanese comic books, usually adult-oriented sci-fi and fantasy) or CGI (computer-generated animation). Animated films are often considered kid or family-oriented films, although they may be enjoyed by all ages."
-msgstr ""
+msgstr "L'animació no és una categoria de gènere estrictament definida, sinó una tècnica cinematogràfica, coneguda per la creació fotograma a fotograma. Inclou l'animació amb plastilina (claymation), l'anime (un estil d'animació amb arrels en els còmics japonesos, normalment de ciència-ficció i fantasia per a adults) o la CGI (animació generada per ordinador). Les pel·lícules d'animació sovint es consideren pel·lícules infantils o familiars, tot i que les poden gaudir totes les edats."
 
 msgctxt "#31348"
 msgid "Anime, or Japanese animation, covers a much wider range of genres than can be found in most Western animation. There is anime for all age groups, and, while much of it fits into the same genres as any TV show or movie (comedy, romance, horror and action), there are several terms that are particular to anime."
-msgstr ""
+msgstr "L'anime, o animació japonesa, abasta una varietat de gèneres molt més àmplia que la majoria de l'animació occidental. Hi ha anime per a tots els grups d'edat i, tot i que bona part encaixa en els mateixos gèneres que qualsevol sèrie o pel·lícula (comèdia, romàntic, terror i acció), hi ha diversos termes propis de l'anime."
 
 msgctxt "#31349"
 msgid "Biographies are a sub-genre of the larger drama and epic film genres. These films depict the life of an important historical personage (or group) from the past or present era. They cross many genre types, since these films might showcase a western outlaw, a criminal, a musical composer, a religious figure, a war-time hero, an entertainer, an artist, an inventor or doctor, a politician or President, or an adventurer."
-msgstr ""
+msgstr "Les biografies són un subgènere dels gèneres cinematogràfics més amplis del drama i l'èpica. Aquestes pel·lícules representen la vida d'un personatge històric important (o d'un grup) del passat o del present. Abasten molts tipus de gèneres, ja que poden mostrar un proscrit de l'oest, un criminal, un compositor, una figura religiosa, un heroi de guerra, un artista de l'espectacle, un artista, un inventor o un metge, un polític o un president, o un aventurer."
 
 msgctxt "#31350"
 msgid "Bollywood is the informal term popularly used for the Hindi-language film industry based in Mumbai, Maharashtra, India. The term is often incorrectly used to refer to the whole of Indian cinema; it is only a part of the total Indian film industry, which includes several regional film industries sorted by language. Bollywood is the largest film producer in India and one of the largest centers of film production in the world."
-msgstr ""
+msgstr "Bollywood és el terme informal que s'utilitza popularment per a la indústria cinematogràfica en llengua hindi amb seu a Bombai, Maharashtra, Índia. Sovint s'utilitza incorrectament per referir-se a tot el cinema indi; només és una part de la indústria cinematogràfica índia, que inclou diverses indústries regionals classificades per llengua. Bollywood és el productor de pel·lícules més gran de l'Índia i un dels centres de producció cinematogràfica més grans del món."
 
 msgctxt "#31351"
 msgid "These are non-offensive, wholesome, and entertaining films (usually rated G) that do not include topics or scenes with violence, foul language and other profanity, religious issues, adult situations and so on, and are specifically designed for children 12 and under. Children's and family-oriented films may actually be suitable for all age groups, and cover a wide range of genre categories."
-msgstr ""
+msgstr "Són pel·lícules inofensives, sanes i entretingudes (normalment classificades G) que no inclouen temes ni escenes amb violència, llenguatge groller i altres obscenitats, qüestions religioses, situacions per a adults, etc., i que estan pensades específicament per a infants de 12 anys o menys. Les pel·lícules infantils i familiars poden ser adequades per a tots els grups d'edat i abasten una gran varietat de categories de gènere."
 
 msgctxt "#31352"
 msgid "This genre is comprised of theatrically released films (or TV Shows) that are entirely, or in large part, about the Christmas holiday. Films in this genre always feature important references to the holiday's symbols, such as family gatherings, trees and decorations, the Christ child, or Santa Claus."
-msgstr ""
+msgstr "Aquest gènere el formen pel·lícules estrenades als cinemes (o sèries de TV) que tracten, totalment o en gran part, de les festes de Nadal. Les pel·lícules d'aquest gènere sempre inclouen referències importants als símbols de les festes, com ara les reunions familiars, els arbres i les decoracions, el nen Jesús o el Pare Noel."
 
 msgctxt "#31353"
 msgid "Comedies are light-hearted plots consistently and deliberately designed to amuse and provoke laughter (with one-liners, jokes, etc.) by exaggerating the situation, the language, action, relationships and characters."
@@ -519,19 +519,19 @@ msgstr "Les comèdies són trames alegres dissenyades de manera deliberada per d
 
 msgctxt "#31354"
 msgid "This is a sub-genre of Musical. It includes filmed concerts by either a musical group of individual."
-msgstr ""
+msgstr "És un subgènere del musical. Inclou concerts filmats d'un grup musical o d'un solista."
 
 msgctxt "#31355"
 msgid "Crime films are developed around the sinister actions of criminals or mobsters, particularly bankrobbers, underworld figures, or ruthless hoodlums who operate outside the law, stealing and murdering their way through life. Criminal and gangster films are often categorized as film noir or detective-mystery films - because of underlying similarities between these cinematic forms."
-msgstr ""
+msgstr "Les pel·lícules de crims giren al voltant de les accions sinistres de criminals o mafiosos, especialment atracadors de bancs, figures del món del crim o malfactors despietats que actuen al marge de la llei i es guanyen la vida robant i assassinant. Les pel·lícules de criminals i de gàngsters sovint es classifiquen com a cinema negre o com a pel·lícules de detectius i misteri, per les similituds de fons entre aquestes formes cinematogràfiques."
 
 msgctxt "#31356"
 msgid "Disaster films, a sub-genre of action films, hit their peak in the decade of the 1970s. Big-budget disaster films provided all-star casts and interlocking, Grand Hotel-type stories, with suspenseful action and impending crises in locales such as aboard imperiled airliners, trains, dirigibles, sinking or wrecked ocean-liners, or in towering burning skyscrapers, crowded stadiums or earthquake zones. Often noted for their visual and special effects, but not their acting performances."
-msgstr ""
+msgstr "Les pel·lícules de desastres, un subgènere de les d'acció, van viure el seu moment àlgid a la dècada dels setanta. Les pel·lícules de desastres de gran pressupost oferien repartiments plens d'estrelles i històries entrellaçades a l'estil de Grand Hotel, amb acció plena de suspens i crisis imminents en escenaris com avions de línia en perill, trens, dirigibles, transatlàntics que s'enfonsen o naufragats, o gratacels altíssims en flames, estadis plens de gent o zones de terratrèmols. Sovint destaquen pels efectes visuals i especials, però no per les interpretacions."
 
 msgctxt "#31357"
 msgid "Strictly speaking, documentary films are non-fictional, factual works of art. Originally, the earliest documentaries were either short newsreels, instructional pictures, or travelogues (termed actualities) without any creative story-telling or staging. But they have branched out and taken many forms, and have sometimes become propagandistic and non-objective. Mockumentaries are comedic parodies of documentaries."
-msgstr ""
+msgstr "En sentit estricte, els documentals són obres d'art basades en fets i no de ficció. Al principi, els primers documentals eren noticiaris breus, pel·lícules didàctiques o documentals de viatges (anomenats «actualitats») sense cap narració ni posada en escena creativa. Però s'han diversificat i han adoptat moltes formes, i de vegades han esdevingut propagandístics i poc objectius. Els falsos documentals són paròdies còmiques dels documentals."
 
 msgctxt "#31358"
 msgid "Dramas are serious, plot-driven presentations, portraying realistic characters, settings, life situations, and stories involving intense character development and interaction. Usually, they are not focused on special-effects, comedy, or action, Dramatic films are probably the largest film genre, with many subsets."
@@ -539,45 +539,45 @@ msgstr "Els drames són presentacions serioses, basades en la trama, que represe
 
 msgctxt "#31359"
 msgid "These are non-offensive, wholesome, and entertaining films (usually rated G or PG) that do not include topics or scenes with violence, foul language and other profanity, religious issues, mature themes and so on, and are specifically designed for children 12 and under (or for family viewing). Children's and family-oriented films may actually be suitable for all age groups, and cover a wide range of genre categories."
-msgstr ""
+msgstr "Són pel·lícules inofensives, sanes i entretingudes (normalment classificades G o PG) que no inclouen temes ni escenes amb violència, llenguatge groller i altres obscenitats, qüestions religioses, temes per a adults, etc., i que estan pensades específicament per a infants de 12 anys o menys (o per veure en família). Les pel·lícules infantils i familiars poden ser adequades per a tots els grups d'edat i abasten una gran varietat de categories de gènere."
 
 msgctxt "#31360"
 msgid "Fantasy films, usually considered a sub-genre, are most likely to overlap with the film genres of science fiction and horror, although they are distinct. Fantasies take the audience to netherworld places (or another dimension) where events are unlikely to occur in real life - they transcend the bounds of human possibility and physical laws. They often have an element of magic, myth, wonder, and the extraordinary."
-msgstr ""
+msgstr "Les pel·lícules fantàstiques, normalment considerades un subgènere, són les que més sovint se solapen amb els gèneres de la ciència-ficció i el terror, tot i que en són diferents. La fantasia porta el públic a llocs d'un altre món (o a una altra dimensió) on els fets difícilment passarien a la vida real: transcendeixen els límits de les possibilitats humanes i de les lleis físiques. Sovint tenen un element de màgia, mite, meravella i allò extraordinari."
 
 msgctxt "#31361"
 msgid "Film noir (meaning 'black film') is a distinct branch of the crime/gangster sagas from the 1930s. Strictly speaking, film noir is not a genre, but rather the mood, style or tone of various American films that evolved in the 1940s. Noirs are usually black and white films with primary moods of melancholy, alienation, bleakness, disillusionment, disenchantment, pessimism, ambiguity, moral corruption, evil, guilt and paranoia. They often feature a cynical, loner hero (anti-hero) and femme fatale, in a seedy big city."
-msgstr ""
+msgstr "El film noir (literalment, «cinema negre») és una branca específica de les sagues de crims i gàngsters dels anys trenta. En sentit estricte, el film noir no és un gènere, sinó l'atmosfera, l'estil o el to de diverses pel·lícules nord-americanes que van evolucionar als anys quaranta. Les pel·lícules noir solen ser en blanc i negre i tenen com a atmosferes principals la malenconia, l'alienació, la desolació, la desil·lusió, el desencís, el pessimisme, l'ambigüitat, la corrupció moral, el mal, la culpa i la paranoia. Sovint hi apareixen un heroi cínic i solitari (antiheroi) i una femme fatale, en una gran ciutat sòrdida."
 
 msgctxt "#31362"
 msgid "A game show is a type of radio or television program in which members of the public or celebrities, sometimes as part of a team, play a game which involves answering questions or solving puzzles usually for money and/or prizes. On some shows contestants compete against other players or another team while other shows involve contestants playing alone for a good outcome or a high score."
-msgstr ""
+msgstr "Un concurs és un tipus de programa de ràdio o televisió en què membres del públic o famosos, de vegades en equip, participen en un joc que consisteix a respondre preguntes o resoldre trencaclosques, normalment per diners i/o premis. En alguns programes els concursants competeixen contra altres jugadors o un altre equip, mentre que en d'altres els concursants juguen sols per obtenir un bon resultat o una puntuació alta."
 
 # empty string with id 31363
 msgctxt "#31364"
 msgid "Contains content that is suitable only for adults. Titles in this category may include prolonged scenes of intense violence and/or graphic sexual content and nudity."
-msgstr ""
+msgstr "Conté material adequat només per a adults. Els títols d'aquesta categoria poden incloure escenes prolongades de violència intensa i/o contingut sexual explícit i nuesa."
 
 msgctxt "#31365"
 msgid "Historical epics are epic films that take place in the historical past, often focusing on people who alter the course of history. A number of historical epics, especially those made in the 1950s and 1960s, are set in ancient times, particularly in Rome, Greece, or Egypt. Historical epics typically are more grand-scale than other types of epics, featuring elaborate sets and large numbers of extras."
-msgstr ""
+msgstr "Les èpiques històriques són pel·lícules èpiques ambientades en el passat històric, sovint centrades en persones que alteren el curs de la història. Moltes èpiques històriques, especialment les fetes als anys cinquanta i seixanta, s'ambienten en l'antiguitat, sobretot a Roma, Grècia o Egipte. Les èpiques històriques solen tenir una escala més gran que altres tipus d'èpiques, amb decorats elaborats i un gran nombre d'extres."
 
 # empty string with id 31366
 msgctxt "#31367"
 msgid "Horror films are designed to frighten and to invoke our hidden worst fears, often in a terrifying, shocking finale, while captivating and entertaining us at the same time in a cathartic experience. Horror films feature a wide range of styles, from the earliest silent Nosferatu classic, to today's CGI monsters and deranged humans. They are often combined with science fiction when the menace or monster is related to a corruption of technology, or when Earth is threatened by aliens."
-msgstr ""
+msgstr "Les pel·lícules de terror estan pensades per espantar i despertar les nostres pors més profundes i amagades, sovint amb un final terrorífic i impactant, alhora que ens captiven i ens entretenen en una experiència catàrtica. Les pel·lícules de terror tenen una gran varietat d'estils, des del clàssic mut Nosferatu, un dels primers, fins als monstres de CGI i els humans trastornats d'avui dia. Sovint es combinen amb la ciència-ficció quan l'amenaça o el monstre està relacionat amb una tecnologia corrompuda o quan la Terra està amenaçada per extraterrestres."
 
 msgctxt "#31368"
 msgid "An independent film, or indie film, is a feature film that is produced mostly outside of a major film studio. The term also refers to art films which differ noticeably from most mass marketed films. Independent films are sometimes distinguishable by their content and style and the way in which the filmmakers' personal artistic vision is realized."
-msgstr ""
+msgstr "Una pel·lícula independent, o indie, és un llargmetratge produït majoritàriament fora dels grans estudis cinematogràfics. El terme també fa referència a les pel·lícules d'art i assaig, que es diferencien notablement de la majoria de pel·lícules comercials de masses. De vegades les pel·lícules independents es distingeixen pel contingut i l'estil i per la manera com es plasma la visió artística personal dels cineastes."
 
 msgctxt "#31369"
 msgid "An interview is a conversation between two people (the interviewer and the interviewee) where questions are asked by the interviewer to obtain information from the interviewee."
-msgstr ""
+msgstr "Una entrevista és una conversa entre dues persones (l'entrevistador i l'entrevistat) en què l'entrevistador fa preguntes per obtenir informació de l'entrevistat."
 
 msgctxt "#31370"
 msgid "A sub-genre of the action film, martial arts films contain numerous fights between characters, usually as the films' primary appeal and entertainment value, and often as a method of storytelling and character expression and development. Martial arts are frequently featured in training scenes and other sequences in addition to fights. Martial arts films commonly include other types of action, such as stuntwork, chases, and/or gunfights."
-msgstr ""
+msgstr "Subgènere de les pel·lícules d'acció, les pel·lícules d'arts marcials contenen nombroses baralles entre personatges, normalment com a principal atractiu i valor d'entreteniment, i sovint com a mitjà narratiu i d'expressió i desenvolupament dels personatges. Les arts marcials apareixen sovint en escenes d'entrenament i altres seqüències, a més de les baralles. Les pel·lícules d'arts marcials solen incloure altres tipus d'acció, com ara escenes de risc, persecucions i/o tirotejos."
 
 msgctxt "#31371"
 msgid "Multi-episode, fictional program of limited duration, shown on a daily or weekly schedule, usually lasting fifteen hours or less in total running time. A good television miniseries can make the small screen seem huge. These programs are the best that TV has to offer: an excuse to sink in and lose yourself in a story that isn't over in just a couple of hours. The sets, the plots, and the acting make each of these essential miniseries an exquisite television experience."
@@ -585,35 +585,35 @@ msgstr "Programa de ficció de diversos capítols, de durada limitada, que es mo
 
 msgctxt "#31372"
 msgid "Monster movie (also can be referred to as a creature feature or monster film) is a name commonly given to movies, which centre on the struggle between human beings and one or more monsters. The term is usually applied to films sometimes labelled as horror, fantasy or science fiction genre that involve fictional creatures, in most cases it is applied to films that feature more oversized monsters despite its history starting with adaptations of horror folklore and literature."
-msgstr ""
+msgstr "Pel·lícula de monstres (també anomenada creature feature) és el nom que se sol donar a les pel·lícules centrades en la lluita entre éssers humans i un o més monstres. El terme s'aplica normalment a pel·lícules de vegades etiquetades com de terror, fantasia o ciència-ficció que inclouen criatures de ficció; en la majoria dels casos s'aplica a pel·lícules amb monstres de grans dimensions, tot i que la seva història va començar amb adaptacions del folklore i la literatura de terror."
 
 msgctxt "#31373"
 msgid "Music genre films will incorporate a lot of music but it will not necessarily be the focal point of the film, thus differentiating it from a Musical."
-msgstr ""
+msgstr "Les pel·lícules de temàtica musical incorporen molta música, però aquesta no és necessàriament el centre de la pel·lícula, cosa que les diferencia d'un musical."
 
 msgctxt "#31374"
 msgid "Musical/dance films are cinematic forms that emphasize full-scale scores or song and dance routines in a significant way (usually with a musical or dance performance integrated as part of the film narrative), or they are films that are centered on combinations of music, dance, song or choreography. Major subgenres include the musical comedy or the concert film."
-msgstr ""
+msgstr "Les pel·lícules musicals o de dansa són formes cinematogràfiques que donen un pes important a les partitures completes o als números de cançó i ball (normalment amb una actuació musical o de dansa integrada a la narració), o bé pel·lícules centrades en combinacions de música, dansa, cançó o coreografia. Els principals subgèneres són la comèdia musical i la pel·lícula de concert."
 
 msgctxt "#31375"
 msgid "Mystery film is a sub-genre of the more general category of crime film. It focuses on the efforts of the detective, private investigator or amateur sleuth to solve the mysterious circumstances of a crime by means of clues, investigation, and clever deduction."
-msgstr ""
+msgstr "El cinema de misteri és un subgènere de la categoria més general del cinema de crims. Se centra en els esforços del detectiu, l'investigador privat o el detectiu aficionat per resoldre les circumstàncies misterioses d'un crim mitjançant pistes, investigació i deduccions enginyoses."
 
 msgctxt "#31376"
 msgid "A nature documentary is a documentary film about animals, plants, or other non-human living creatures, usually concentrating on film taken in their natural habitat. Such programmes are most frequently made for television, particularly for public broadcasting channels, but some are also made for the cinema."
-msgstr ""
+msgstr "Un documental de natura és una pel·lícula documental sobre animals, plantes o altres éssers vius no humans, normalment centrada en imatges filmades al seu hàbitat natural. Aquests programes es fan sobretot per a la televisió, especialment per a cadenes públiques, però també se'n fan alguns per al cinema."
 
 msgctxt "#31377"
 msgid "Television news is considered by many to be the most influential medium for journalism. For most of the American public, local and national TV newscasts are the primary news sources."
-msgstr ""
+msgstr "Molta gent considera que les notícies de televisió són el mitjà més influent del periodisme. Per a la major part del públic nord-americà, els informatius de televisió locals i nacionals són la principal font de notícies."
 
 msgctxt "#31378"
 msgid "Apocalyptic fiction is a sub-genre of science fiction that is concerned with the end of civilization due to a catastrophe such as nuclear warfare, pandemic, impact event, cybernetic revolt, Technological Singularity, Dysgenics, supernatural phenomena, Ecological disaster, resource depletion or some other general disaster. Post-apocalyptic fiction is set in a world or civilization after such a disaster."
-msgstr ""
+msgstr "La ficció apocalíptica és un subgènere de la ciència-ficció que tracta de la fi de la civilització a causa d'una catàstrofe com ara una guerra nuclear, una pandèmia, un impacte astronòmic, una revolta cibernètica, la singularitat tecnològica, la disgènia, fenòmens sobrenaturals, un desastre ecològic, l'esgotament dels recursos o qualsevol altre desastre general. La ficció postapocalíptica s'ambienta en un món o una civilització posteriors a aquest desastre."
 
 msgctxt "#31379"
 msgid "Reality television is a genre of television programming that presents purportedly unscripted dramatic or humorous situations, documents actual events, and usually features ordinary people instead of professional actors, sometimes in a contest or other situation where a prize is awarded."
-msgstr ""
+msgstr "La telerealitat és un gènere de programació televisiva que presenta situacions dramàtiques o humorístiques suposadament sense guió, documenta fets reals i normalment hi apareixen persones corrents en lloc d'actors professionals, de vegades en un concurs o una altra situació en què s'atorga un premi."
 
 # empty string with id 31380
 msgctxt "#31381"
@@ -622,52 +622,52 @@ msgstr "Un subgènere en la seva majoria, aquesta categoria comparteix algunes c
 
 msgctxt "#31382"
 msgid "Sci-fi films are often quasi-scientific, visionary and imaginative - complete with heroes, aliens, distant planets, impossible quests, improbable settings, fantastic places, great dark and shadowy villains, futuristic technology, unknown and unknowable forces, and extraordinary monsters, either created by mad scientists or by nuclear havoc. Science fiction often expresses the potential of technology to destroy humankind and easily overlaps with horror films."
-msgstr ""
+msgstr "Les pel·lícules de ciència-ficció sovint són quasi científiques, visionàries i imaginatives, amb herois, extraterrestres, planetes llunyans, missions impossibles, escenaris improbables, llocs fantàstics, grans dolents foscos i ombrívols, tecnologia futurista, forces desconegudes i incognoscibles i monstres extraordinaris, creats per científics bojos o per catàstrofes nuclears. La ciència-ficció sovint expressa el potencial de la tecnologia per destruir la humanitat i se solapa fàcilment amb les pel·lícules de terror."
 
 msgctxt "#31383"
 msgid "A short film is any film not long enough to be considered a feature film. No consensus exists as to where that boundary is drawn: the Academy of Motion Picture Arts and Sciences defines a short film as \"an original motion picture that has a running time of 40 minutes or less, including all credits\". The Internet Movie Database draws the line at 45 minutes."
-msgstr ""
+msgstr "Un curtmetratge és qualsevol pel·lícula que no és prou llarga per considerar-se un llargmetratge. No hi ha consens sobre on es troba aquest límit: l'Acadèmia de les Arts i les Ciències Cinematogràfiques defineix un curtmetratge com «una pel·lícula original amb una durada de 40 minuts o menys, inclosos tots els crèdits». La Internet Movie Database fixa el límit en 45 minuts."
 
 msgctxt "#31384"
 msgid "A soap opera, sometimes called 'soap' for short, is an ongoing, episodic work of dramatic fiction presented in serial format on television or radio. The name soap opera stems from the original dramatic serials broadcast on radio that had soap manufacturers such as Procter and Gamble, Colgate-Palmolive and Lever Brothers as sponsors and producers. These early radio series were broadcast in weekday daytime slots when most listeners would be housewives; thus the shows were aimed at and consumed by a predominantly female audience."
-msgstr ""
+msgstr "Una telenovel·la (soap opera, o simplement «soap») és una obra de ficció dramàtica episòdica i continuada que s'emet en format de serial per televisió o ràdio. El nom soap opera («òpera de sabó») prové dels primers serials dramàtics emesos per ràdio, que tenien fabricants de sabó com Procter and Gamble, Colgate-Palmolive i Lever Brothers com a patrocinadors i productors. Aquestes primeres sèries radiofòniques s'emetien en franges diürnes entre setmana, quan la majoria dels oients eren mestresses de casa; per això els programes anaven adreçats a un públic predominantment femení, que era qui els consumia."
 
 # empty string with id 31385
 msgctxt "#31386"
 msgid "Films that have a sports setting (football or baseball stadium, arena, or the Olympics, etc.), event (the 'big game,' 'fight,' 'race,' or 'competition'), and/or athlete (boxer, racer, surfer, etc.) that are central and predominant in the story. Sports films may be fictional or non-fictional; and they are a hybrid sub-genre category, although they are often dramas or comedy films, and occasionally documentaries or biopics."
-msgstr ""
+msgstr "Pel·lícules amb un escenari esportiu (un estadi de futbol o de beisbol, un pavelló, els Jocs Olímpics, etc.), un esdeveniment (el «gran partit», el «combat», la «cursa» o la «competició») i/o un esportista (boxador, pilot, surfista, etc.) que són centrals i predominants en la història. Les pel·lícules d'esports poden ser de ficció o no; són una categoria de subgènere híbrida, tot i que sovint són drames o comèdies i, de vegades, documentals o biografies."
 
 msgctxt "#31387"
 msgid "The spy film genre deals with the subject of fictional espionage, either in a realistic way (such as the adaptations of John Le Carré) or as a basis for fantasy (such as James Bond). Many novels in the spy fiction genre have been adapted as films, including works by John Buchan, John Le Carré, Ian Fleming and Len Deighton. It is a significant aspect of British cinema, with leading British directors such as Alfred Hitchcock and Carol Reed making notable contributions and many films set in the British Secret Service."
-msgstr ""
+msgstr "El gènere de pel·lícules d'espies tracta l'espionatge de ficció, ja sigui de manera realista (com les adaptacions de John Le Carré) o com a base per a la fantasia (com James Bond). Moltes novel·les del gènere d'espionatge s'han adaptat al cinema, entre les quals obres de John Buchan, John Le Carré, Ian Fleming i Len Deighton. És un aspecte important del cinema britànic, amb directors britànics destacats com Alfred Hitchcock i Carol Reed que hi han fet contribucions notables i moltes pel·lícules ambientades en el Servei Secret Britànic."
 
 msgctxt "#31388"
 msgid "A play is a form of literature written by a playwright, usually consisting of scripted dialogue between characters, intended for theatrical performance rather than just reading. There are rare dramatists, notably George Bernard Shaw, who have had little preference whether their plays were performed or read. The term \"play\" can refer to both the written works of playwrights and to their complete theatrical performance."
-msgstr ""
+msgstr "Una obra de teatre és una forma de literatura escrita per un dramaturg, que normalment consisteix en diàlegs escrits entre personatges, pensada per a la representació teatral més que no pas per a la simple lectura. Hi ha pocs dramaturgs, com George Bernard Shaw, a qui ha importat poc que les seves obres es representessin o es llegissin. El terme «obra» pot fer referència tant al text escrit dels dramaturgs com a la seva representació teatral completa."
 
 msgctxt "#31389"
 msgid "Stand-up comedy is a comedic art form. Usually, a comedian performs in front of a live audience, speaking directly to them. Their performances are sometimes filmed for later release via DVD, the internet, and television. The performer is commonly known as a comic, stand-up comic, stand-up comedian or simply a stand-up."
-msgstr ""
+msgstr "La comèdia en viu (stand-up) és una forma d'art còmic. Normalment, un humorista actua davant d'un públic en directe i s'hi adreça directament. De vegades les actuacions es graven per publicar-les més endavant en DVD, a internet o a la televisió. L'intèrpret se sol anomenar humorista, còmic de stand-up o simplement stand-up."
 
 msgctxt "#31390"
 msgid "A superhero film, or Comic Book film, is an action, fantasy or science fiction film that is focused on the actions of one or more superheroes, individuals who usually possess superhuman abilities relative to a normal person and are dedicated to protecting the public. These films are almost always action-oriented, and the first film of a particular character often includes a focus on the origin of the special powers including the first fight against the character's most famous archenemy or supervillain."
-msgstr ""
+msgstr "Una pel·lícula de superherois, o de còmic, és una pel·lícula d'acció, fantasia o ciència-ficció centrada en les accions d'un o més superherois, individus que normalment tenen habilitats sobrehumanes en comparació amb una persona normal i que es dediquen a protegir la gent. Aquestes pel·lícules gairebé sempre estan orientades a l'acció, i la primera pel·lícula d'un personatge concret sovint se centra en l'origen dels seus poders especials, inclosa la primera lluita contra el seu enemic més famós o supervilà."
 
 msgctxt "#31391"
 msgid "Supernatural films, a sub-genre category, may be combined with other genres, including comedy, sci-fi, fantasy or horror. They have themes including gods or goddesses, ghosts, apparitions, spirits, miracles, and other similar ideas or depictions of extraordinary phenomena."
-msgstr ""
+msgstr "Les pel·lícules sobrenaturals, una categoria de subgènere, es poden combinar amb altres gèneres, com la comèdia, la ciència-ficció, la fantasia o el terror. Tracten temes com déus o deesses, fantasmes, aparicions, esperits, miracles i altres idees semblants o representacions de fenòmens extraordinaris."
 
 msgctxt "#31392"
 msgid "A talk show (American and Australian English) or chat show (British) is a television or radio program where one person (or group of people) discuss various topics put forth by a talk show host. Sometimes, talk shows feature a panel of guests, usually consisting of a group of people who are learned or who have great experience in relation to whatever issue is being discussed on the show for that episode. Other times, a single guest discusses their work or area of expertise with a host or co-hosts."
-msgstr ""
+msgstr "Un programa de tertúlia (talk show en anglès americà i australià o chat show en britànic) és un programa de televisió o ràdio en què una persona (o un grup de persones) parla de diversos temes proposats per un presentador. De vegades, els programes de tertúlia tenen un grup de convidats, normalment format per persones instruïdes o amb molta experiència en el tema que es tracta al programa d'aquell episodi. Altres vegades, un únic convidat parla de la seva feina o àmbit d'especialització amb un presentador o copresentadors."
 
 msgctxt "#31393"
 msgid "Thrillers (or Suspense films) are often hybrids with other genres - there are action-thrillers, crime-caper thrillers, western-thrillers, film-noir thrillers, even romantic comedy-thrillers. Another closely-related genre is the horror film genre. They are types of films known to promote intense excitement, suspense, a high level of anticipation, ultra-heightened expectation, uncertainty, anxiety, and nerve-wracking tension. Spy films may be considered a type of thriller/suspense film."
-msgstr ""
+msgstr "Els thrillers (o pel·lícules de suspens) sovint són híbrids amb altres gèneres: hi ha thrillers d'acció, thrillers de robatoris, thrillers de l'oest, thrillers de cinema negre i fins i tot comèdies romàntiques de suspens. Un altre gènere estretament relacionat és el de terror. Són tipus de pel·lícules conegudes per provocar una emoció intensa, suspens, un alt nivell d'expectació, una expectativa extrema, incertesa, ansietat i una tensió que posa els nervis a flor de pell. Les pel·lícules d'espies es poden considerar un tipus de thriller o pel·lícula de suspens."
 
 msgctxt "#31394"
 msgid "War films are a film genre concerned with warfare, usually about naval, air or land battles, sometimes focusing instead on prisoners of war, covert operations, military training or other related subjects. At times war films focus on daily military or civilian life in wartime without depicting battles. Their stories may be fiction, based on history, docudrama, biographical, or even alternate history fiction."
-msgstr ""
+msgstr "Les pel·lícules bèl·liques són un gènere cinematogràfic que tracta la guerra, normalment batalles navals, aèries o terrestres, tot i que de vegades se centren en presoners de guerra, operacions encobertes, instrucció militar o altres temes relacionats. De vegades les pel·lícules bèl·liques se centren en la vida quotidiana militar o civil en temps de guerra sense mostrar batalles. Les històries poden ser de ficció, basades en la història, docudrames, biogràfiques o fins i tot d'història alternativa."
 
 msgctxt "#31395"
 msgid "Westerns are the major defining genre of the American film industry - a eulogy to the early days of the expansive American frontier. They are one of the oldest, most enduring genres with very recognizable plots, elements, and characters (six-guns, horses, dusty towns and trails, cowboys, Indians, etc.). Over time, westerns have been re-defined, re-invented and expanded, dismissed, re-discovered, and spoofed."
@@ -675,27 +675,27 @@ msgstr "Els westerns són el principal gènere que defineix la indústria cinema
 
 msgctxt "#31396"
 msgid "Wrestling is a martial art that uses grappling type techniques such as clinch fighting, throws and takedowns, joint locks, pins and other grappling holds. A wrestling bout is a physical competition, between two (occasionally more) competitors or sparring partners, who attempt to gain and maintain a superior position. There are a wide range of styles with varying rules with both traditional historic and modern styles."
-msgstr ""
+msgstr "La lluita és un art marcial que utilitza tècniques de lluita cos a cos com ara el clinch, les projeccions i els enderrocaments, les claus articulars, les immobilitzacions i altres preses. Un combat de lluita és una competició física entre dos (de vegades més) competidors o companys d'entrenament que intenten aconseguir i mantenir una posició superior. Hi ha una gran varietat d'estils amb regles diferents, tant tradicionals i històrics com moderns."
 
 msgctxt "#31397"
 msgid "Epics include costume dramas, historical dramas, war films, medieval romps, or 'period pictures' that often cover a large expanse of time set against a vast, panoramic backdrop. Epics often share elements of the elaborate adventure films genre. Epics take an historical or imagined event, mythic, legendary, or heroic figure, and add an extravagant setting and lavish costumes, accompanied by grandeur and spectacle, dramatic scope, high production values, and a sweeping musical score."
-msgstr ""
+msgstr "Les èpiques inclouen drames de vestuari, drames històrics, pel·lícules bèl·liques, aventures medievals o «pel·lícules d'època» que sovint abasten un llarg període de temps sobre un fons ampli i panoràmic. Les èpiques sovint comparteixen elements del gènere de les pel·lícules d'aventures elaborades. Prenen un fet històric o imaginari, o una figura mítica, llegendària o heroica, i hi afegeixen un escenari extravagant i un vestuari luxós, acompanyats de grandiositat i espectacle, abast dramàtic, valors de producció elevats i una banda sonora grandiloqüent."
 
 msgctxt "#31398"
 msgid "Films that have no synchronized soundtrack and no spoken dialogue, until the dawn of the talkies in the late 1920s. Films without dialogue featured titles for dialogue segments, and often were accompanied by live music."
-msgstr ""
+msgstr "Pel·lícules sense banda sonora sincronitzada ni diàlegs parlats, fins a l'arribada del cinema sonor a finals dels anys vint. Les pel·lícules sense diàlegs incloïen rètols per als fragments de diàleg i sovint anaven acompanyades de música en directe."
 
 msgctxt "#31399"
 msgid "Lighter Background Fanart diffuse overlay"
-msgstr ""
+msgstr "Superposició difusa més clara del fanart del fons"
 
 msgctxt "#31400"
 msgid "Hide Current Temperature and Weather Conditions"
-msgstr ""
+msgstr "Oculta la temperatura i les condicions meteorològiques actuals"
 
 msgctxt "#31401"
 msgid "Hide Clock"
-msgstr ""
+msgstr "Oculta el rellotge"
 
 msgctxt "#31402"
 msgid "Use Plot Summary in other views"
@@ -703,23 +703,23 @@ msgstr "Utilitzeu Resum de trama en altres vistes"
 
 msgctxt "#31403"
 msgid "Hide Media Flags"
-msgstr ""
+msgstr "Oculta els indicadors multimèdia"
 
 msgctxt "#31404"
 msgid "Hide Rating and Studio Flags"
-msgstr ""
+msgstr "Oculta els indicadors de classificació i d'estudi"
 
 msgctxt "#31405"
 msgid "Hide Movie Taglines"
-msgstr ""
+msgstr "Oculta els lemes de les pel·lícules"
 
 msgctxt "#31406"
 msgid "Fanart Views: Classic Frame"
-msgstr ""
+msgstr "Vistes de fanart: marc clàssic"
 
 msgctxt "#31407"
 msgid "*Press UP for full cast and photos*"
-msgstr ""
+msgstr "*Premeu AMUNT per veure el repartiment complet i les fotos*"
 
 msgctxt "#31408"
 msgid "Cinema Experience"
@@ -727,19 +727,19 @@ msgstr "Cinema experiència"
 
 msgctxt "#31409"
 msgid "Finish"
-msgstr ""
+msgstr "Finalitza"
 
 msgctxt "#31410"
 msgid "Prefer Landscape to Fanart (except background)"
-msgstr ""
+msgstr "Prefereix l'apaïsat al fanart (excepte al fons)"
 
 msgctxt "#31411"
 msgid "*Press DOWN to exit*"
-msgstr ""
+msgstr "*Premeu AVALL per sortir*"
 
 msgctxt "#31412"
 msgid "*Press UP to select a profile*"
-msgstr ""
+msgstr "*Premeu AMUNT per seleccionar un perfil*"
 
 msgctxt "#31413"
 msgid "Local subtitle available"
@@ -747,23 +747,23 @@ msgstr "Subtítol local disponible"
 
 msgctxt "#31414"
 msgid "Gallery"
-msgstr ""
+msgstr "Galeria"
 
 msgctxt "#31415"
 msgid "Square"
-msgstr ""
+msgstr "Quadrat"
 
 msgctxt "#31416"
 msgid "Tall Genre"
-msgstr ""
+msgstr "Gènere (vertical)"
 
 msgctxt "#31417"
 msgid "*help text*"
-msgstr ""
+msgstr "*text d'ajuda*"
 
 msgctxt "#31418"
 msgid "Hide all"
-msgstr ""
+msgstr "Oculta-ho tot"
 
 msgctxt "#31419"
 msgid "Music Settings"
@@ -775,11 +775,11 @@ msgstr "Ajusts de vídeo"
 
 msgctxt "#31421"
 msgid "Video OSD: Show ClearArt/Logo"
-msgstr ""
+msgstr "OSD de vídeo: mostra el ClearArt/logotip"
 
 msgctxt "#31422"
 msgid "Logo View: Show only one item at a time"
-msgstr ""
+msgstr "Vista de logotips: mostra només un element alhora"
 
 msgctxt "#31423"
 msgid "Author"
@@ -787,15 +787,15 @@ msgstr "Autor"
 
 msgctxt "#31424"
 msgid "Poster & Fanart"
-msgstr ""
+msgstr "Cartell i fanart"
 
 msgctxt "#31425"
 msgid "Video OSD: Show Thumbnail"
-msgstr ""
+msgstr "OSD de vídeo: mostra la miniatura"
 
 msgctxt "#31426"
 msgid "TV Show Next Aired Date display"
-msgstr ""
+msgstr "Mostra la data de la següent emissió de les sèries"
 
 msgctxt "#31427"
 msgid "Next Episode"
@@ -807,39 +807,39 @@ msgstr "Guía TV"
 
 msgctxt "#31429"
 msgid "Display Path in Info Dialog instead of Rating"
-msgstr ""
+msgstr "Mostra el camí al diàleg d'informació en lloc de la valoració"
 
 msgctxt "#31430"
 msgid "Poster Wrap Large"
-msgstr ""
+msgstr "Cartell envoltant gran"
 
 msgctxt "#31431"
 msgid "Click to reset Metropolis to defaults"
-msgstr ""
+msgstr "Feu clic per restablir els valors predeterminats de Metropolis"
 
 msgctxt "#31432"
 msgid "Visualization Background: Ken Burns effect"
-msgstr ""
+msgstr "Fons de la visualització: efecte Ken Burns"
 
 msgctxt "#31433"
 msgid "Visualization Background: Fanart"
-msgstr ""
+msgstr "Fons de la visualització: fanart"
 
 msgctxt "#31434"
 msgid "Visualization Background: Extra Fanart"
-msgstr ""
+msgstr "Fons de la visualització: fanart addicional"
 
 msgctxt "#31435"
 msgid "Visualization Background: Artist Slideshow"
-msgstr ""
+msgstr "Fons de la visualització: Artist Slideshow"
 
 msgctxt "#31436"
 msgid "Use Slim Seekbar"
-msgstr ""
+msgstr "Utilitza la barra de cerca estreta"
 
 msgctxt "#31437"
 msgid "Enable TV Tunes script"
-msgstr ""
+msgstr "Habilita l'script TV Tunes"
 
 msgctxt "#31438"
 msgid "Recent"
@@ -847,11 +847,11 @@ msgstr "Recent"
 
 msgctxt "#31439"
 msgid "Banner & Poster"
-msgstr ""
+msgstr "Bàner i cartell"
 
 msgctxt "#31440"
 msgid "View Types"
-msgstr ""
+msgstr "Tipus de vista"
 
 msgctxt "#31441"
 msgid "Hide"
@@ -859,11 +859,11 @@ msgstr "Amaga"
 
 msgctxt "#31442"
 msgid "Banner & Fanart"
-msgstr ""
+msgstr "Bàner i fanart"
 
 msgctxt "#31443"
 msgid "Pseudo TV"
-msgstr ""
+msgstr "Pseudo TV"
 
 msgctxt "#31444"
 msgid "Auto Login"
@@ -871,7 +871,7 @@ msgstr "Inicia la sessió automàticament"
 
 msgctxt "#31445"
 msgid "Picture Settings"
-msgstr ""
+msgstr "Opcions d'imatge"
 
 msgctxt "#31446"
 msgid "Fullscreen"
@@ -879,7 +879,7 @@ msgstr "Pantalla completa"
 
 msgctxt "#31447"
 msgid "Use Realistic Weather Icons"
-msgstr ""
+msgstr "Utilitza icones meteorològiques realistes"
 
 msgctxt "#31448"
 msgid "Show Plot only in Info dialog"
@@ -887,11 +887,11 @@ msgstr "Mostra la trama només al diàleg d'informació"
 
 msgctxt "#31449"
 msgid "Show Recommended Items"
-msgstr ""
+msgstr "Mostra els elements recomanats"
 
 msgctxt "#31450"
 msgid " - changing the options below requires a restart -"
-msgstr ""
+msgstr " - si canvieu les opcions següents, caldrà reiniciar -"
 
 msgctxt "#31451"
 msgid "Recommended"
@@ -899,23 +899,23 @@ msgstr "Recomanat"
 
 msgctxt "#31452"
 msgid "Visualization: Use Slim Info Overlay"
-msgstr ""
+msgstr "Visualització: utilitza la superposició d'informació estreta"
 
 msgctxt "#31453"
 msgid "Show Date instead of Day of Week"
-msgstr ""
+msgstr "Mostra la data en lloc del dia de la setmana"
 
 msgctxt "#31454"
 msgid "Visualization: Show player position and time in Info Overlay"
-msgstr ""
+msgstr "Visualització: mostra la posició i el temps del reproductor a la superposició d'informació"
 
 msgctxt "#31455"
 msgid "Visualization: Hide Clock and Temp in Info Overlay"
-msgstr ""
+msgstr "Visualització: oculta el rellotge i la temperatura a la superposició d'informació"
 
 msgctxt "#31456"
 msgid "- Override default link"
-msgstr ""
+msgstr "- Substitueix l'enllaç predeterminat"
 
 msgctxt "#31457"
 msgid "Shortcuts"
@@ -923,11 +923,11 @@ msgstr "Dreceres"
 
 msgctxt "#31458"
 msgid "Set Timer"
-msgstr ""
+msgstr "Estableix un temporitzador"
 
 msgctxt "#31459"
 msgid "Cancel Timer"
-msgstr ""
+msgstr "Cancel·la el temporitzador"
 
 msgctxt "#31460"
 msgid "Games"
@@ -935,15 +935,15 @@ msgstr "Jocs"
 
 msgctxt "#31461"
 msgid "Games Tall"
-msgstr ""
+msgstr "Jocs (vertical)"
 
 msgctxt "#31462"
 msgid "Games Square"
-msgstr ""
+msgstr "Jocs (quadrat)"
 
 msgctxt "#31463"
 msgid "Games Wide"
-msgstr ""
+msgstr "Jocs (ample)"
 
 msgctxt "#31464"
 msgid "Show Plot in Fullscreen Info"
@@ -955,11 +955,11 @@ msgstr "Neteja la biblioteca"
 
 msgctxt "#31466"
 msgid "Foreign is not technically a genre, but likely includes films with dialog in a tongue not native to the viewer."
-msgstr ""
+msgstr "Estranger no és tècnicament un gènere, però probablement inclou pel·lícules amb diàlegs en una llengua que no és la de l'espectador."
 
 msgctxt "#31467"
 msgid "Holiday is a very broad genre, encompassing films that center around a certain holiday, such as Christmas, Halloween, Easter, etc."
-msgstr ""
+msgstr "Festius és un gènere molt ampli, que inclou pel·lícules centrades en una festivitat concreta, com ara Nadal, Halloween, Setmana Santa, etc."
 
 msgctxt "#31468"
 msgid "Services"
@@ -971,7 +971,7 @@ msgstr "Aparença"
 
 msgctxt "#31470"
 msgid "Prefer ClearLogo to ClearArt"
-msgstr ""
+msgstr "Prefereix el ClearLogo al ClearArt"
 
 msgctxt "#31471"
 msgid "Show Status"
@@ -983,47 +983,47 @@ msgstr "Finalitzat"
 
 msgctxt "#31473"
 msgid "unmixed"
-msgstr ""
+msgstr "sense barrejar"
 
 msgctxt "#31474"
 msgid "Use one button to toggle subtitles"
-msgstr ""
+msgstr "Utilitza un sol botó per activar o desactivar els subtítols"
 
 msgctxt "#31475"
 msgid "Default OSD button"
-msgstr ""
+msgstr "Botó predeterminat de l'OSD"
 
 msgctxt "#31476"
 msgid "OSD: Fade away when paused"
-msgstr ""
+msgstr "OSD: esvaïment en pausa"
 
 msgctxt "#31477"
 msgid "- Fade delay"
-msgstr ""
+msgstr "- Retard de l'esvaïment"
 
 msgctxt "#31478"
 msgid "Hide default submenu items"
-msgstr ""
+msgstr "Oculta els elements predeterminats del submenú"
 
 msgctxt "#31479"
 msgid "Poster Fixed Large"
-msgstr ""
+msgstr "Cartell fix gran"
 
 msgctxt "#31480"
 msgid "Show IMDb Ranking Media Flag"
-msgstr ""
+msgstr "Mostra l'indicador del rànquing d'IMDb"
 
 msgctxt "#31481"
 msgid "Show Votes instead of Top250 always"
-msgstr ""
+msgstr "Mostra sempre els vots en lloc dels 250 millors"
 
 msgctxt "#31482"
 msgid "Install"
-msgstr ""
+msgstr "Instal·la"
 
 msgctxt "#31483"
 msgid "Banner View: Number of rows"
-msgstr ""
+msgstr "Vista de bàners: nombre de files"
 
 msgctxt "#31484"
 msgid "Order"
@@ -1033,7 +1033,7 @@ msgstr "Ordre"
 # PVR Resources
 msgctxt "#31600"
 msgid "Enable Live TV (PVR) support"
-msgstr ""
+msgstr "Habilita la compatibilitat amb la TV en directe (PVR)"
 
 msgctxt "#31601"
 msgid "Live TV"
@@ -1041,7 +1041,7 @@ msgstr "TV en directe"
 
 msgctxt "#31602"
 msgid "Live Radio"
-msgstr ""
+msgstr "Ràdio en directe"
 
 msgctxt "#31605"
 msgid "Add Group"
@@ -1057,7 +1057,7 @@ msgstr "Elimina el grup"
 
 msgctxt "#31608"
 msgid "Hidden Channels"
-msgstr ""
+msgstr "Canals ocults"
 
 msgctxt "#31610"
 msgid "Scheduled Time"
@@ -1065,16 +1065,16 @@ msgstr "Horari programat"
 
 msgctxt "#31611"
 msgid "PVR Status"
-msgstr ""
+msgstr "Estat del PVR"
 
 # empty strings from id 31612 to 31699
 msgctxt "#31700"
 msgid "7 Day Forecast"
-msgstr ""
+msgstr "Predicció a 7 dies"
 
 msgctxt "#31701"
 msgid "12 Hour Forecast"
-msgstr ""
+msgstr "Predicció a 12 hores"
 
 msgctxt "#31702"
 msgid "36 Hour Forecast"
@@ -1090,7 +1090,7 @@ msgstr "Núvols"
 
 msgctxt "#31705"
 msgid "Average"
-msgstr ""
+msgstr "Mitjana"
 
 msgctxt "#31706"
 msgid "Maximum"
@@ -1098,7 +1098,7 @@ msgstr "Màxima"
 
 msgctxt "#31707"
 msgid "Minimum"
-msgstr ""
+msgstr "Mínima"
 
 msgctxt "#31708"
 msgid "Moon Phase"
@@ -1110,23 +1110,23 @@ msgstr "Precipitació"
 
 msgctxt "#31710"
 msgid "Use extended weather"
-msgstr ""
+msgstr "Utilitza la informació meteorològica ampliada"
 
 msgctxt "#31711"
 msgid "Show weather forecast on home screen"
-msgstr ""
+msgstr "Mostra la predicció del temps a la pantalla d'inici"
 
 msgctxt "#31712"
 msgid "Crop Thumbnails in Music Video Gallery View"
-msgstr ""
+msgstr "Retalla les miniatures a la vista de galeria de vídeos musicals"
 
 msgctxt "#31713"
 msgid "Custom Home Shortcut"
-msgstr ""
+msgstr "Drecera personalitzada de la pantalla d'inici"
 
 msgctxt "#31714"
 msgid "Label and Shortcut"
-msgstr ""
+msgstr "Etiqueta i drecera"
 
 msgctxt "#31715"
 msgid "Icon"
@@ -1134,7 +1134,7 @@ msgstr "Icona"
 
 msgctxt "#31716"
 msgid "Wallpaper"
-msgstr ""
+msgstr "Fons de pantalla"
 
 msgctxt "#31717"
 msgid "Precip"
@@ -1142,64 +1142,64 @@ msgstr "Precipitació"
 
 msgctxt "#31718"
 msgid "Home Furniture"
-msgstr ""
+msgstr "Decoració de la pantalla d'inici"
 
 msgctxt "#31719"
 msgid "Reset Home Furniture to defaults"
-msgstr ""
+msgstr "Restableix la decoració de la pantalla d'inici als valors predeterminats"
 
 msgctxt "#31720"
 msgid "Remove the shortcut.  This cannot be undone."
-msgstr ""
+msgstr "Elimina la drecera. Aquesta acció no es pot desfer."
 
 msgctxt "#31721"
 msgid "Move the shortcut up in vertical views or left in horizontal views.  In horizontal views the third menu item is in the center."
-msgstr ""
+msgstr "Mou la drecera amunt a les vistes verticals o a l'esquerra a les horitzontals. A les vistes horitzontals, el tercer element del menú és al centre."
 
 msgctxt "#31722"
 msgid "Move the shortcut down in vertical views or right in horizontal views.  In horizontal views the third menu item is in the center."
-msgstr ""
+msgstr "Mou la drecera avall a les vistes verticals o a la dreta a les horitzontals. A les vistes horitzontals, el tercer element del menú és al centre."
 
 msgctxt "#31723"
 msgid "Set action for the shortcut.  Choose from various preset selections.  For more control, you may manually enter a Custom action below."
-msgstr ""
+msgstr "Estableix l'acció de la drecera. Trieu entre diverses opcions predefinides. Per a més control, podeu introduir manualment una acció personalitzada a continuació."
 
 msgctxt "#31724"
 msgid "Set background image for the shortcut."
-msgstr ""
+msgstr "Estableix la imatge de fons de la drecera."
 
 msgctxt "#31725"
 msgid "Set label for the shortcut.  This is usually set automatically when selecting the shortcut, but it can be manually modified if you wish."
-msgstr ""
+msgstr "Estableix l'etiqueta de la drecera. Normalment s'estableix automàticament en seleccionar la drecera, però la podeu modificar manualment si voleu."
 
 msgctxt "#31726"
 msgid "Select widget for the shortcut.  Widgets are built-in info scripts that perform various tasks or display useful menus. Some widgets have been set by default but can be changed or removed."
-msgstr ""
+msgstr "Selecciona el giny de la drecera. Els ginys són scripts d'informació integrats que fan diverses tasques o mostren menús útils. Alguns ginys ja estan establerts per defecte, però es poden canviar o eliminar."
 
 msgctxt "#31727"
 msgid "Set a custom action for the shortcut.  This is used to override or edit the action taken by the shortcut."
-msgstr ""
+msgstr "Estableix una acció personalitzada per a la drecera.  Serveix per substituir o editar l'acció que executa la drecera."
 
 msgctxt "#31728"
 msgid "Customize submenu for the shortcut.  Submenus can be populated with custom commands, shortcuts, and/or favorites.  The submenu editor will look and operate almost exactly like the main menu editor."
-msgstr ""
+msgstr "Personalitza el submenú de la drecera.  Els submenús es poden omplir amb ordres personalitzades, dreceres o preferits.  L'editor de submenús té un aspecte i un funcionament gairebé idèntics als de l'editor del menú principal."
 
 msgctxt "#31729"
 msgid "Close this window.  All changes made in the shortcut editor take effect instantly."
-msgstr ""
+msgstr "Tanca aquesta finestra.  Tots els canvis fets a l'editor de dreceres s'apliquen a l'instant."
 
 msgctxt "#31730"
 msgid "Create a new shortcut at the bottom of the list."
-msgstr ""
+msgstr "Crea una drecera nova al final de la llista."
 
 msgctxt "#31731"
 msgid "Reset ALL shortcuts back to default.  This will revert any changes to the main menu or submenus and cannot be undone."
-msgstr ""
+msgstr "Restableix TOTES les dreceres als valors predeterminats.  Es revertiran tots els canvis del menú principal o dels submenús i no es podrà desfer."
 
 msgctxt "#31732"
 msgid "Are you sure you really want to remove the Settings shortcut?"
-msgstr ""
+msgstr "Esteu segur que voleu suprimir la drecera «Opcions»?"
 
 msgctxt "#31733"
 msgid "Enable or Disable the shortcut.  This will leave the menu item in this settings menu but hide it on the real main menu if disabled."
-msgstr ""
+msgstr "Habilita o inhabilita la drecera.  Si està inhabilitada, l'element es manté en aquest menú d'opcions però s'oculta al menú principal real."

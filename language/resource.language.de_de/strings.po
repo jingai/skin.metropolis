@@ -7,15 +7,15 @@ msgstr ""
 "Project-Id-Version: KODI Skins\n"
 "Report-Msgid-Bugs-To: translations@kodi.tv\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2022-05-18 22:14+0000\n"
-"Last-Translator: Kai Sommerfeld <kai.sommerfeld@gmx.com>\n"
+"PO-Revision-Date: 2026-12-19 11:18+0000\n"
+"Last-Translator: enterthedragon <julian@hotmail.de>\n"
 "Language-Team: German <https://kodi.weblate.cloud/projects/kodi-add-ons-skins/skin-metropolis/de_de/>\n"
 "Language: de_de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.12.2\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 msgctxt "Addon Summary"
 msgid "A Mix of Retro and Modern."
@@ -395,7 +395,7 @@ msgstr "Zeige Medien-Zusammenfassung"
 
 msgctxt "#31323"
 msgid "Widget Background Display Order"
-msgstr ""
+msgstr "Anzeigereihenfolge für Widget-Hintergrund"
 
 msgctxt "#31324"
 msgid "Home Options"
@@ -451,47 +451,47 @@ msgstr "Erstellen und Ändern mehrerer Benutzerprofile für Kodi, so dass jeder 
 
 msgctxt "#31343"
 msgid "Action films usually include high energy, big-budget physical stunts and chases, possibly with rescues, battles, fights, escapes, destructive crises (floods, explosions, natural disasters, fires, etc.), non-stop motion, spectacular rhythm and pacing, and adventurous, often two-dimensional 'good-guy' heroes (or recently, heroines) battling 'bad guys' - all designed for pure audience escapism."
-msgstr ""
+msgstr "Actionfilme enthalten in der Regel viel Tempo, aufwendige physische Stunts und Verfolgungsjagden, teils mit Rettungsaktionen, Schlachten, Kämpfen, Fluchten, verheerenden Krisen (Überschwemmungen, Explosionen, Naturkatastrophen, Bränden usw.), ununterbrochener Bewegung, spektakulärem Rhythmus und abenteuerlichen, oft zweidimensionalen Helden (oder in jüngerer Zeit Heldinnen), die gegen Bösewichte antreten – alles ausgelegt auf reinen Eskapismus für das Publikum."
 
 msgctxt "#31344"
 msgid "Adventure films are usually exciting stories, with new experiences or exotic locales, very similar to or often paired with the action film genre. They can include traditional swashbucklers, serialized films, and historical spectacles, searches or expeditions for lost continents, \"jungle\" and \"desert\" epics, treasure hunts, disaster films, or searches for the unknown."
-msgstr ""
+msgstr "Abenteuerfilme sind meist spannende Geschichten mit neuen Erfahrungen oder exotischen Schauplätzen, dem Actiongenre sehr ähnlich oder oft mit ihm kombiniert. Dazu zählen klassische Mantel-und-Degen-Filme, Fortsetzungsfilme und historische Spektakel, Suchen oder Expeditionen nach verlorenen Kontinenten, Dschungel- und Wüstenspektakel, Schatzsuchen, Katastrophenfilme oder die Suche nach dem Unbekannten."
 
 msgctxt "#31345"
 msgid "Action and Adventure movies are in most cases a cross over of each other. They usually have a continuous high level of energy, complicated stunts and other activities of such nature, chases, battles, disasters of all natures, explosions, historical figures, explorations, conquests, etc; and last, but not least, heroes."
-msgstr ""
+msgstr "Action- und Abenteuerfilme gehen in den meisten Fällen ineinander über. Sie bieten meist ein anhaltend hohes Tempo, komplizierte Stunts und ähnliche Aktionen, Verfolgungsjagden, Schlachten, Katastrophen aller Art, Explosionen, historische Persönlichkeiten, Entdeckungsreisen, Eroberungen usw. – und nicht zuletzt Helden."
 
 msgctxt "#31346"
 msgid "This genre really began in 1970 as a sub-genre of Drama. They are films which explain human social and sexual values on a scale that only people over the age of 17 can really understand."
-msgstr ""
+msgstr "Dieses Genre entstand im Wesentlichen 1970 als Subgenre des Dramas. Es umfasst Filme, die menschliche soziale und sexuelle Werte in einer Tiefe beleuchten, die erst Menschen ab 17 Jahren wirklich erfassen können."
 
 msgctxt "#31347"
 msgid "Animations are not a strictly-defined genre category, but rather a film technique, noted for frame-by-frame creation. This includes claymation (use of clay objects), anime (a style of animation with its roots in Japanese comic books, usually adult-oriented sci-fi and fantasy) or CGI (computer-generated animation). Animated films are often considered kid or family-oriented films, although they may be enjoyed by all ages."
-msgstr ""
+msgstr "Animationen sind keine streng abgegrenzte Genrekategorie, sondern vielmehr eine Filmtechnik, die für ihre Einzelbild-Erstellung bekannt ist. Dazu gehören Knetanimation (Claymation), Anime (ein Animationsstil mit Wurzeln in japanischen Comics, meist im Bereich Science-Fiction und Fantasy für Erwachsene) oder CGI (computergenerierte Animation). Animationsfilme gelten oft als Kinder- oder Familienfilme, können aber von allen Altersgruppen genossen werden."
 
 msgctxt "#31348"
 msgid "Anime, or Japanese animation, covers a much wider range of genres than can be found in most Western animation. There is anime for all age groups, and, while much of it fits into the same genres as any TV show or movie (comedy, romance, horror and action), there are several terms that are particular to anime."
-msgstr ""
+msgstr "Anime bzw. japanische Animation deckt ein deutlich breiteres Spektrum an Genres ab als die meisten westlichen Animationen. Es gibt Anime für alle Altersgruppen, und während vieles in dieselben Genres wie andere Serien oder Filme passt (Komödie, Romantik, Horror und Action), gibt es zahlreiche Begriffe, die speziell für Anime typisch sind."
 
 msgctxt "#31349"
 msgid "Biographies are a sub-genre of the larger drama and epic film genres. These films depict the life of an important historical personage (or group) from the past or present era. They cross many genre types, since these films might showcase a western outlaw, a criminal, a musical composer, a religious figure, a war-time hero, an entertainer, an artist, an inventor or doctor, a politician or President, or an adventurer."
-msgstr ""
+msgstr "Biografien sind ein Subgenre der übergeordneten Drama- und Monumentalfilm-Genres. Diese Filme schildern das Leben einer bedeutenden historischen Persönlichkeit (oder Gruppe) aus Vergangenheit oder Gegenwart. Sie überschneiden sich mit vielen Genres, da sie etwa einen Gesetzlosen im Wilden Westen, einen Kriminellen, einen Komponisten, eine religiöse Figur, einen Kriegshelden, einen Entertainer, einen Künstler, einen Erfinder oder Arzt, einen Politiker oder Präsidenten oder einen Abenteurer porträtieren können."
 
 msgctxt "#31350"
 msgid "Bollywood is the informal term popularly used for the Hindi-language film industry based in Mumbai, Maharashtra, India. The term is often incorrectly used to refer to the whole of Indian cinema; it is only a part of the total Indian film industry, which includes several regional film industries sorted by language. Bollywood is the largest film producer in India and one of the largest centers of film production in the world."
-msgstr ""
+msgstr "Bollywood ist die umgangssprachliche Bezeichnung für die hindisprachige Filmindustrie mit Sitz in Mumbai im indischen Bundesstaat Maharashtra. Der Begriff wird oft fälschlicherweise für das gesamte indische Kino verwendet; er bezeichnet jedoch nur einen Teil der gesamten indischen Filmindustrie, die mehrere nach Sprachen unterteilte regionale Filmindustrien umfasst. Bollywood ist der größte Filmproduzent Indiens und eines der größten Filmproduktionszentren der Welt."
 
 msgctxt "#31351"
 msgid "These are non-offensive, wholesome, and entertaining films (usually rated G) that do not include topics or scenes with violence, foul language and other profanity, religious issues, adult situations and so on, and are specifically designed for children 12 and under. Children's and family-oriented films may actually be suitable for all age groups, and cover a wide range of genre categories."
-msgstr ""
+msgstr "Dies sind unanstößige, unbedenkliche und unterhaltsame Filme (meist mit Freigabe ohne Altersbeschränkung), die keine Gewalt, derbe Sprache oder Obszönitäten, religiöse Konflikte, erwachsene Themen usw. enthalten und speziell für Kinder bis 12 Jahre gedacht sind. Kinder- und Familienfilme können jedoch für alle Altersgruppen geeignet sein und viele Genres abdecken."
 
 msgctxt "#31352"
 msgid "This genre is comprised of theatrically released films (or TV Shows) that are entirely, or in large part, about the Christmas holiday. Films in this genre always feature important references to the holiday's symbols, such as family gatherings, trees and decorations, the Christ child, or Santa Claus."
-msgstr ""
+msgstr "Dieses Genre umfasst Kinofilme (oder Serien), die ganz oder größtenteils vom Weihnachtsfest handeln. Filme dieses Genres enthalten stets deutliche Bezüge auf weihnachtliche Symbole wie Familienfeiern, Weihnachtsbäume und Schmuck, das Christkind oder den Weihnachtsmann."
 
 msgctxt "#31353"
 msgid "Comedies are light-hearted plots consistently and deliberately designed to amuse and provoke laughter (with one-liners, jokes, etc.) by exaggerating the situation, the language, action, relationships and characters."
-msgstr ""
+msgstr "Komödien bieten unbeschwerte Handlungen, die gezielt auf Unterhaltung und Lacher (mit Pointen, Witzen usw.) angelegt sind, indem Situationen, Sprache, Aktionen, Beziehungen und Figuren zugespitzt und überzeichnet werden."
 
 msgctxt "#31354"
 msgid "This is a sub-genre of Musical. It includes filmed concerts by either a musical group of individual."
@@ -499,35 +499,35 @@ msgstr "Dies ist ein Untergenre von Musical. Es umfasst aufgenommene Konzerte, e
 
 msgctxt "#31355"
 msgid "Crime films are developed around the sinister actions of criminals or mobsters, particularly bankrobbers, underworld figures, or ruthless hoodlums who operate outside the law, stealing and murdering their way through life. Criminal and gangster films are often categorized as film noir or detective-mystery films - because of underlying similarities between these cinematic forms."
-msgstr ""
+msgstr "Kriminalfilme drehen sich um die Machenschaften von Kriminellen oder Gangstern – insbesondere Bankräubern, Figuren aus der Unterwelt oder skrupellosen Schlägern –, die außerhalb des Gesetzes agieren und sich stehlender- und mordenderweise durchschlagen. Kriminal- und Gangsterfilme werden aufgrund verwandter Stilmittel oft dem Film noir oder dem Detektiv-/Mystery-Genre zugeordnet."
 
 msgctxt "#31356"
 msgid "Disaster films, a sub-genre of action films, hit their peak in the decade of the 1970s. Big-budget disaster films provided all-star casts and interlocking, Grand Hotel-type stories, with suspenseful action and impending crises in locales such as aboard imperiled airliners, trains, dirigibles, sinking or wrecked ocean-liners, or in towering burning skyscrapers, crowded stadiums or earthquake zones. Often noted for their visual and special effects, but not their acting performances."
-msgstr ""
+msgstr "Katastrophenfilme, ein Subgenre des Actionfilms, erreichten in den 1970er-Jahren ihren Höhepunkt. Großproduktionen boten Starbesetzungen und miteinander verknüpfte Ensemblestorys mit spannender Action und drohenden Krisen – etwa an Bord gefährdeter Flugzeuge, Züge, Luftschiffe, sinkender oder havarierter Ozeandampfer oder in brennenden Wolkenkratzern, vollen Stadien und Erdbebengebieten. Sie sind oft für ihre visuellen und Spezialeffekte bekannt, weniger für schauspielerische Glanzleistungen."
 
 msgctxt "#31357"
 msgid "Strictly speaking, documentary films are non-fictional, factual works of art. Originally, the earliest documentaries were either short newsreels, instructional pictures, or travelogues (termed actualities) without any creative story-telling or staging. But they have branched out and taken many forms, and have sometimes become propagandistic and non-objective. Mockumentaries are comedic parodies of documentaries."
-msgstr ""
+msgstr "Streng genommen sind Dokumentarfilme nicht-fiktionale, auf Tatsachen beruhende Werke. Ursprünglich waren die frühesten Dokumentationen kurze Wochenschauen, Lehrfilme oder Reiseberichte ohne kreative Erzählstruktur oder Inszenierung. Inzwischen haben sie viele Formen angenommen und sind mitunter propagandistisch oder wenig objektiv. Mockumentaries sind komödiantische Parodien auf Dokumentarfilme."
 
 msgctxt "#31358"
 msgid "Dramas are serious, plot-driven presentations, portraying realistic characters, settings, life situations, and stories involving intense character development and interaction. Usually, they are not focused on special-effects, comedy, or action, Dramatic films are probably the largest film genre, with many subsets."
-msgstr ""
+msgstr "Dramen sind ernsthafte, handlungsgetriebene Erzählungen, die realistische Figuren, Schauplätze und Lebenslagen darstellen und auf intensiver Charakterentwicklung sowie zwischenmenschlichem Zusammenspiel aufbauen. Meist stehen weder Spezialeffekte noch Komik oder Action im Vordergrund. Dramen sind wohl das größte Filmgenre mit zahlreichen Unterformen."
 
 msgctxt "#31359"
 msgid "These are non-offensive, wholesome, and entertaining films (usually rated G or PG) that do not include topics or scenes with violence, foul language and other profanity, religious issues, mature themes and so on, and are specifically designed for children 12 and under (or for family viewing). Children's and family-oriented films may actually be suitable for all age groups, and cover a wide range of genre categories."
-msgstr ""
+msgstr "Dies sind unanstößige, unbedenkliche und unterhaltsame Filme (meist mit niedriger Altersfreigabe), die keine Gewalt, derbe Sprache oder Obszönitäten, religiöse Konflikte, erwachsene Themen usw. enthalten und speziell für Kinder bis 12 Jahre oder für den gemeinsamen Familienabend gedacht sind. Kinder- und Familienfilme können jedoch für alle Altersgruppen passen und decken viele verschiedene Genres ab."
 
 msgctxt "#31360"
 msgid "Fantasy films, usually considered a sub-genre, are most likely to overlap with the film genres of science fiction and horror, although they are distinct. Fantasies take the audience to netherworld places (or another dimension) where events are unlikely to occur in real life - they transcend the bounds of human possibility and physical laws. They often have an element of magic, myth, wonder, and the extraordinary."
-msgstr ""
+msgstr "Fantasyfilme – meist als eigenes Genre oder Subgenre betrachtet – überschneiden sich häufig mit Science-Fiction und Horror, bleiben aber eigenständig. Fantasy entführt das Publikum in andere Welten oder Dimensionen, in denen Ereignisse jenseits menschlicher Möglichkeiten und Naturgesetze stattfinden. Häufig spielen Magie, Mythos, Staunen und das Außergewöhnliche eine Rolle."
 
 msgctxt "#31361"
 msgid "Film noir (meaning 'black film') is a distinct branch of the crime/gangster sagas from the 1930s. Strictly speaking, film noir is not a genre, but rather the mood, style or tone of various American films that evolved in the 1940s. Noirs are usually black and white films with primary moods of melancholy, alienation, bleakness, disillusionment, disenchantment, pessimism, ambiguity, moral corruption, evil, guilt and paranoia. They often feature a cynical, loner hero (anti-hero) and femme fatale, in a seedy big city."
-msgstr ""
+msgstr "Film noir (französisch für „schwarzer Film“) ist eine markante Strömung im Umfeld der Kriminal- und Gangstergeschichten ab den 1930er-Jahren. Streng genommen ist Film noir kein eigenes Genre, sondern vielmehr die Stimmung, der Stil oder Tonfall amerikanischer Filme, der sich in den 1940er-Jahren ausprägte. Noir-Filme sind meist Schwarz-Weiß-Filme, geprägt von Melancholie, Entfremdung, Düsterkeit, Desillusionierung, Pessimismus, moralischer Korruption, Schuld und Paranoia. Häufig stehen ein zynischer Einzelgänger (Antiheld) und eine Femme fatale in einer schäbigen Großstadt im Zentrum."
 
 msgctxt "#31362"
 msgid "A game show is a type of radio or television program in which members of the public or celebrities, sometimes as part of a team, play a game which involves answering questions or solving puzzles usually for money and/or prizes. On some shows contestants compete against other players or another team while other shows involve contestants playing alone for a good outcome or a high score."
-msgstr ""
+msgstr "Eine Spielshow (Game-Show) ist eine Radio- oder Fernsehsendung, in der Zuschauer oder Prominente – teils im Team – ein Spiel spielen, bei dem Fragen beantwortet oder Rätsel gelöst werden, meist um Geld und/oder Preise. In manchen Formaten treten Kandidaten gegeneinander oder gegen andere Teams an, in anderen spielen sie allein um ein gutes Ergebnis oder einen Highscore."
 
 msgctxt "#31364"
 msgid "Contains content that is suitable only for adults. Titles in this category may include prolonged scenes of intense violence and/or graphic sexual content and nudity."
@@ -535,11 +535,11 @@ msgstr "Enthält Inhalte, die nur für Erwachsene geeignet sind. Titel dieser Ka
 
 msgctxt "#31365"
 msgid "Historical epics are epic films that take place in the historical past, often focusing on people who alter the course of history. A number of historical epics, especially those made in the 1950s and 1960s, are set in ancient times, particularly in Rome, Greece, or Egypt. Historical epics typically are more grand-scale than other types of epics, featuring elaborate sets and large numbers of extras."
-msgstr ""
+msgstr "Historienepen sind Monumentalfilme, die in der historischen Vergangenheit spielen und oft Menschen in den Mittelpunkt stellen, die den Lauf der Geschichte verändern. Viele Historienepen, besonders aus den 1950er- und 1960er-Jahren, sind in der Antike angesiedelt – vor allem in Rom, Griechenland oder Ägypten. Sie sind meist noch großangelegter als andere Epen und bieten aufwendige Kulissen sowie zahlreiche Statisten."
 
 msgctxt "#31367"
 msgid "Horror films are designed to frighten and to invoke our hidden worst fears, often in a terrifying, shocking finale, while captivating and entertaining us at the same time in a cathartic experience. Horror films feature a wide range of styles, from the earliest silent Nosferatu classic, to today's CGI monsters and deranged humans. They are often combined with science fiction when the menace or monster is related to a corruption of technology, or when Earth is threatened by aliens."
-msgstr ""
+msgstr "Horrorfilme sollen erschrecken und verborgene Ängste wecken – oft in einem schockierenden Finale –, während sie zugleich fesseln und unterhalten. Das Genre reicht von frühen Stummfilmklassikern wie „Nosferatu“ bis hin zu modernen CGI-Monstern und wahnsinnigen Menschen. Häufig verbindet es sich mit Science-Fiction, wenn eine Bedrohung durch Technologie entsteht oder Außerirdische die Erde angreifen."
 
 msgctxt "#31368"
 msgid "An independent film, or indie film, is a feature film that is produced mostly outside of a major film studio. The term also refers to art films which differ noticeably from most mass marketed films. Independent films are sometimes distinguishable by their content and style and the way in which the filmmakers' personal artistic vision is realized."
@@ -547,115 +547,115 @@ msgstr "Ein unabhängiger Film oder Indie-Film ist ein Spielfilm, der meist auß
 
 msgctxt "#31369"
 msgid "An interview is a conversation between two people (the interviewer and the interviewee) where questions are asked by the interviewer to obtain information from the interviewee."
-msgstr ""
+msgstr "Ein Interview ist ein Gespräch zwischen zwei Personen (dem Fragenden und dem Befragten), bei dem Fragen gestellt werden, um Informationen oder Aussagen zu gewinnen."
 
 msgctxt "#31370"
 msgid "A sub-genre of the action film, martial arts films contain numerous fights between characters, usually as the films' primary appeal and entertainment value, and often as a method of storytelling and character expression and development. Martial arts are frequently featured in training scenes and other sequences in addition to fights. Martial arts films commonly include other types of action, such as stuntwork, chases, and/or gunfights."
-msgstr ""
+msgstr "Als Subgenre des Actionfilms bieten Martial-Arts-Filme zahlreiche Kämpfe zwischen Figuren – meist als Hauptanziehungspunkt und oft als Mittel der Erzählung sowie Charakterzeichnung. Neben Kämpfen gehören häufig auch Trainingsszenen dazu sowie weitere Actionelemente wie Stunts, Verfolgungsjagden und Schießereien."
 
 msgctxt "#31371"
 msgid "Multi-episode, fictional program of limited duration, shown on a daily or weekly schedule, usually lasting fifteen hours or less in total running time. A good television miniseries can make the small screen seem huge. These programs are the best that TV has to offer: an excuse to sink in and lose yourself in a story that isn't over in just a couple of hours. The sets, the plots, and the acting make each of these essential miniseries an exquisite television experience."
-msgstr ""
+msgstr "Eine fiktionale Mehrteiler-Reihe mit begrenzter Folgenzahl, die täglich oder wöchentlich ausgestrahlt wird und meist eine Gesamtlaufzeit von höchstens fünfzehn Stunden hat. Eine gute Fernseh-Miniserie lässt den Bildschirm groß wirken und erlaubt es, tief in eine Geschichte einzutauchen, die nicht schon nach zwei Stunden endet."
 
 msgctxt "#31372"
 msgid "Monster movie (also can be referred to as a creature feature or monster film) is a name commonly given to movies, which centre on the struggle between human beings and one or more monsters. The term is usually applied to films sometimes labelled as horror, fantasy or science fiction genre that involve fictional creatures, in most cases it is applied to films that feature more oversized monsters despite its history starting with adaptations of horror folklore and literature."
-msgstr ""
+msgstr "Ein Monsterfilm (auch Kreaturenfilm genannt) ist ein Film, in dessen Mittelpunkt der Kampf zwischen Menschen und einem oder mehreren Monstern steht. Der Begriff wird meist für Filme aus den Bereichen Horror, Fantasy oder Science-Fiction mit fiktiven Wesen verwendet – oft für überdimensionale Monster, auch wenn das Genre historisch stark aus Horror-Folklore und -Literatur schöpft."
 
 msgctxt "#31373"
 msgid "Music genre films will incorporate a lot of music but it will not necessarily be the focal point of the film, thus differentiating it from a Musical."
-msgstr ""
+msgstr "Musikfilme enthalten viel Musik, stellen sie aber nicht zwingend als zentrales Erzählelement in den Vordergrund – darin unterscheiden sie sich vom Musical."
 
 msgctxt "#31374"
 msgid "Musical/dance films are cinematic forms that emphasize full-scale scores or song and dance routines in a significant way (usually with a musical or dance performance integrated as part of the film narrative), or they are films that are centered on combinations of music, dance, song or choreography. Major subgenres include the musical comedy or the concert film."
-msgstr ""
+msgstr "Musik- und Tanzfilme legen besonderes Gewicht auf umfassende Musiknummern oder Gesangs- und Tanzeinlagen als festen Bestandteil der Handlung oder stellen Musik, Tanz, Gesang und Choreografie in den Mittelpunkt. Wichtige Unterformen sind die Musical-Komödie und der Konzertfilm."
 
 msgctxt "#31375"
 msgid "Mystery film is a sub-genre of the more general category of crime film. It focuses on the efforts of the detective, private investigator or amateur sleuth to solve the mysterious circumstances of a crime by means of clues, investigation, and clever deduction."
-msgstr ""
+msgstr "Der Mysteryfilm ist ein Subgenre des Kriminalfilms. Im Mittelpunkt stehen Detektive, Privatpersonen oder Hobbyermittler, die rätselhafte Umstände eines Verbrechens mithilfe von Hinweisen, Ermittlungen und logischer Schlussfolgerung aufklären."
 
 msgctxt "#31376"
 msgid "A nature documentary is a documentary film about animals, plants, or other non-human living creatures, usually concentrating on film taken in their natural habitat. Such programmes are most frequently made for television, particularly for public broadcasting channels, but some are also made for the cinema."
-msgstr ""
+msgstr "Eine Naturdokumentation ist ein Dokumentarfilm über Tiere, Pflanzen oder andere nicht-menschliche Lebewesen, meist mit Aufnahmen aus ihrem natürlichen Lebensraum. Solche Produktionen entstehen häufig für das Fernsehen – besonders für öffentlich-rechtliche Sender –, teils aber auch für das Kino."
 
 msgctxt "#31377"
 msgid "Television news is considered by many to be the most influential medium for journalism. For most of the American public, local and national TV newscasts are the primary news sources."
-msgstr ""
+msgstr "Fernsehnachrichten gelten vielen als besonders einflussreiches Medium des Journalismus. Für einen Großteil des Publikums sind lokale und nationale Nachrichtensendungen eine wichtige Informationsquelle."
 
 msgctxt "#31378"
 msgid "Apocalyptic fiction is a sub-genre of science fiction that is concerned with the end of civilization due to a catastrophe such as nuclear warfare, pandemic, impact event, cybernetic revolt, Technological Singularity, Dysgenics, supernatural phenomena, Ecological disaster, resource depletion or some other general disaster. Post-apocalyptic fiction is set in a world or civilization after such a disaster."
-msgstr ""
+msgstr "Apokalyptische Fiktion ist ein Subgenre der Science-Fiction, das sich mit dem Untergang der Zivilisation durch Katastrophen wie Atomkrieg, Pandemie, Einschläge, Maschinenaufstände, technologische Singularität, Umweltkatastrophen oder Rohstoffmangel befasst. Postapokalyptische Geschichten spielen in einer Welt oder Gesellschaft nach einer solchen Katastrophe."
 
 msgctxt "#31379"
 msgid "Reality television is a genre of television programming that presents purportedly unscripted dramatic or humorous situations, documents actual events, and usually features ordinary people instead of professional actors, sometimes in a contest or other situation where a prize is awarded."
-msgstr ""
+msgstr "Reality-TV ist ein Fernsehgenre, das vermeintlich ungeskriptete dramatische oder humorvolle Situationen zeigt, reale Ereignisse begleitet und meist Alltagsmenschen statt professioneller Schauspieler einsetzt – teils in Wettbewerben um Preise."
 
 msgctxt "#31381"
 msgid "A sub-genre for the most part, this category shares some features with romantic dramas, romantic comedies, and sexual/erotic films. These are love stories, or affairs of the heart that center on passion, emotion, and the romantic, affectionate involvement of the main characters (usually a leading man and lady), and the journey that their love takes through courtship or marriage. Romance films make the love story the main plot focus."
-msgstr ""
+msgstr "Meist als Subgenre betrachtet, teilt diese Kategorie Merkmale mit Liebesdramen, romantischen Komödien und erotischen Filmen. Es sind Liebesgeschichten rund um Leidenschaft, Emotionen und die romantische Bindung der Hauptfiguren sowie den Weg ihrer Beziehung. Im Liebesfilm steht die Liebesgeschichte im Mittelpunkt der Handlung."
 
 msgctxt "#31382"
 msgid "Sci-fi films are often quasi-scientific, visionary and imaginative - complete with heroes, aliens, distant planets, impossible quests, improbable settings, fantastic places, great dark and shadowy villains, futuristic technology, unknown and unknowable forces, and extraordinary monsters, either created by mad scientists or by nuclear havoc. Science fiction often expresses the potential of technology to destroy humankind and easily overlaps with horror films."
-msgstr ""
+msgstr "Science-Fiction-Filme sind oft visionär und fantasievoll – mit Helden, Außerirdischen, fernen Planeten, außergewöhnlichen Schauplätzen, Widersachern, Zukunftstechnologie und unheimlichen Kreaturen. Häufig thematisieren sie auch die zerstörerischen Risiken von Technologie und überschneiden sich leicht mit dem Horrorfilm."
 
 msgctxt "#31383"
 msgid "A short film is any film not long enough to be considered a feature film. No consensus exists as to where that boundary is drawn: the Academy of Motion Picture Arts and Sciences defines a short film as \"an original motion picture that has a running time of 40 minutes or less, including all credits\". The Internet Movie Database draws the line at 45 minutes."
-msgstr ""
+msgstr "Ein Kurzfilm ist ein Film, der nicht lang genug ist, um als Spielfilm zu gelten. Wo genau die Grenze liegt, ist nicht einheitlich geregelt: Die Academy of Motion Picture Arts and Sciences definiert einen Kurzfilm als Filmwerk mit einer Laufzeit von höchstens 40 Minuten inklusive Abspann, während die Internet Movie Database die Grenze bei 45 Minuten ansetzt."
 
 msgctxt "#31384"
 msgid "A soap opera, sometimes called 'soap' for short, is an ongoing, episodic work of dramatic fiction presented in serial format on television or radio. The name soap opera stems from the original dramatic serials broadcast on radio that had soap manufacturers such as Procter and Gamble, Colgate-Palmolive and Lever Brothers as sponsors and producers. These early radio series were broadcast in weekday daytime slots when most listeners would be housewives; thus the shows were aimed at and consumed by a predominantly female audience."
-msgstr ""
+msgstr "Eine Seifenoper (englisch Soap Opera, kurz Soap) ist eine fortlaufende, episodische dramatische Erzählung im Serienformat für Fernsehen oder Radio. Der Begriff stammt von frühen Radio-Serien, die von Waschmittel- und Seifenherstellern wie Procter & Gamble, Colgate-Palmolive und Lever Brothers gesponsert und produziert wurden und werktags tagsüber liefen."
 
 msgctxt "#31386"
 msgid "Films that have a sports setting (football or baseball stadium, arena, or the Olympics, etc.), event (the 'big game,' 'fight,' 'race,' or 'competition'), and/or athlete (boxer, racer, surfer, etc.) that are central and predominant in the story. Sports films may be fictional or non-fictional; and they are a hybrid sub-genre category, although they are often dramas or comedy films, and occasionally documentaries or biopics."
-msgstr ""
+msgstr "Filme, in denen ein sportlicher Schauplatz (Stadion, Arena, Olympische Spiele usw.), ein Sportereignis (Spiel, Kampf, Rennen, Wettkampf) und/oder Sportlerinnen und Sportler im Zentrum der Handlung stehen. Sportfilme können fiktional oder dokumentarisch sein und verbinden oft Elemente aus Drama, Komödie, Dokumentation oder Biografie."
 
 msgctxt "#31387"
 msgid "The spy film genre deals with the subject of fictional espionage, either in a realistic way (such as the adaptations of John Le Carré) or as a basis for fantasy (such as James Bond). Many novels in the spy fiction genre have been adapted as films, including works by John Buchan, John Le Carré, Ian Fleming and Len Deighton. It is a significant aspect of British cinema, with leading British directors such as Alfred Hitchcock and Carol Reed making notable contributions and many films set in the British Secret Service."
-msgstr ""
+msgstr "Das Spionagefilm-Genre behandelt fiktive Spionage – entweder realistisch (wie in Verfilmungen von John le Carré) oder als Grundlage für Abenteuerfantasie (wie bei James Bond). Zahlreiche Spionageromane – unter anderem von John Buchan, John le Carré, Ian Fleming und Len Deighton – wurden verfilmt. Es ist ein wichtiger Bestandteil des britischen Kinos mit Regisseuren wie Alfred Hitchcock und Carol Reed sowie vielen Stoffen rund um den britischen Geheimdienst."
 
 msgctxt "#31388"
 msgid "A play is a form of literature written by a playwright, usually consisting of scripted dialogue between characters, intended for theatrical performance rather than just reading. There are rare dramatists, notably George Bernard Shaw, who have had little preference whether their plays were performed or read. The term \"play\" can refer to both the written works of playwrights and to their complete theatrical performance."
-msgstr ""
+msgstr "Ein Theaterstück ist ein von einem Dramatiker verfasstes Werk, das meist aus Dialogen zwischen Figuren besteht und für die Aufführung auf der Bühne gedacht ist. Der Begriff bezeichnet sowohl den geschriebenen Text als auch dessen szenische Aufführung."
 
 msgctxt "#31389"
 msgid "Stand-up comedy is a comedic art form. Usually, a comedian performs in front of a live audience, speaking directly to them. Their performances are sometimes filmed for later release via DVD, the internet, and television. The performer is commonly known as a comic, stand-up comic, stand-up comedian or simply a stand-up."
-msgstr ""
+msgstr "Stand-up-Comedy ist eine Form der Bühnenkomik. Meist tritt ein Comedian vor einem Live-Publikum auf und spricht die Zuschauer direkt an. Solche Auftritte werden häufig für Fernsehen, Streaming oder DVD aufgezeichnet."
 
 msgctxt "#31390"
 msgid "A superhero film, or Comic Book film, is an action, fantasy or science fiction film that is focused on the actions of one or more superheroes, individuals who usually possess superhuman abilities relative to a normal person and are dedicated to protecting the public. These films are almost always action-oriented, and the first film of a particular character often includes a focus on the origin of the special powers including the first fight against the character's most famous archenemy or supervillain."
-msgstr ""
+msgstr "Ein Superhelden- oder Comicfilm ist ein Action-, Fantasy- oder Science-Fiction-Film, in dem eine oder mehrere Figuren mit übermenschlichen Fähigkeiten im Mittelpunkt stehen, die andere schützen. Solche Filme sind fast immer actionreich, und der Auftaktfilm einer Figur erzählt oft von der Herkunft ihrer Kräfte sowie dem ersten Duell mit einem Erzfeind."
 
 msgctxt "#31391"
 msgid "Supernatural films, a sub-genre category, may be combined with other genres, including comedy, sci-fi, fantasy or horror. They have themes including gods or goddesses, ghosts, apparitions, spirits, miracles, and other similar ideas or depictions of extraordinary phenomena."
-msgstr ""
+msgstr "Übernatürliche Filme lassen sich mit Genres wie Komödie, Science-Fiction, Fantasy oder Horror verbinden. Typische Motive sind Götter, Geister, Erscheinungen, Wunder und andere außergewöhnliche Phänomene."
 
 msgctxt "#31392"
 msgid "A talk show (American and Australian English) or chat show (British) is a television or radio program where one person (or group of people) discuss various topics put forth by a talk show host. Sometimes, talk shows feature a panel of guests, usually consisting of a group of people who are learned or who have great experience in relation to whatever issue is being discussed on the show for that episode. Other times, a single guest discusses their work or area of expertise with a host or co-hosts."
-msgstr ""
+msgstr "Eine Talkshow ist eine Fernseh- oder Radiosendung, in der eine Moderation mit einem oder mehreren Gästen verschiedene Themen bespricht – mal in einer Gästerunde mit Fachwissen oder Erfahrung, mal im Gespräch mit einem einzelnen Gast über dessen Arbeit oder Fachgebiet."
 
 msgctxt "#31393"
 msgid "Thrillers (or Suspense films) are often hybrids with other genres - there are action-thrillers, crime-caper thrillers, western-thrillers, film-noir thrillers, even romantic comedy-thrillers. Another closely-related genre is the horror film genre. They are types of films known to promote intense excitement, suspense, a high level of anticipation, ultra-heightened expectation, uncertainty, anxiety, and nerve-wracking tension. Spy films may be considered a type of thriller/suspense film."
-msgstr ""
+msgstr "Thriller sind oft Mischformen mit anderen Genres – etwa Action-, Krimi-, Western- oder Film-noir-Thriller – und stehen dem Horrorfilm nahe. Sie erzeugen gezielt Spannung, Erwartung, Ungewissheit und Nervenkitzel; auch Spionagefilme zählen häufig dazu."
 
 msgctxt "#31394"
 msgid "War films are a film genre concerned with warfare, usually about naval, air or land battles, sometimes focusing instead on prisoners of war, covert operations, military training or other related subjects. At times war films focus on daily military or civilian life in wartime without depicting battles. Their stories may be fiction, based on history, docudrama, biographical, or even alternate history fiction."
-msgstr ""
+msgstr "Kriegsfilme behandeln kriegerische Konflikte – meist See-, Luft- oder Landschlachten, teils aber auch Kriegsgefangenschaft, verdeckte Einsätze, Ausbildung oder den militärischen und zivilen Alltag in Kriegszeiten ohne Kampfszenen. Sie können fiktional, historisch, dokumentarisch, biografisch oder alternativgeschichtlich angelegt sein."
 
 msgctxt "#31395"
 msgid "Westerns are the major defining genre of the American film industry - a eulogy to the early days of the expansive American frontier. They are one of the oldest, most enduring genres with very recognizable plots, elements, and characters (six-guns, horses, dusty towns and trails, cowboys, Indians, etc.). Over time, westerns have been re-defined, re-invented and expanded, dismissed, re-discovered, and spoofed."
-msgstr ""
+msgstr "Western gehören zu den traditionsreichsten Genres des amerikanischen Kinos und greifen Motive rund um die Pionierzeit an der amerikanischen Grenze auf – mit charakteristischen Schauplätzen, Requisiten und Figuren wie Cowboys, Pferden, Revolvern und staubigen Städten. Im Laufe der Zeit wurden sie immer wieder neu interpretiert, variiert oder parodiert."
 
 msgctxt "#31396"
 msgid "Wrestling is a martial art that uses grappling type techniques such as clinch fighting, throws and takedowns, joint locks, pins and other grappling holds. A wrestling bout is a physical competition, between two (occasionally more) competitors or sparring partners, who attempt to gain and maintain a superior position. There are a wide range of styles with varying rules with both traditional historic and modern styles."
-msgstr ""
+msgstr "Wrestling bzw. Ringen ist eine Kampfsportart mit Grifftechniken wie Clinch, Würfen, Zu-Boden-Bringen und Haltegriffen. Ein Kampf ist ein körperlicher Wettkampf zwischen zwei oder mehr Teilnehmenden um eine vorteilhafte Position, mit vielfältigen historischen und modernen Regelwerken."
 
 msgctxt "#31397"
 msgid "Epics include costume dramas, historical dramas, war films, medieval romps, or 'period pictures' that often cover a large expanse of time set against a vast, panoramic backdrop. Epics often share elements of the elaborate adventure films genre. Epics take an historical or imagined event, mythic, legendary, or heroic figure, and add an extravagant setting and lavish costumes, accompanied by grandeur and spectacle, dramatic scope, high production values, and a sweeping musical score."
-msgstr ""
+msgstr "Monumentalfilme (Epen) umfassen Kostüm- und Historiendramen, Kriegsfilme oder Mittelalterstoffe mit weiten Zeiträumen und opulenten Schauplätzen. Sie verbinden häufig Elemente des Abenteuerfilms und inszenieren historische oder mythologische Stoffe mit aufwendigen Kulissen, prächtigen Kostümen, großer Dramatik und ausladender Filmmusik."
 
 msgctxt "#31398"
 msgid "Films that have no synchronized soundtrack and no spoken dialogue, until the dawn of the talkies in the late 1920s. Films without dialogue featured titles for dialogue segments, and often were accompanied by live music."
-msgstr ""
+msgstr "Filme, die bis zum Aufkommen des Tonfilms Ende der 1920er Jahre weder eine synchronisierte Tonspur noch gesprochene Dialoge enthielten. Filme ohne Dialoge enthielten Titel für Dialogabschnitte und wurden oft von Live-Musik begleitet."
 
 msgctxt "#31399"
 msgid "Lighter Background Fanart diffuse overlay"
@@ -727,7 +727,7 @@ msgstr "Qadratisch"
 
 msgctxt "#31416"
 msgid "Tall Genre"
-msgstr ""
+msgstr "Hohes Genre"
 
 msgctxt "#31417"
 msgid "*help text*"
@@ -1135,7 +1135,7 @@ msgstr "Aktion für die Verknüpfung festlegen. Wähle aus verschiedenen Vorgabe
 
 msgctxt "#31724"
 msgid "Set background image for the shortcut."
-msgstr "Hintergrundbild für die Verknüpfung festlegen"
+msgstr "Hintergrundbild für die Verknüpfung festlegen."
 
 msgctxt "#31725"
 msgid "Set label for the shortcut.  This is usually set automatically when selecting the shortcut, but it can be manually modified if you wish."
@@ -1151,7 +1151,7 @@ msgstr "Benutzerdefinierte Aktion für die Verknüpfung festlegen. Kann benutzt 
 
 msgctxt "#31728"
 msgid "Customize submenu for the shortcut.  Submenus can be populated with custom commands, shortcuts, and/or favorites.  The submenu editor will look and operate almost exactly like the main menu editor."
-msgstr "Untermenü der Verknüpfung anpassen. Untermenüs können mit benutzerdefinierten Befehlen, Verknüpfungen, und / oder Favoriten gefüllt werden. Der Untermenü-Editor sieht aus und verhält sich fast genau wie der Hauptmenü-Editor"
+msgstr "Untermenü der Verknüpfung anpassen. Untermenüs können mit benutzerdefinierten Befehlen, Verknüpfungen, und / oder Favoriten gefüllt werden. Der Untermenü-Editor sieht aus und verhält sich fast genau wie der Hauptmenü-Editor."
 
 msgctxt "#31729"
 msgid "Close this window.  All changes made in the shortcut editor take effect instantly."
