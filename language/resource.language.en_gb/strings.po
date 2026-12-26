@@ -1261,3 +1261,8 @@ msgstr ""
 msgctxt "#31733"
 msgid "Enable or Disable the shortcut.  This will leave the menu item in this settings menu but hide it on the real main menu if disabled."
 msgstr ""
+
+#. Audio stream flag for tracks mixed for listeners with hearing loss
+msgctxt "#31734"
+msgid "for the hearing impaired"
+msgstr ""

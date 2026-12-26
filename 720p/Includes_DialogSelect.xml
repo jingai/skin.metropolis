@@ -226,7 +226,7 @@
 		</control>
 	</include>
 
-	<include name="VideoStreamSelectLayout">
+	<include name="StreamSelectLayout">
 		<control type="group">
 			<include>Animation_CommonFade</include>
 			<posy>-65</posy>
@@ -248,16 +248,16 @@
 				<textcolor>ButtonText</textcolor>
 				<aligny>center</aligny>
 			</control>
-			<!-- Kodi registers both views and selects list 6 for video streams. -->
+			<!-- Kodi registers both views and selects list 6 for streams. -->
 			<control type="list" id="3">
 				<onup>3</onup>
 				<ondown>3</ondown>
-				<include>VideoStreamSelectList</include>
+				<include>StreamSelectList</include>
 			</control>
 			<control type="list" id="6">
 				<onup>6</onup>
 				<ondown>6</ondown>
-				<include>VideoStreamSelectList</include>
+				<include>StreamSelectList</include>
 			</control>
 			<control type="scrollbar" id="61">
 				<posx>1262</posx>
@@ -285,7 +285,7 @@
 		</control>
 	</include>
 
-	<include name="VideoStreamSelectList">
+	<include name="StreamSelectList">
 		<posx>440</posx>
 		<posy>206</posy>
 		<width>810</width>
@@ -294,7 +294,7 @@
 		<onright>61</onright>
 		<pagecontrol>61</pagecontrol>
 		<itemlayout height="76" width="810">
-			<include>VideoStreamSelectItem</include>
+			<include>StreamSelectItem</include>
 		</itemlayout>
 		<focusedlayout height="76" width="810">
 			<control type="image">
@@ -303,11 +303,11 @@
 				<texture>ButtonFO.png</texture>
 				<animation effect="fade" start="100" end="50" condition="![Control.HasFocus(6) | Control.HasFocus(3)]">Conditional</animation>
 			</control>
-			<include>VideoStreamSelectItem</include>
+			<include>StreamSelectItem</include>
 		</focusedlayout>
 	</include>
 
-	<include name="VideoStreamSelectItem">
+	<include name="StreamSelectItem">
 		<control type="image">
 			<posx>10</posx>
 			<posy>18</posy>
@@ -327,7 +327,7 @@
 			<focusedcolor>ButtonText</focusedcolor>
 			<aligny>center</aligny>
 			<scroll>true</scroll>
-			<label>$VAR[VideoStreamTitle]$INFO[ListItem.Property(stream.language), (,)]$VAR[VideoStreamDefault,  •  ]$VAR[VideoStreamForced,  •  ]$VAR[VideoStreamCaptions,  •  ]$VAR[VideoStreamAudioDescription,  •  ]</label>
+			<label>$VAR[StreamTitle]$VAR[StreamOriginal,  •  ]$VAR[StreamDefault,  •  ]$VAR[StreamForced,  •  ]$VAR[StreamHearingImpaired,  •  ]$VAR[StreamAudioDescription,  •  ]</label>
 		</control>
 		<control type="label">
 			<posx>58</posx>
@@ -339,25 +339,39 @@
 			<focusedcolor>ButtonText</focusedcolor>
 			<aligny>center</aligny>
 			<scroll>true</scroll>
-			<label>$VAR[VideoStreamResolution,,   ]$INFO[ListItem.Property(stream.codec),,   ]$VAR[VideoStreamHDR,,   ]$INFO[ListItem.Property(stream.fps),, FPS   ]$VAR[VideoStreamBitrate,,   ]$VAR[VideoStreamStereoMode]</label>
+			<label>$VAR[StreamDetails]</label>
 		</control>
 	</include>
+
+	<variable name="StreamTitle">
+		<value condition="Window.IsActive(12301) + String.IsEmpty(ListItem.Label)">$LOCALIZE[460] $INFO[ListItem.CurrentItem]</value>
+		<value condition="Window.IsActive(12301)">$INFO[ListItem.Label]</value>
+		<value>$VAR[VideoStreamTitle]$INFO[ListItem.Property(stream.language), (,)]</value>
+	</variable>
+	<variable name="StreamDetails">
+		<value condition="Window.IsActive(12301)">$VAR[AudioStreamFormat,,   ]$VAR[AudioStreamDescription]</value>
+		<value>$VAR[VideoStreamResolution,,   ]$INFO[ListItem.Property(stream.codec),,   ]$VAR[VideoStreamHDR,,   ]$INFO[ListItem.Property(stream.fps),, FPS   ]$VAR[VideoStreamBitrate,,   ]$VAR[VideoStreamStereoMode]</value>
+	</variable>
+	<variable name="StreamOriginal">
+		<value condition="ListItem.Property(stream.isoriginal)">$LOCALIZE[39111]</value>
+	</variable>
+	<variable name="StreamDefault">
+		<value condition="ListItem.Property(stream.isdefault)">$LOCALIZE[39105]</value>
+	</variable>
+	<variable name="StreamForced">
+		<value condition="ListItem.Property(stream.isforced)">$LOCALIZE[39106]</value>
+	</variable>
+	<variable name="StreamHearingImpaired">
+		<value condition="Window.IsActive(12301) + ListItem.Property(stream.ishearingimpaired)">$LOCALIZE[31734]</value>
+		<value condition="ListItem.Property(stream.ishearingimpaired)">$LOCALIZE[39107]</value>
+	</variable>
+	<variable name="StreamAudioDescription">
+		<value condition="ListItem.Property(stream.isvisualimpaired)">$LOCALIZE[39108]</value>
+	</variable>
 
 	<variable name="VideoStreamTitle">
 		<value condition="!String.IsEmpty(ListItem.Label)">$INFO[ListItem.Label]</value>
 		<value>$LOCALIZE[38031] $INFO[ListItem.CurrentItem]</value>
-	</variable>
-	<variable name="VideoStreamDefault">
-		<value condition="ListItem.Property(stream.isdefault)">$LOCALIZE[39105]</value>
-	</variable>
-	<variable name="VideoStreamForced">
-		<value condition="ListItem.Property(stream.isforced)">$LOCALIZE[39106]</value>
-	</variable>
-	<variable name="VideoStreamCaptions">
-		<value condition="ListItem.Property(stream.ishearingimpaired)">$LOCALIZE[39107]</value>
-	</variable>
-	<variable name="VideoStreamAudioDescription">
-		<value condition="ListItem.Property(stream.isvisualimpaired)">$LOCALIZE[39108]</value>
 	</variable>
 	<variable name="VideoStreamResolution">
 		<value condition="!String.StartsWith(ListItem.Property(stream.resolution),0x) + !String.EndsWith(ListItem.Property(stream.resolution),x0)">$INFO[ListItem.Property(stream.resolution)]</value>
@@ -372,6 +386,19 @@
 	</variable>
 	<variable name="VideoStreamStereoMode">
 		<value condition="ListItem.Property(stream.is3d)">$INFO[ListItem.Property(stream.stereomode)]</value>
+	</variable>
+
+	<!-- Demuxed audio usually includes the channel layout in the codec description. -->
+	<variable name="AudioStreamFormat">
+		<value condition="String.IsEmpty(ListItem.Property(stream.codecdesc)) | String.StartsWith(ListItem.Property(stream.codecdesc),$LOCALIZE[13205]) | String.EndsWith(ListItem.Property(stream.codecdesc),0.0)">$INFO[ListItem.Property(stream.codec),, ]$VAR[AudioStreamChannels]</value>
+		<value condition="String.EndsWith(ListItem.Property(stream.codecdesc),ListItem.Property(stream.channels))">$INFO[ListItem.Property(stream.codecdesc)]</value>
+		<value>$INFO[ListItem.Property(stream.codecdesc)]$VAR[AudioStreamChannels, ]</value>
+	</variable>
+	<variable name="AudioStreamChannels">
+		<value condition="!String.IsEqual(ListItem.Property(stream.channels),0.0)">$INFO[ListItem.Property(stream.channels)]</value>
+	</variable>
+	<variable name="AudioStreamDescription">
+		<value condition="!String.IsEqual(ListItem.Property(stream.description),ListItem.Label) + !String.IsEqual(ListItem.Property(stream.description),ListItem.Property(stream.codecdesc)) + !String.IsEqual(ListItem.Property(stream.description),ListItem.Property(stream.codec))">$INFO[ListItem.Property(stream.description)]</value>
 	</variable>
 
 			<!-- WIP ?x1 selector -->
