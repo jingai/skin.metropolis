@@ -1557,9 +1557,9 @@
 				<scrollspeed>40</scrollspeed>
 				<scroll>true</scroll>
 				<label>$VAR[VideoPlayerTitle]</label>
-				<animation effect="slide" end="0,25" condition="[!VideoPlayer.Content(MusicVideos) + String.IsEmpty(VideoPlayer.Tagline) + !Integer.IsGreater(Player.ChapterCount,1)] | [VideoPlayer.Content(MusicVideos) + String.IsEmpty(VideoPlayer.Artist) + String.IsEmpty(VideoPlayer.Album)]">Conditional</animation>
+				<animation effect="slide" end="0,25" condition="[Window.IsActive(GameOSD) + !$EXP[GameOSDHasDetails]] | [!Window.IsActive(GameOSD) + [[!VideoPlayer.Content(MusicVideos) + String.IsEmpty(VideoPlayer.Tagline) + !Integer.IsGreater(Player.ChapterCount,1)] | [VideoPlayer.Content(MusicVideos) + String.IsEmpty(VideoPlayer.Artist) + String.IsEmpty(VideoPlayer.Album)]]]">Conditional</animation>
 			</control>
-			<!-- Chapter Info, Movie Tagline, or Music Video Artist/Album -->
+			<!-- Game details, chapter info, movie tagline or music video artist/album -->
 			<control type="fadelabel">
 				<posx>300</posx>
 				<posy>590</posy>
