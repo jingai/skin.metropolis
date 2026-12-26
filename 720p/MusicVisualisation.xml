@@ -293,7 +293,7 @@
 					<width>67</width>  <!-- 160x80 -->
 					<height>30</height>
 					<aspectratio>keep</aspectratio>
-					<texture fallback="flags/defaultsound.png">$INFO[MusicPlayer.Codec,flags/AudioCodec/,.png]</texture>
+					<texture fallback="flags/defaultsound.png">$VAR[MediaFlag_MusicCodec]</texture>
 				</control>
 				<control type="image">
 					<posx>5</posx>
@@ -378,7 +378,7 @@
 					<width>88</width>
 					<height>55</height>
 					<aspectratio>keep</aspectratio>
-					<texture fallback="flags/defaultsound.png">$INFO[MusicPlayer.Codec,flags/AudioCodec/,.png]</texture>
+					<texture fallback="flags/defaultsound.png">$VAR[MediaFlag_MusicCodec]</texture>
 				</control>
 				<control type="image">
 					<posx>1030</posx>

@@ -421,8 +421,14 @@
 		<value>$INFO[ListItem.VideoCodec,flags/VideoCodec/,.png]</value>
 	</variable>
 	<variable name="MediaFlag_AudioCodec">
+		<value condition="String.IsEqual(ListItem.AudioCodec,aac_lc) | String.IsEqual(ListItem.AudioCodec,he_aac) | String.IsEqual(ListItem.AudioCodec,he_aac_v2) | String.IsEqual(ListItem.AudioCodec,aac_ssr) | String.IsEqual(ListItem.AudioCodec,aac_ltp)">flags/AudioCodec/aac.png</value>
+		<value condition="String.IsEmpty(ListItem.AudioCodec) + [String.IsEqual(VideoPlayer.AudioCodec,aac_lc) | String.IsEqual(VideoPlayer.AudioCodec,he_aac) | String.IsEqual(VideoPlayer.AudioCodec,he_aac_v2) | String.IsEqual(VideoPlayer.AudioCodec,aac_ssr) | String.IsEqual(VideoPlayer.AudioCodec,aac_ltp)]">flags/AudioCodec/aac.png</value>
 		<value condition="String.IsEmpty(ListItem.AudioCodec)">$INFO[VideoPlayer.AudioCodec,flags/AudioCodec/,.png]</value>
 		<value>$INFO[ListItem.AudioCodec,flags/AudioCodec/,.png]</value>
+	</variable>
+	<variable name="MediaFlag_MusicCodec">
+		<value condition="String.IsEqual(MusicPlayer.Codec,aac_lc) | String.IsEqual(MusicPlayer.Codec,he_aac) | String.IsEqual(MusicPlayer.Codec,he_aac_v2) | String.IsEqual(MusicPlayer.Codec,aac_ssr) | String.IsEqual(MusicPlayer.Codec,aac_ltp)">flags/AudioCodec/aac.png</value>
+		<value>$INFO[MusicPlayer.Codec,flags/AudioCodec/,.png]</value>
 	</variable>
 	<variable name="MediaFlag_AudioChannels">
 		<value condition="String.IsEmpty(ListItem.AudioChannels)">$INFO[VideoPlayer.AudioChannels,flags/AudioChannels/,ch.png]</value>
