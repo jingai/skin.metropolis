@@ -17,6 +17,15 @@
 				<texture>frames/Menu_Glass2c.png</texture>
 				<colordiffuse>OSDDialogBackgroundColor</colordiffuse>
 			</control>
+			<control type="gamecontroller" id="100">
+				<description>Peripheral controller preview</description>
+				<posx>-280</posx>
+				<posy>188</posy>
+				<width>220</width>
+				<height>220</height>
+				<aspectratio>keep</aspectratio>
+				<visible>Window.IsActive(peripheralsettings)</visible>
+			</control>
 			<!-- Menu -->
 			<control type="label" id="2">
 				<description>Settings Heading</description>
