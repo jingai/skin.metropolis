@@ -32,7 +32,11 @@
 			<control type="grouplist" id="2001">
 				<posx>292</posx>
 				<posy>650</posy>
-				<width>780</width>
+				<include content="OSD_StreamRow">
+					<param name="id" value="803" />
+					<param name="width" value="900" />
+					<param name="extra" value="VideoPlayer.HasMenu" />
+				</include>
 				<itemgap>0</itemgap>
 				<orientation>horizontal</orientation>
 				<onleft>800</onleft>
@@ -231,6 +235,9 @@
 					<onclick>ActivateWindow(osdcmssettings)</onclick>
 					<visible>System.HasCMS</visible>
 				</control>
+				<include content="OSD_StreamButton">
+					<param name="id" value="803" />
+				</include>
 				<control type="button" id="13">
 					<description>Video Settings</description>
 					<include>Animation_ButtonFocus</include>
@@ -263,7 +270,11 @@
 			<control type="grouplist" id="2002">
 				<posx>292</posx>
 				<posy>650</posy>
-				<width>775</width>
+				<include content="OSD_StreamRow">
+					<param name="id" value="122" />
+					<param name="width" value="840" />
+					<param name="extra" value="PVR.CanRecordPlayingChannel" />
+				</include>
 				<itemgap>5</itemgap>
 				<orientation>horizontal</orientation>
 				<onleft>121</onleft>
@@ -381,6 +392,9 @@
 					<enable>PVR.CanRecordPlayingChannel</enable>
 					<visible>PVR.CanRecordPlayingChannel + PVR.IsRecordingPlayingChannel</visible>
 				</control>
+				<include content="OSD_StreamButton">
+					<param name="id" value="122" />
+				</include>
 				<control type="button" id="120">
 					<description>Video Settings</description>
 					<include>Animation_ButtonFocus</include>
@@ -400,6 +414,15 @@
 					<onclick>ActivateWindow(osdaudiosettings)</onclick>
 				</control>
 			</control>
+		</control>
+		<control type="label">
+			<posx>355</posx>
+			<posy>12</posy>
+			<width>570</width>
+			<include>OSD_StreamHeading</include>
+			<textcolor>OSDPlayerStatusText</textcolor>
+			<visible>[Control.HasFocus(803) | Control.HasFocus(122)] + !Player.SeekBar + !Window.IsActive(FullscreenInfo)</visible>
+			<include>Animation_CommonFade</include>
 		</control>
 		<include condition="Skin.HasSetting(DebugGrid)">Object_DebugGrid</include>
 	</controls>

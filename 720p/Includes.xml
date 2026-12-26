@@ -1751,6 +1751,42 @@
 			</control>
 		</control>
 	</include>
+	<include name="OSD_StreamRow">
+		<!-- Fit the playback row between the artwork and the time labels. -->
+		<width>$PARAM[width]</width>
+		<animation effect="zoom" center="292,680" start="100" end="90" time="0" condition="Control.IsVisible($PARAM[id])">Conditional</animation>
+		<animation effect="zoom" center="292,680" start="100" end="93" time="0" condition="Control.IsVisible($PARAM[id]) + $PARAM[extra]">Conditional</animation>
+		<animation effect="zoom" center="292,680" start="100" end="93" time="0" condition="!VideoPlayer.Content(LiveTV) + System.HasCMS + [Control.IsVisible($PARAM[id]) | VideoPlayer.HasMenu]">Conditional</animation>
+	</include>
+	<include name="OSD_StreamButton">
+		<control type="button" id="$PARAM[id]">
+			<description>Stream selection</description>
+			<include>Animation_ButtonFocus</include>
+			<height>60</height>
+			<width>60</width>
+			<texturefocus>osd/osd_button_video_fo.png</texturefocus>
+			<texturenofocus>osd/osd_button_video_nf.png</texturenofocus>
+			<onclick>ActivateWindow(1115)</onclick>
+			<visible>Integer.IsGreater(VideoPlayer.VideoStreamCount,1) | Integer.IsGreater(VideoPlayer.AudioStreamCount,1) | VideoPlayer.HasSubtitles</visible>
+		</control>
+	</include>
+	<include name="OSD_StreamHeading">
+		<height>40</height>
+		<align>center</align>
+		<aligny>center</aligny>
+		<font>METF_DialogLarge</font>
+		<shadowcolor>ff000000</shadowcolor>
+		<label>13392</label>
+	</include>
+	<include name="OSD_StreamMenuButton">
+		<width>400</width>
+		<height>40</height>
+		<font>METF_DialogLarge</font>
+		<textcolor>TextNF</textcolor>
+		<focusedcolor>DialogTextFO</focusedcolor>
+		<disabledcolor>TextDisabled</disabledcolor>
+		<texturefocus border="1">ButtonFO2Wide.png</texturefocus>
+	</include>
 	<include name="OSD_Player_Labels">
 		<posx>1255</posx>
 		<posy>12</posy>
