@@ -62,6 +62,9 @@
 		<value condition="String.IsEqual(Skin.String(WidgetBackgroundOrder),landscape)">Landscape-Fanart-Thumbnail</value>
 	</variable>
 	<variable name="ListItemTitle">
+		<value condition="Container.Content(videoassets) + $EXP[VideoAssetFile] + ListItem.IsVideoExtra">$LOCALIZE[40211] · $INFO[ListItem.Label]</value>
+		<value condition="Container.Content(videoassets) + $EXP[VideoAssetFile] + !String.IsEmpty(ListItem.VideoVersionName)">$LOCALIZE[40210] · $INFO[ListItem.Label]</value>
+		<value condition="$EXP[VideoAssetList]">$INFO[ListItem.Label]</value>
 		<value condition="Container.Content(albums) | Container.Content(songs)">$INFO[ListItem.Label]$INFO[ListItem.Label2, - ]</value>
 		<value condition="String.Contains(Container.FolderPath,plugin)">$INFO[ListItem.Season,,x]$INFO[ListItem.Episode,,. ]$INFO[ListItem.Label]</value>
 		<value>$INFO[ListItem.Label]</value>
@@ -340,8 +343,8 @@
 		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(301)">$LOCALIZE[31730]</value>
 		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(308)">$LOCALIZE[31731]</value>
 		<!-- Videos -->
-		<value condition="[Container.Content(Movies) + [!Skin.HasSetting(Show_PlotOutline) | String.IsEmpty(ListItem.PlotOutline)]] | Container.Content(TVShows) | Container.Content(Episodes) | Container.Content(MusicVideos) | String.Contains(Container.FolderPath,plugin)">$INFO[ListItem.Plot]</value>
-		<value condition="Container.Content(Movies) + Skin.HasSetting(Show_PlotOutline) + !String.IsEmpty(ListItem.PlotOutline)">$INFO[ListItem.PlotOutline]</value>
+		<value condition="[[Container.Content(Movies) | $EXP[VideoAssetFile]] + [!Skin.HasSetting(Show_PlotOutline) | String.IsEmpty(ListItem.PlotOutline)]] | Container.Content(TVShows) | Container.Content(Episodes) | Container.Content(MusicVideos) | String.Contains(Container.FolderPath,plugin)">$INFO[ListItem.Plot]</value>
+		<value condition="[Container.Content(Movies) | $EXP[VideoAssetFile]] + Skin.HasSetting(Show_PlotOutline) + !String.IsEmpty(ListItem.PlotOutline)">$INFO[ListItem.PlotOutline]</value>
 		<value condition="Container.Content(Seasons)">$INFO[Container.ShowPlot]</value>
 		<!-- Music -->
 		<value condition="!String.IsEmpty(ListItem.Property(Artist_Description)) + String.IsEmpty(ListItem.Property(Album_Description))">$INFO[ListItem.Property(Artist_Description)]</value>
@@ -564,6 +567,9 @@
 	</variable>
 
 	<variable name="GlobalHeadingLeft">
+		<value condition="Window.IsActive(videos) + Container.Content(videoversions)">$INFO[System.CurrentWindow,, · ]$LOCALIZE[40210]$INFO[Container.Property(customtitle), · ]</value>
+		<value condition="Window.IsActive(videos) + Container.Content(videoextras)">$INFO[System.CurrentWindow,, · ]$LOCALIZE[40211]$INFO[Container.Property(customtitle), · ]</value>
+		<value condition="Window.IsActive(videos) + Container.Content(videoassets)">$INFO[System.CurrentWindow,, · ]$LOCALIZE[40209]$INFO[Container.Property(customtitle), · ]</value>
 		<value condition="[String.EndsWith(System.CurrentWindow, Videos) | String.EndsWith(System.CurrentWindow, Music) | String.EndsWith(System.CurrentWindow, Programs) | String.EndsWith(System.CurrentWindow, Pictures)] + String.IsEmpty(Container.FolderPath)">$INFO[System.CurrentWindow]</value>
 		<value condition="[String.EndsWith(Container.FolderPath, library://video/movies/) | String.EndsWith(Container.FolderPath, library://video/tvshows/) | String.EndsWith(Container.FolderPath, sources://video/) | String.EndsWith(Container.FolderPath, special://videoplaylists/) | String.EndsWith(Container.FolderPath, addons://sources/video) | String.EndsWith(Container.FolderPath, addons://sources/executable) | String.EndsWith(Container.FolderPath, addons://sources/image)]">$INFO[System.CurrentWindow]$INFO[Container.FolderName, · ]</value>
 		<value condition="String.StartsWith(Container.FolderPath, special://videoplaylists/) + !String.EndsWith(Container.FolderPath, special://videoplaylists/)">$INFO[System.CurrentWindow,, · ]$LOCALIZE[20011]$INFO[Container.FolderName, · ]</value>

@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
+	<expression name="ListMovieOverlay">[Container.Content(movies) | Container.Content(sets) | $EXP[VideoAssetFile]] + !Skin.HasSetting(HideMovieWatchedOverlays)</expression>
+	<expression name="ListOtherOverlay">![Container.Content(movies) | Container.Content(sets) | $EXP[VideoAssetList]] + !Skin.HasSetting(HideTVWatchedOverlays)</expression>
+	<expression name="VideoAssetPoster">$EXP[VideoAssetFile] + !String.IsEmpty(ListItem.Title) + !String.IsEmpty(ListItem.Art(poster)) + !String.IsEqual(ListItem.Art(poster),-)</expression>
+	<variable name="VideoAssetIcon">
+		<value condition="ListItem.IsParentFolder">DefaultFolderBack.png</value>
+		<value condition="ListItem.IsFolder">DefaultFolder.png</value>
+		<value condition="!String.IsEmpty(ListItem.Art(thumb)) + !String.IsEqual(ListItem.Art(thumb),-)">$INFO[ListItem.Art(thumb)]</value>
+		<value condition="String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,default)">DefaultVideoCover.png</value>
+		<value>$INFO[ListItem.Icon]</value>
+	</variable>
 	<include name="Viewtype_List">
 		<control type="group">
 			<visible>Control.IsVisible(55)</visible>
@@ -49,7 +59,7 @@
 						<selectedcolor>TextFO</selectedcolor>
 						<label>$VAR[ListItemTitle]</label>
 						<scroll>false</scroll>
-						<visible>Window.IsActive(videos) + ![Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(movies)]</visible>
+						<visible>Window.IsActive(videos) + ![Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(movies)] + !$EXP[VideoAssetFile]</visible>
 					</control>
 					<control type="label">
 						<posx>45</posx>
@@ -62,7 +72,7 @@
 						<selectedcolor>TextFO</selectedcolor>
 						<label>$VAR[ListItemTitle]</label>
 						<scroll>false</scroll>
-						<visible>Window.IsActive(videos) + [Container.Content(movies) | Container.Content(sets) | Container.Content(episodes)]</visible>
+						<visible>Window.IsActive(videos) + [$EXP[VideoAssetFile] | Container.Content(movies) | Container.Content(sets) | Container.Content(episodes)]</visible>
 					</control>
 					<control type="label">
 						<posx>45</posx>
@@ -85,7 +95,7 @@
 						<height>24</height>
 						<texture>$INFO[ListItem.Overlay]</texture>
 						<colordiffuse>WatchedOverlay</colordiffuse>
-						<visible>!ListItem.IsResumable + Window.IsActive(videos) + [[[Container.Content(movies) | Container.Content(sets)] + !Skin.HasSetting(HideMovieWatchedOverlays)] | [![Container.Content(movies) | Container.Content(sets)] + !Skin.HasSetting(HideTVWatchedOverlays)]]</visible>
+						<visible>!ListItem.IsResumable + Window.IsActive(videos) + [$EXP[ListMovieOverlay] | $EXP[ListOtherOverlay]]</visible>
 					</control>
 					<!-- Watched Overlay for In-Progress Items in Video Library -->
 					<control type="image">
@@ -95,7 +105,7 @@
 						<height>35</height>
 						<texture>flags/Progress/$INFO[ListItem.PercentPlayed].png</texture>
 						<colordiffuse>WatchedOverlay</colordiffuse>
-						<visible>ListItem.IsResumable + Window.IsActive(videos) + [[[Container.Content(movies) | Container.Content(sets)] + !Skin.HasSetting(HideMovieWatchedOverlays)] | [![Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(sets)] + !Skin.HasSetting(HideTVWatchedOverlays)]]</visible>
+						<visible>ListItem.IsResumable + Window.IsActive(videos) + [$EXP[ListMovieOverlay] | [$EXP[ListOtherOverlay] + !Container.Content(tvshows) + !Container.Content(seasons)]]</visible>
 					</control>
 					<!-- Items in Music Library -->
 					<control type="label">
@@ -155,7 +165,7 @@
 						<width>32</width>
 						<height>24</height>
 						<texture>$INFO[ListItem.VideoResolution,flags/VideoResolutionIcons/,.png]</texture>
-						<visible>Window.IsActive(videos) + ![Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(movies)] + !String.IsEmpty(ListItem.VideoResolution)</visible>
+						<visible>Window.IsActive(videos) + ![Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(movies)] + !$EXP[VideoAssetList] + !String.IsEmpty(ListItem.VideoResolution)</visible>
 					</control>
 					<control type="image">
 						<posx>695</posx>
@@ -171,7 +181,7 @@
 						<width>32</width>
 						<height>24</height>
 						<texture>$INFO[ListItem.VideoResolution,flags/VideoResolutionIcons/,.png]</texture>
-						<visible>Window.IsActive(videos) + [Container.Content(movies) | Container.Content(episodes)] + !String.IsEmpty(ListItem.VideoResolution)</visible>
+						<visible>Window.IsActive(videos) + [$EXP[VideoAssetFile] | Container.Content(movies) | Container.Content(episodes)] + !String.IsEmpty(ListItem.VideoResolution)</visible>
 					</control>
 					<!-- 3D icon -->
 					<control type="image">
@@ -180,7 +190,7 @@
 						<width>32</width>
 						<height>24</height>
 						<texture>flags/3d.png</texture>
-						<visible>Window.IsActive(videos) + [Container.Content(movies) | Container.Content(episodes)] + [ListItem.IsStereoscopic | String.Contains(ListItem.FilenameAndPath,.3d.) | String.Contains(ListItem.FilenameAndPath,hsbs) | String.Contains(ListItem.FilenameAndPath,sbs) | String.Contains(ListItem.FilenameAndPath,half-sbs)]</visible>
+						<visible>Window.IsActive(videos) + [$EXP[VideoAssetFile] | Container.Content(movies) | Container.Content(episodes)] + [ListItem.IsStereoscopic | String.Contains(ListItem.FilenameAndPath,.3d.) | String.Contains(ListItem.FilenameAndPath,hsbs) | String.Contains(ListItem.FilenameAndPath,sbs) | String.Contains(ListItem.FilenameAndPath,half-sbs)]</visible>
 					</control>
 					<!-- Sets icon -->
 					<control type="image">
@@ -189,7 +199,7 @@
 						<width>32</width>
 						<height>24</height>
 						<texture>flags/set.png</texture>
-						<visible>Window.IsActive(videos) + !String.StartsWith(Container.FolderPath, videodb://movies/sets/) + !String.IsEmpty(ListItem.Set)</visible>
+						<visible>Window.IsActive(videos) + !$EXP[VideoAssetFolder] + !String.StartsWith(Container.FolderPath, videodb://movies/sets/) + !String.IsEmpty(ListItem.Set)</visible>
 					</control>
 					<!-- Episode Count for TVShows -->
 					<control type="label">
@@ -283,7 +293,7 @@
 						<textcolor>FocusBarText</textcolor>
 						<selectedcolor>FocusBarText</selectedcolor>
 						<label>$VAR[ListItemTitle]</label>
-						<visible>Window.IsActive(videos) + ![Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(movies) | Container.Content(sets)]</visible>
+						<visible>Window.IsActive(videos) + ![Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(movies) | Container.Content(sets)] + !$EXP[VideoAssetFile]</visible>
 					</control>
 					<control type="label">
 						<posx>45</posx>
@@ -299,7 +309,7 @@
 						<textcolor>FocusBarText</textcolor>
 						<selectedcolor>FocusBarText</selectedcolor>
 						<label>$VAR[ListItemTitle]</label>
-						<visible>Window.IsActive(videos) + [Container.Content(movies) | Container.Content(sets) | Container.Content(episodes)]</visible>
+						<visible>Window.IsActive(videos) + [$EXP[VideoAssetFile] | Container.Content(movies) | Container.Content(sets) | Container.Content(episodes)]</visible>
 					</control>
 					<control type="label">
 						<posx>45</posx>
@@ -325,7 +335,7 @@
 						<height>24</height>
 						<texture>$INFO[ListItem.Overlay]</texture>
 						<colordiffuse>WatchedOverlay</colordiffuse>
-						<visible>!ListItem.IsResumable + Window.IsActive(videos) + [[[Container.Content(movies) | Container.Content(sets)] + !Skin.HasSetting(HideMovieWatchedOverlays)] | [![Container.Content(movies) | Container.Content(sets)] + !Skin.HasSetting(HideTVWatchedOverlays)]]</visible>
+						<visible>!ListItem.IsResumable + Window.IsActive(videos) + [$EXP[ListMovieOverlay] | $EXP[ListOtherOverlay]]</visible>
 					</control>
 					<!-- Watched Overlay for In-Progress Items in Video Library -->
 					<control type="image">
@@ -335,7 +345,7 @@
 						<height>35</height>
 						<texture>flags/Progress/$INFO[ListItem.PercentPlayed].png</texture>
 						<colordiffuse>WatchedOverlay</colordiffuse>
-						<visible>ListItem.IsResumable + Window.IsActive(videos) + [[[Container.Content(movies) | Container.Content(sets)] + !Skin.HasSetting(HideMovieWatchedOverlays)] | [![Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(sets)] + !Skin.HasSetting(HideTVWatchedOverlays)]]</visible>
+						<visible>ListItem.IsResumable + Window.IsActive(videos) + [$EXP[ListMovieOverlay] | [$EXP[ListOtherOverlay] + !Container.Content(tvshows) + !Container.Content(seasons)]]</visible>
 					</control>
 					<!-- Items in Music Library -->
 					<control type="label">
@@ -401,7 +411,7 @@
 						<width>32</width>
 						<height>24</height>
 						<texture>$INFO[ListItem.VideoResolution,flags/VideoResolutionIcons/,.png]</texture>
-						<visible>Window.IsActive(videos) + ![Container.Content(tvshows) | Container.Content(seasons) | Container.Content(movies) | Container.Content(episodes)] + !String.IsEmpty(ListItem.VideoResolution)</visible>
+						<visible>Window.IsActive(videos) + ![Container.Content(tvshows) | Container.Content(seasons) | Container.Content(movies) | Container.Content(episodes)] + !$EXP[VideoAssetList] + !String.IsEmpty(ListItem.VideoResolution)</visible>
 					</control>
 					<control type="image">
 						<posx>695</posx>
@@ -417,7 +427,7 @@
 						<width>32</width>
 						<height>24</height>
 						<texture>$INFO[ListItem.VideoResolution,flags/VideoResolutionIcons/,.png]</texture>
-						<visible>Window.IsActive(videos) + [Container.Content(movies) | Container.Content(episodes)] + !String.IsEmpty(ListItem.VideoResolution)</visible>
+						<visible>Window.IsActive(videos) + [$EXP[VideoAssetFile] | Container.Content(movies) | Container.Content(episodes)] + !String.IsEmpty(ListItem.VideoResolution)</visible>
 					</control>
 					<!-- 3D icon -->
 					<control type="image">
@@ -426,7 +436,7 @@
 						<width>32</width>
 						<height>24</height>
 						<texture>flags/3d.png</texture>
-						<visible>Window.IsActive(videos) + [Container.Content(movies) | Container.Content(episodes)] + [ListItem.IsStereoscopic | String.Contains(ListItem.FilenameAndPath,.3d.) | String.Contains(ListItem.FilenameAndPath,hsbs) | String.Contains(ListItem.FilenameAndPath,sbs) | String.Contains(ListItem.FilenameAndPath,half-sbs)]</visible>
+						<visible>Window.IsActive(videos) + [$EXP[VideoAssetFile] | Container.Content(movies) | Container.Content(episodes)] + [ListItem.IsStereoscopic | String.Contains(ListItem.FilenameAndPath,.3d.) | String.Contains(ListItem.FilenameAndPath,hsbs) | String.Contains(ListItem.FilenameAndPath,sbs) | String.Contains(ListItem.FilenameAndPath,half-sbs)]</visible>
 					</control>
 					<!-- Sets icon -->
 					<control type="image">
@@ -435,7 +445,7 @@
 						<width>32</width>
 						<height>24</height>
 						<texture>flags/set.png</texture>
-						<visible>Window.IsActive(videos) + !String.StartsWith(Container.FolderPath, videodb://movies/sets/) + !Control.HasFocus(997) + !String.IsEmpty(ListItem.Set)</visible>
+						<visible>Window.IsActive(videos) + !$EXP[VideoAssetFolder] + !String.StartsWith(Container.FolderPath, videodb://movies/sets/) + !Control.HasFocus(997) + !String.IsEmpty(ListItem.Set)</visible>
 					</control>
 					<control type="image">
 						<posx>795</posx>
@@ -443,7 +453,7 @@
 						<width>32</width>
 						<height>24</height>
 						<texture>flags/setFO.png</texture>
-						<visible>Window.IsActive(videos) + !String.StartsWith(Container.FolderPath, videodb://movies/sets/) + Control.HasFocus(997) + !String.IsEmpty(ListItem.Set)</visible>
+						<visible>Window.IsActive(videos) + !$EXP[VideoAssetFolder] + !String.StartsWith(Container.FolderPath, videodb://movies/sets/) + Control.HasFocus(997) + !String.IsEmpty(ListItem.Set)</visible>
 					</control>
 					<!-- Episode Count for TVShows -->
 					<control type="label">
@@ -513,7 +523,7 @@
 				<include>Animation_HiddenByInfo</include>
 				<!-- Movie, TVShow and Season Posters -->
 					<control type="group">
-						<visible>Window.IsActive(videos) + [Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons)]</visible>
+						<visible>Window.IsActive(videos) + [$EXP[VideoAssetPoster] | Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons)]</visible>
 						<posx>20</posx>
 						<posy>65</posy>
 						<control type="image">
@@ -647,6 +657,17 @@
 						<texture>frames/ClassicFrame_SquareMedium.png</texture>
 						<visible>[Container.Content(artists) | Container.Content(albums) | Container.Content(songs) | Container.Content(addons) | [Window.IsActive(pictures) + !String.Contains(Container.FolderPath,plugin)]] + [!String.StartsWith(ListItem.Icon,default) | String.StartsWith(ListItem.Icon,defaultalbumcover)] + !String.IsEmpty(ListItem.Icon)</visible>
 					</control>
+					<!-- Asset folders and thumbnails without a poster -->
+					<control type="image">
+						<posx>37</posx>
+						<posy>45</posy>
+						<width>300</width>
+						<height>440</height>
+						<fadetime>100</fadetime>
+						<aspectratio align="right" aligny="center">keep</aspectratio>
+						<texture fallback="DefaultVideoCover.png">$VAR[VideoAssetIcon]</texture>
+						<visible>[$EXP[VideoAssetFolder] | $EXP[VideoAssetFile]] + !$EXP[VideoAssetPoster]</visible>
+					</control>
 					<!-- Images for other items -->
 					<control type="image">
 						<posx>37</posx>
@@ -656,7 +677,7 @@
 						<fadetime>100</fadetime>
 						<aspectratio align="right" aligny="center">keep</aspectratio>
 						<texture fallback="DefaultAddon.png">$INFO[ListItem.Icon]</texture>
-						<visible>[!Window.IsActive(videos) + !Window.IsActive(games) | [Window.IsActive(videos) + !Container.Content(movies) + !Container.Content(sets) + !Container.Content(tvshows) + !Container.Content(seasons) + !Container.Content(episodes) + !Container.Content(genres)]] + ![Container.Content(artists) | Container.Content(albums) | Container.Content(songs) | Container.Content(addons) | [Window.IsActive(pictures) + !String.Contains(Container.FolderPath,plugin) + !Window.IsActive(games)]]</visible>
+						<visible>[!Window.IsActive(videos) + !Window.IsActive(games) | [Window.IsActive(videos) + !$EXP[VideoAssetList] + !Container.Content(movies) + !Container.Content(sets) + !Container.Content(tvshows) + !Container.Content(seasons) + !Container.Content(episodes) + !Container.Content(genres)]] + ![Container.Content(artists) | Container.Content(albums) | Container.Content(songs) | Container.Content(addons) | [Window.IsActive(pictures) + !String.Contains(Container.FolderPath,plugin) + !Window.IsActive(games)]]</visible>
 					</control>
 					<control type="image">
 						<posx>37</posx>
@@ -760,7 +781,7 @@
 				<include>Animation_FadedByMenu</include>
 				<include>Animation_HiddenByInfo</include>
 				<posy>95</posy>
-				<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(musicvideos) | Container.Content(artists) | Container.Content(albums) | Container.Content(songs) | [!String.IsEmpty(ListItem.AddonCreator) + Container.Content(addons)]</visible>
+				<visible>$EXP[VideoAssetFile] | Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(musicvideos) | Container.Content(artists) | Container.Content(albums) | Container.Content(songs) | [!String.IsEmpty(ListItem.AddonCreator) + Container.Content(addons)]</visible>
 				<include>VisibleIfNotMovieSet</include>
 				<control type="image">
 					<posx>360</posx>
@@ -801,7 +822,7 @@
 					<label>$INFO[ListItem.Genre]</label>
 					<font>METF_MediaDetails</font>
 					<textcolor>MediaDetailsGenre</textcolor>
-					<visible>!String.IsEmpty(ListItem.Genre) + [Container.Content(artists) | Container.Content(albums) | Container.Content(songs) | Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(musicvideos)]</visible>
+					<visible>!String.IsEmpty(ListItem.Genre) + [Container.Content(artists) | Container.Content(albums) | Container.Content(songs) | $EXP[VideoAssetFile] | Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(musicvideos)]</visible>
 				</control>
 				<control type="label">
 					<posx>1245</posx>
@@ -838,7 +859,7 @@
 				<width>32</width>
 				<height>24</height>
 				<onclick>ActivateWindow(10025,"videodb://movies/sets/$INFO[ListItem.SetId]/?setid=$INFO[ListItem.SetId]",return)</onclick>
-				<visible>Window.IsActive(videos) + !String.StartsWith(Container.FolderPath, videodb://movies/sets/) + !IsEmpty(ListItem.Set)</visible>
+				<visible>Window.IsActive(videos) + !$EXP[VideoAssetFolder] + !String.StartsWith(Container.FolderPath, videodb://movies/sets/) + !IsEmpty(ListItem.Set)</visible>
 			</control>
 			<!-- Scroll Bar -->
 			<control type="scrollbar" id="998">

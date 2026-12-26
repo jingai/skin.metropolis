@@ -39,6 +39,11 @@
 	<include file="Viewtype_Poster_Large_Wrap.xml" />	<!-- 551 -->
 	<include file="Viewtype_TallGenre.xml" />		<!-- 501 -->
 
+	<!-- Video versions and extras share a content type with navigation folders. -->
+	<expression name="VideoAssetList">Window.IsActive(videos) + [Container.Content(videoassets) | Container.Content(videoversions) | Container.Content(videoextras)]</expression>
+	<expression name="VideoAssetFolder">$EXP[VideoAssetList] + [ListItem.IsFolder | ListItem.IsParentFolder]</expression>
+	<expression name="VideoAssetFile">$EXP[VideoAssetList] + !ListItem.IsFolder + !ListItem.IsParentFolder + !String.IsEmpty(ListItem.Label)</expression>
+
 	<!-- Global dimensions -->
 	<include name="Dimensions_Fullscreen">
 		<posx>0</posx>
@@ -66,7 +71,7 @@
 		<control type="image">
 			<include>Global_Background_Fanart_Common</include>
 			<texture background="true" diffuse="FanartDiffuse.png">$VAR[GlobalFanart]</texture>
-			<visible>String.IsEmpty(Control.GetLabel(6999)) + [[[Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)] + !Skin.HasSetting(HideVideoFanart)] | [[Container.Content(artists) | Container.Content(albums) | Container.Content(songs)] + !Skin.HasSetting(HideMusicFanart)] | [Window.IsActive(pictures) + !Skin.HasSetting(HidePictureFanart)] | Container.Content(addons)]</visible>
+			<visible>String.IsEmpty(Control.GetLabel(6999)) + [[[$EXP[VideoAssetFile] | Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)] + !Skin.HasSetting(HideVideoFanart)] | [[Container.Content(artists) | Container.Content(albums) | Container.Content(songs)] + !Skin.HasSetting(HideMusicFanart)] | [Window.IsActive(pictures) + !Skin.HasSetting(HidePictureFanart)] | Container.Content(addons)]</visible>
 		</control>
 		<!-- Extra Fanart -->
 		<control type="multiimage" id="6999">
@@ -75,7 +80,7 @@
 			<timeperimage>5000</timeperimage>
 			<randomize>true</randomize>
 			<loop>yes</loop>
-			<visible>Skin.HasSetting(SkinHelper.EnableExtraFanart) + [[[Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)] + !Skin.HasSetting(HideVideoFanart)] | [[Container.Content(artists) | Container.Content(albums) | Container.Content(songs)] + !Skin.HasSetting(HideMusicFanart)] | [Window.IsActive(pictures) + !Skin.HasSetting(HidePictureFanart)]]</visible>
+			<visible>Skin.HasSetting(SkinHelper.EnableExtraFanart) + [[[$EXP[VideoAssetFile] | Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)] + !Skin.HasSetting(HideVideoFanart)] | [[Container.Content(artists) | Container.Content(albums) | Container.Content(songs)] + !Skin.HasSetting(HideMusicFanart)] | [Window.IsActive(pictures) + !Skin.HasSetting(HidePictureFanart)]]</visible>
 		</control>
 	</include>
 	<include name="Global_ContextFilter">
@@ -392,7 +397,7 @@
 	<!-- Plot to show in all video viewtypes but NOT Video Info screen -->
 	<include name="Global_VideoPlot">
 		<control type="group" id="9900">
-			<visible>!Skin.HasSetting(Hide_Plot) + [Container.Content(Movies) | Container.Content(TVShows) | Container.Content(Seasons) | Container.Content(Episodes) | Container.Content(MusicVideos) | String.Contains(Container.FolderPath,plugin)]</visible>
+			<visible>!Skin.HasSetting(Hide_Plot) + [$EXP[VideoAssetFile] | Container.Content(Movies) | Container.Content(TVShows) | Container.Content(Seasons) | Container.Content(Episodes) | Container.Content(MusicVideos) | [String.Contains(Container.FolderPath,plugin) + !$EXP[VideoAssetList]]]</visible>
 			<include>PlotBox</include>
 		</control>
 	</include>
@@ -742,12 +747,12 @@
 			<font>METF_MediaDetails</font>
 			<textcolor>MediaDetailsYear</textcolor>
 			<label>$INFO[ListItem.Year]</label>
-			<visible>!String.IsEmpty(ListItem.Year) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(movies) | Container.Content(musicvideos) | Container.Content(albums) | Container.Content(songs)]</visible>
+			<visible>!String.IsEmpty(ListItem.Year) + [Container.Content(tvshows) | Container.Content(seasons) | $EXP[VideoAssetFile] | Container.Content(movies) | Container.Content(musicvideos) | Container.Content(albums) | Container.Content(songs)]</visible>
 		</control>
 		<!-- Bullet -->
 		<control type="image">
 			<include>ViewDetailsBullet</include>
-			<visible>![String.IsEmpty(ListItem.Year) | String.IsEmpty(ListItem.Duration)] + [Container.Content(movies) | Container.Content(musicvideos) | Container.Content(albums) | Container.Content(songs)]</visible>
+			<visible>![String.IsEmpty(ListItem.Year) | String.IsEmpty(ListItem.Duration)] + [$EXP[VideoAssetFile] | Container.Content(movies) | Container.Content(musicvideos) | Container.Content(albums) | Container.Content(songs)]</visible>
 		</control>
 		<!-- Duration -->
 		<control type="label">
@@ -756,7 +761,7 @@
 			<font>METF_MediaDetails</font>
 			<textcolor>MediaDetailsDuration</textcolor>
 			<label>$INFO[ListItem.Duration]</label>
-			<visible>!String.IsEmpty(ListItem.Duration) + [Container.Content(movies) | Container.Content(episodes) | Container.Content(musicvideos) | Container.Content(albums) | Container.Content(songs)]</visible>
+			<visible>!String.IsEmpty(ListItem.Duration) + [$EXP[VideoAssetFile] | Container.Content(movies) | Container.Content(episodes) | Container.Content(musicvideos) | Container.Content(albums) | Container.Content(songs)]</visible>
 		</control>
 		<!-- Bullet -->
 		<control type="image">
