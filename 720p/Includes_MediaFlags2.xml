@@ -106,6 +106,7 @@
 				<height>62</height>
 				<control type="image">
 					<include>MediaFlagsVarsWide</include>
+					<animation effect="zoom" center="52,5" start="100" end="62" time="0" condition="$EXP[MediaFlagHasHDRDetail]">Conditional</animation>
 					<texture fallback="flags/VideoHDR/sdr.png">$VAR[MediaFlag_HDRVideo]</texture>
 					<colordiffuse>MediaFlagDiffuse</colordiffuse>
 				</control>
@@ -115,7 +116,19 @@
 					<texture>flags/flag_frame.png</texture>
 					<colordiffuse>MediaFlagBoxDiffuse</colordiffuse>
 				</control>
-			<visible>!String.IsEmpty(ListItem.HdrType) | !String.IsEmpty(VideoPlayer.HdrType)</visible>
+				<control type="label">
+					<posx>7</posx>
+					<posy>32</posy>
+					<width>90</width>
+					<height>21</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>METF_DialogVerySmallBold</font>
+					<textcolor>MediaFlagDiffuse</textcolor>
+					<label>$VAR[MediaFlag_HDRDetail]</label>
+					<visible>$EXP[MediaFlagHasHDRDetail]</visible>
+				</control>
+				<visible>!String.IsEmpty(ListItem.HdrType) | !String.IsEmpty(VideoPlayer.HdrType)</visible>
 			</control>
 
 			<!-- Video Aspect -->

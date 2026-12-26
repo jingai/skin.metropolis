@@ -436,6 +436,11 @@
 		<value condition="String.IsEmpty(ListItem.HdrType)">$INFO[VideoPlayer.HdrType,flags/VideoHDR/,.png]</value>
 		<value>$INFO[ListItem.HdrType,flags/VideoHDR/,.png]</value>
 	</variable>
+	<expression name="MediaFlagHasHDRDetail">[String.IsEqual(ListItem.HdrType,dolbyvision) + !String.IsEmpty(ListItem.HdrDetail)] | [String.IsEmpty(ListItem.HdrType) + String.IsEqual(VideoPlayer.HdrType,dolbyvision) + !String.IsEmpty(VideoPlayer.HdrDetail)]</expression>
+	<variable name="MediaFlag_HDRDetail">
+		<value condition="String.IsEmpty(ListItem.HdrType)">$INFO[VideoPlayer.HdrDetail]</value>
+		<value>$INFO[ListItem.HdrDetail]</value>
+	</variable>
 	<variable name="MediaFlag_VideoAspect">
 		<value condition="String.IsEmpty(ListItem.VideoAspect)">$INFO[VideoPlayer.VideoAspect,flags/VideoAspect/,.png]</value>
 		<value>$INFO[ListItem.VideoAspect,flags/VideoAspect/,.png]</value>
