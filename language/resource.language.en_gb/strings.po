@@ -1274,3 +1274,13 @@ msgstr ""
 msgctxt "#31734"
 msgid "for the hearing impaired"
 msgstr ""
+
+#. Credits in the Games list
+msgctxt "#31735"
+msgid "Developer"
+msgstr ""
+
+#. Credits in the Games list
+msgctxt "#31736"
+msgid "Publisher"
+msgstr ""

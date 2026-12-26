@@ -6,10 +6,14 @@
 		<include>Global_Background</include>
 		<include>Global_Background_Fanart</include>
 		<include>Viewtype_List</include>		<!-- 55 -->
+		<include>GameListDetails</include>
 		<include>Global_ContextFilter</include>
 		<include>Global_AddonInfo</include>
 		<include>Global_ScrollOffsetLabel</include>
-		<include condition="!Skin.HasSetting(Hide_MediaFlags)">MediaInfo</include>
+		<control type="group">
+			<visible>!$EXP[GameListItem]</visible>
+			<include condition="!Skin.HasSetting(Hide_MediaFlags)">MediaInfo</include>
+		</control>
 		<!-- Navigation Menu -->
 		<control type="group">
 			<include>Animation_NavMenu</include>

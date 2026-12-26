@@ -699,7 +699,7 @@
 						<texture fallback="DefaultMusicGenre.jpg">musicgenres/$INFO[ListItem.Label].jpg</texture>
 						<visible>[Window.IsActive(music) | [Window.IsActive(videos) + String.Contains(Container.FolderPath,videodb://musicvideos/)]] + Container.Content(genres)</visible>
 					</control>
-				<!-- Retroplayer Posters (note that this is really ugly (and temporary), it will always display the default icon, then overlay a png over that, then overlay a jpg over that, but there exists no other way to do it yet without library support for games) -->
+				<!-- Game artwork with local PNG and JPG overrides -->
 					<control type="group">
 						<visible>Window.IsActive(games)</visible>
 						<posx>20</posx>
@@ -720,7 +720,7 @@
 							<height>440</height>
 							<fadetime>100</fadetime>
 							<aspectratio align="right" aligny="center">keep</aspectratio>
-							<texture background="true" fallback="DefaultAddonGame.png">$INFO[ListItem.FolderPath]poster.png</texture>
+							<texture background="true" fallback="DefaultAddonGame.png">$VAR[GameListPoster]</texture>
 							<visible>String.IsEmpty(ListItem.FileExtension) + Window.IsActive(games)</visible>
 						</control>
 						<control type="image">
@@ -729,7 +729,7 @@
 							<width>300</width>
 							<height>440</height>
 							<fadetime>100</fadetime>
-							<texture background="true" diffuse="frames/postermatte.png">$INFO[ListItem.Icon]</texture>
+							<texture background="true" diffuse="frames/postermatte.png" fallback="DefaultAddonGame.png">$VAR[GameListPoster]</texture>
 							<aspectratio scalediffuse="false">keep</aspectratio>
 							<visible>!String.IsEmpty(ListItem.FileExtension) + Window.IsActive(games)</visible>
 						</control>
@@ -1131,6 +1131,99 @@
 						<onclick>JumpSMS9</onclick>
 					</item>
 				</content>
+			</control>
+		</control>
+	</include>
+	<!-- Game plugins can supply game tags without setting the directory content. -->
+	<expression name="GameListItem">Window.IsActive(games) + Control.IsVisible(55) + !ListItem.IsFolder + !ListItem.IsParentFolder + !String.Contains(Container.FolderPath,advanced.launcher) + [Container.Content(games) | Container.Content(files) | String.IsEmpty(Container.Content)]</expression>
+	<variable name="GameListPoster">
+		<value condition="$EXP[GameListItem] + !String.IsEmpty(ListItem.Art(poster)) + !String.IsEqual(ListItem.Art(poster),-)">$INFO[ListItem.Art(poster)]</value>
+		<value condition="$EXP[GameListItem] + !String.IsEmpty(ListItem.Art(thumb)) + !String.IsEqual(ListItem.Art(thumb),-)">$INFO[ListItem.Art(thumb)]</value>
+		<value condition="!String.IsEmpty(ListItem.FileExtension)">$INFO[ListItem.Icon]</value>
+		<value>$INFO[ListItem.FolderPath]poster.png</value>
+	</variable>
+	<variable name="GameListStudio">
+		<value condition="!String.IsEmpty(ListItem.Studio)">$INFO[ListItem.Studio]</value>
+		<value>$INFO[ListItem.Property(Studio)]</value>
+	</variable>
+	<include name="GameListCreditLabel">
+		<width>750</width>
+		<height>28</height>
+		<font>METF_PlotTextSmall</font>
+		<textcolor>LowerText</textcolor>
+		<aligny>center</aligny>
+		<scroll>true</scroll>
+	</include>
+	<include name="GameListDetails">
+		<control type="group">
+			<visible>$EXP[GameListItem]</visible>
+			<include>Animation_OpenCloseFade</include>
+			<include>Animation_FadedByMenu</include>
+			<include>Animation_HiddenByInfo</include>
+			<control type="group">
+				<posx>360</posx>
+				<posy>95</posy>
+				<visible>!String.IsEmpty(ListItem.Year) | !String.IsEmpty(ListItem.Platform) | !String.IsEmpty(ListItem.Genre) | !String.IsEmpty(ListItem.Rating) | !String.IsEmpty(ListItem.Players) | !String.IsEmpty(ListItem.AgeRating)</visible>
+				<control type="image">
+					<posy>33</posy>
+					<width>890</width>
+					<height>3</height>
+					<texture>VideoInfoLine.png</texture>
+					<colordiffuse>LowListDivider</colordiffuse>
+				</control>
+				<control type="label">
+					<posx>5</posx>
+					<width>470</width>
+					<height>30</height>
+					<aligny>center</aligny>
+					<font>METF_MediaDetailsSmall</font>
+					<textcolor>MediaDetailsGenre</textcolor>
+					<scroll>true</scroll>
+					<label>$INFO[ListItem.Year,[COLOR=MediaDetailsInfo],[/COLOR]   ]$INFO[ListItem.Platform,,   ]$INFO[ListItem.Genre]</label>
+				</control>
+				<control type="label">
+					<posx>885</posx>
+					<width>390</width>
+					<height>30</height>
+					<align>right</align>
+					<aligny>center</aligny>
+					<font>METF_MediaDetailsSmall</font>
+					<textcolor>MediaDetailsInfo</textcolor>
+					<scroll>true</scroll>
+					<label>$INFO[ListItem.Rating,,/10   ]$INFO[ListItem.Players,[COLOR=MediaDetailsGenre]$LOCALIZE[35172]:[/COLOR] ,   ]$INFO[ListItem.AgeRating]</label>
+				</control>
+			</control>
+			<control type="image">
+				<posx>75</posx>
+				<posy>560</posy>
+				<width>130</width>
+				<height>130</height>
+				<aspectratio>keep</aspectratio>
+				<texture background="true">special://skin/extras/games/platforms/$INFO[ListItem.Platform,,.png]</texture>
+				<visible>!String.IsEmpty(ListItem.Platform) + !Skin.HasSetting(Hide_MediaFlags) + ![[Player.HasAudio | Player.HasVideo] + Skin.HasSetting(MediaOverlay)] + !Control.IsVisible(9905)</visible>
+			</control>
+			<!-- Leave the bottom strip free for now playing and the scroll letter. -->
+			<control type="grouplist">
+				<posx>300</posx>
+				<posy>560</posy>
+				<width>750</width>
+				<height>84</height>
+				<orientation>vertical</orientation>
+				<control type="label">
+					<include>GameListCreditLabel</include>
+					<label>[COLOR=MediaDetailsGenre]$LOCALIZE[20376]:[/COLOR] $INFO[ListItem.OriginalTitle]</label>
+					<visible>!String.IsEmpty(ListItem.OriginalTitle) + !String.IsEqual(ListItem.OriginalTitle,ListItem.Title) + !String.IsEqual(ListItem.OriginalTitle,ListItem.Label)</visible>
+				</control>
+				<control type="label">
+					<include>GameListCreditLabel</include>
+					<label>$INFO[ListItem.Developer,[COLOR=MediaDetailsGenre]$LOCALIZE[31735]:[/COLOR] ,   ]$INFO[ListItem.Publisher,[COLOR=MediaDetailsGenre]$LOCALIZE[31736]:[/COLOR] ,   ]$VAR[GameListStudio,[COLOR=MediaDetailsGenre]$LOCALIZE[572]:[/COLOR] ]</label>
+					<visible>!String.IsEmpty(ListItem.Developer) | !String.IsEmpty(ListItem.Publisher) | !String.IsEmpty(ListItem.Studio) | !String.IsEmpty(ListItem.Property(Studio))</visible>
+				</control>
+				<control type="label">
+					<include>GameListCreditLabel</include>
+					<label>[COLOR=MediaDetailsGenre]$LOCALIZE[20459]:[/COLOR] $INFO[ListItem.Tag]</label>
+					<visible>!String.IsEmpty(ListItem.Tag)</visible>
+				</control>
 			</control>
 		</control>
 	</include>
