@@ -701,7 +701,7 @@
 					</control>
 				<!-- Game artwork with local PNG and JPG overrides -->
 					<control type="group">
-						<visible>Window.IsActive(games)</visible>
+						<visible>Window.IsActive(games) + !Container.Content(addons)</visible>
 						<posx>20</posx>
 						<posy>65</posy>
 						<control type="image">
