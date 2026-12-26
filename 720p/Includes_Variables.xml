@@ -587,6 +587,16 @@
 		<value>$INFO[Window(Home).Property(NextAired.Status)]</value>
     </variable>
 
+	<expression name="HasAudioTrackLanguage">!String.IsEmpty(VideoPlayer.AudioLanguageEx) + !String.IsEqual(VideoPlayer.AudioLanguageEx,$LOCALIZE[13205])</expression>
+	<variable name="AudioTrackDescription">
+		<value condition="!$EXP[HasAudioTrackLanguage] | String.Contains(VideoPlayer.AudioName,VideoPlayer.AudioLanguageEx)">$INFO[VideoPlayer.AudioName]</value>
+		<value>$INFO[VideoPlayer.AudioLanguageEx]$INFO[VideoPlayer.AudioName, – ]</value>
+	</variable>
+	<expression name="HasSubtitleTrackLanguage">!String.IsEmpty(VideoPlayer.SubtitleLanguageEx) + !String.IsEqual(VideoPlayer.SubtitleLanguageEx,$LOCALIZE[13205])</expression>
+	<variable name="SubtitleTrackDescription">
+		<value condition="!$EXP[HasSubtitleTrackLanguage] | String.Contains(VideoPlayer.SubtitleName,VideoPlayer.SubtitleLanguageEx)">$INFO[VideoPlayer.SubtitleName]</value>
+		<value>$INFO[VideoPlayer.SubtitleLanguageEx]$INFO[VideoPlayer.SubtitleName, – ]</value>
+	</variable>
 	<variable name="VideoHWDecoder">
 		<value condition="Player.Process(videohwdecoder)">HW</value>
 		<value>SW</value>
