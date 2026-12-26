@@ -8,7 +8,7 @@
 	</coordinates>
 	<controls>
 		<control type="group">
-			<visible>!Window.IsActive(1101) + !Window.IsActive(GameVideoFilter) + !Window.IsActive(GameViewMode) + !Window.IsActive(GameControllers)</visible>
+			<visible>!Window.IsActive(1101) + !Window.IsActive(GameVideoFilter) + !Window.IsActive(GameViewMode) + !Window.IsActive(GameControllers) + !Window.IsActive(GameDiscManager)</visible>
 			<include>Animation_OpenCloseFade</include>
 			<include>Animation_FadedByOSDSettings</include>
 			<include>OSD_Player_Banner</include>
@@ -110,6 +110,16 @@
 					<texturefocus>buttons/button_gameFO.png</texturefocus>
 					<texturenofocus>buttons/button_game.png</texturenofocus>
 					<onclick>ActivateWindow(GameControllers)</onclick>
+				</control>
+				<control type="button" id="46">
+					<description>Disc menu</description>
+					<include>Animation_ButtonFocus</include>
+					<height>60</height>
+					<width>60</width>
+					<texturefocus>osd/osd_button_playlist_fo.png</texturefocus>
+					<texturenofocus>osd/osd_button_playlist_nf.png</texturenofocus>
+					<visible>RetroPlayer.SupportsEject</visible>
+					<onclick>ActivateWindow(GameDiscManager)</onclick>
 				</control>
 				<control type="button" id="50">
 					<description>View stretch button</description>

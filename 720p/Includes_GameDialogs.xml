@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<include name="GameDialogControllers">
+		<control type="group">
+			<width>1280</width>
+			<height>720</height>
+
+			<control type="image">
+				<posx>0</posx>
+				<posy>0</posy>
+				<width>1280</width>
+				<height>720</height>
+				<texture background="true">frames/Menu_Glass2c.png</texture>
+				<colordiffuse>BackgroundColor</colordiffuse>
+			</control>
+
+			<control type="group">
+				<width>1820</width>
+				<height>690</height>
+				<control type="label" id="2">
+					<description>Window Title</description>
+					<left>470</left>
+					<top>30</top>
+					<right>100</right>
+					<height>70</height>
+					<font>METF_TitleTextMedium</font>
+					<label>$LOCALIZE[35058]</label>
+					<aligny>center</aligny>
+					<textcolor>GlobalHeading</textcolor>
+					<shadowcolor>black</shadowcolor>
+				</control>
+			</control>
+
+			<!-- controller selection column -->
+			<control type="group">
+				<left>65</left>
+				<width>300</width>
+				<top>90</top>
+				<height>590</height>
+
+				<control type="label">
+					<description>Controller profiles grouplist heading</description>
+					<top>0</top>
+					<left>0</left>
+					<width>300</width>
+					<height>25</height>
+					<font>METF_TitleTextMedium</font>
+					<label>$LOCALIZE[35050]</label>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textcolor>GlobalHeading</textcolor>
+				</control>
+
+				<control type="grouplist" id="3">
+					<description>Controller profiles grouplist</description>
+					<top>30</top>
+					<left>0</left>
+					<width>300</width>
+					<height>520</height>
+					<onleft>9001</onleft>
+					<onright>5</onright>
+					<onup>3</onup>
+					<ondown>3</ondown>
+				</control>
+
+				<control type="button" id="10">
+					<description>Default controller button</description>
+					<height>30</height>
+					<width>300</width>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>METF_ContextValue</font>
+					<textcolor>DialogDropdownColor</textcolor>
+					<shadowcolor>black</shadowcolor>
+					<texturefocus colordiffuse="FocusBar">ButtonFO2Wide.png</texturefocus>
+					<texturenofocus />
+				</control>
+			</control>
+
+			<!-- Game controller image -->
+			<control type="gamecontroller" id="31">
+				<left>400</left>
+				<top>140</top>
+				<width>480</width>
+				<height>480</height>
+			</control>
+
+			<!-- button selection column -->
+			<control type="group">
+				<left>900</left>
+				<width>300</width>
+				<top>90</top>
+				<height>590</height>
+				<control type="label">
+					<description>Feature list heading</description>
+					<top>0</top>
+					<left>0</left>
+					<width>300</width>
+					<height>25</height>
+					<font>METF_TitleTextMedium</font>
+					<label>$LOCALIZE[35059]</label>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textcolor>GlobalHeading</textcolor>
+				</control>
+				<control type="grouplist" id="5">
+					<description>Features grouplist</description>
+					<top>30</top>
+					<left>0</left>
+					<width>300</width>
+					<height>520</height>
+					<onleft>3</onleft>
+					<onright>998</onright>
+					<onup>5</onup>
+					<ondown>5</ondown>
+					<pagecontrol>998</pagecontrol>
+				</control>
+				<control type="button" id="7">
+					<description>Default feature button</description>
+					<height>30</height>
+					<width>300</width>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>METF_ContextValue</font>
+					<textcolor>DialogDropdownColor</textcolor>
+					<shadowcolor>black</shadowcolor>
+					<texturefocus colordiffuse="FocusBar">ButtonFO2Wide.png</texturefocus>
+					<texturenofocus />
+				</control>
+				<control type="label" id="8">
+					<description>Feature group title</description>
+					<top>0</top>
+					<left>0</left>
+					<height>30</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>METF_TitleTextMedium</font>
+					<textcolor>grey</textcolor>
+					<shadowcolor>black</shadowcolor>
+				</control>
+			</control>
+
+			<control type="image" id="9">
+				<description>Feature separator image</description>
+				<height>1</height>
+				<texture colordiffuse="AAAAAAAA" border="1">FocusLine.png</texture>
+			</control>
+
+			<!-- Scroll Bar -->
+			<control type="scrollbar" id="998">
+				<include>Animation_OpenCloseFade</include>
+				<include>Animation_FadedByMenu</include>
+				<posx>365</posx>
+				<posy>128</posy>
+				<width>22</width>
+				<height>376</height>
+				<visible allowhiddenfocus="true">Control.HasFocus(998) | Container.Scrolling</visible>
+				<texturesliderbackground></texturesliderbackground>
+				<textureslidernib>ScrollbarVnibFO.png</textureslidernib>
+				<textureslidernibfocus>ScrollbarVnibFO.png</textureslidernibfocus>
+				<onleft>5</onleft>
+				<onright>9001</onright>
+				<showonepage>true</showonepage>
+				<orientation>vertical</orientation>
+				<animation effect="fade" start="0" end="100" time="400" condition="Control.HasFocus(998) | Container.Scrolling">Conditional</animation>
+			</control>
+		</control>
+	</include>
+
+	<variable name="GameDiscHeading">
+		<!-- Keep the originating action visible when choosing a disc to select or remove. -->
+		<value condition="String.IsEqual(Window.Property(GameDiscManager.ShowDiscList),true)">$INFO[Container(3).ListItem.Label]</value>
+		<value>$LOCALIZE[35272]</value>
+	</variable>
+	<variable name="GameDiscSelection">
+		<value condition="RetroPlayer.EmptyTray">$LOCALIZE[35274]</value>
+		<value>$INFO[RetroPlayer.DiscLabel]</value>
+	</variable>
+
+	<include name="GameDiscFocus">
+		<control type="image">
+			<width>760</width>
+			<height>64</height>
+			<texture>ButtonFO.png</texture>
+			<animation effect="fade" start="100" end="50" condition="Control.HasFocus(108322)">Conditional</animation>
+		</control>
+	</include>
+	<include name="GameDiscMenuRow">
+		<control type="label">
+			<left>20</left>
+			<width>300</width>
+			<height>64</height>
+			<aligny>center</aligny>
+			<font>METF_DialogLarge</font>
+			<label>$INFO[ListItem.Label]</label>
+			<animation effect="fade" start="100" end="45" time="100" condition="String.IsEqual(ListItem.Property(EnableOnEject),true) + !RetroPlayer.DiscEjected">Conditional</animation>
+		</control>
+		<control type="label">
+			<left>340</left>
+			<width>400</width>
+			<height>64</height>
+			<align>right</align>
+			<aligny>center</aligny>
+			<font>METF_ContextValue</font>
+			<label>$INFO[ListItem.Label2]</label>
+		</control>
+	</include>
+	<include name="GameDiscListRow">
+		<control type="image">
+			<left>20</left>
+			<top>12</top>
+			<width>40</width>
+			<height>40</height>
+			<texture>CD.png</texture>
+			<visible>!String.IsEqual(ListItem.Property(GameDiscManager.IsNoDisc),true)</visible>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<width>660</width>
+			<height>64</height>
+			<aligny>center</aligny>
+			<font>METF_DialogLarge</font>
+			<selectedcolor>DialogTextFO</selectedcolor>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+	</include>
+
+	<include name="GameDialogDiscManager">
+		<control type="group">
+			<left>180</left>
+			<top>102</top>
+			<width>920</width>
+			<height>516</height>
+			<control type="image">
+				<width>920</width>
+				<height>516</height>
+				<texture>frames/Menu_Glass2c.png</texture>
+				<colordiffuse>BackgroundColor</colordiffuse>
+			</control>
+			<control type="label">
+				<left>80</left>
+				<top>60</top>
+				<width>760</width>
+				<height>48</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>METF_TitleTextMedium</font>
+				<textcolor>GlobalHeading</textcolor>
+				<shadowcolor>black</shadowcolor>
+				<label>$VAR[GameDiscHeading]</label>
+			</control>
+			<control type="group">
+				<left>80</left>
+				<top>124</top>
+				<visible>String.IsEqual(Window.Property(GameDiscManager.ShowMenu),true)</visible>
+				<control type="list" id="3">
+					<width>760</width>
+					<height>320</height>
+					<onup>3</onup>
+					<ondown>3</ondown>
+					<itemlayout width="760" height="64">
+						<include>GameDiscMenuRow</include>
+					</itemlayout>
+					<focusedlayout width="760" height="64">
+						<include>GameDiscFocus</include>
+						<include>GameDiscMenuRow</include>
+					</focusedlayout>
+					<!-- Kodi dispatches these five actions by position and updates both status labels. -->
+					<content>
+						<item id="108323">
+							<label>$LOCALIZE[35280]</label>
+							<label2>$LOCALIZE[35274]</label2>
+							<property name="EnableOnEject">true</property>
+						</item>
+						<item id="108324">
+							<label>$LOCALIZE[35275]</label>
+						</item>
+						<item id="108325">
+							<label>$LOCALIZE[15019]</label>
+							<property name="EnableOnEject">true</property>
+						</item>
+						<item id="108326">
+							<label>$LOCALIZE[15015]</label>
+							<property name="EnableOnEject">true</property>
+						</item>
+						<item id="108327">
+							<label>$LOCALIZE[35277]</label>
+						</item>
+					</content>
+				</control>
+			</control>
+			<control type="group">
+				<left>80</left>
+				<top>124</top>
+				<visible>String.IsEqual(Window.Property(GameDiscManager.ShowDiscList),true)</visible>
+				<control type="list" id="108321">
+					<width>760</width>
+					<height>256</height>
+					<onup>108321</onup>
+					<ondown>108321</ondown>
+					<onright>108322</onright>
+					<pagecontrol>108322</pagecontrol>
+					<itemlayout width="760" height="64">
+						<include>GameDiscListRow</include>
+					</itemlayout>
+					<focusedlayout width="760" height="64">
+						<include>GameDiscFocus</include>
+						<include>GameDiscListRow</include>
+					</focusedlayout>
+				</control>
+				<control type="scrollbar" id="108322">
+					<left>770</left>
+					<width>18</width>
+					<height>256</height>
+					<orientation>vertical</orientation>
+					<texturesliderbackground />
+					<textureslidernib>ScrollbarVnibFO.png</textureslidernib>
+					<textureslidernibfocus>ScrollbarVnibFO.png</textureslidernibfocus>
+					<showonepage>false</showonepage>
+					<onleft>108321</onleft>
+				</control>
+				<control type="label">
+					<left>20</left>
+					<top>268</top>
+					<width>720</width>
+					<height>52</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>METF_ContextValue</font>
+					<label>[COLOR GlobalHeading]$LOCALIZE[35273]:[/COLOR] $VAR[GameDiscSelection]</label>
+					<scroll>true</scroll>
+				</control>
+			</control>
+		</control>
+	</include>
+</includes>
