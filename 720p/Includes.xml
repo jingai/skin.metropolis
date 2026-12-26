@@ -1865,8 +1865,13 @@
 			<include condition="String.IsEqual(Skin.String(OSDFade),Complete) + String.IsEqual(Skin.String(OSDFadeTime),30)">Animation_FadeOSD30</include>
 			<control type="label">
 				<include>OSD_Player_Labels</include>
+				<label>$VAR[SeekStepLabel]</label>
+				<visible>$EXP[PendingSeekStep]</visible>
+			</control>
+			<control type="label">
+				<include>OSD_Player_Labels</include>
 				<label>[UPPERCASE]$LOCALIZE[112][/UPPERCASE]</label>
-				<visible>Player.Paused</visible>
+				<visible>Player.Paused + !$EXP[PendingSeekStep]</visible>
 			</control>
 			<control type="label">
 				<include>OSD_Player_Labels</include>
@@ -1922,23 +1927,23 @@
 			<control type="label">
 				<include>OSD_Player_Labels</include>
 				<label>[UPPERCASE]$LOCALIZE[31244][/UPPERCASE]</label>
-				<visible>Player.Playing + ![Player.SeekBar | Player.HasPerformedSeek(3)] + !Player.IsTempo</visible>
+				<visible>Player.Playing + ![Player.SeekBar | Player.HasPerformedSeek(3)] + !Player.IsTempo + !$EXP[PendingSeekStep]</visible>
 			</control>
 			<control type="label">
 				<include>OSD_Player_Labels</include>
 				<label>[UPPERCASE]$INFO[Player.SeekOffset][/UPPERCASE]</label>
-				<visible>Player.HasPerformedSeek(3) + ![Player.Paused | Player.Forwarding | Player.Rewinding] + !Player.IsTempo</visible>
+				<visible>Player.HasPerformedSeek(3) + ![Player.Paused | Player.Forwarding | Player.Rewinding] + !Player.IsTempo + !$EXP[PendingSeekStep]</visible>
 			</control>
 			<!--labels while at not normal speed -->
 			<control type="label">
 				<include>OSD_Player_Labels</include>
 				<label>[UPPERCASE]$INFO[Player.PlaySpeed,+,X][/UPPERCASE] [UPPERCASE]$LOCALIZE[31244][/UPPERCASE]</label>
-				<visible>Player.Playing + ![Player.SeekBar | Player.HasPerformedSeek(3)] + Player.IsTempo</visible>
+				<visible>Player.Playing + ![Player.SeekBar | Player.HasPerformedSeek(3)] + Player.IsTempo + !$EXP[PendingSeekStep]</visible>
 			</control>
 			<control type="label">
 				<include>OSD_Player_Labels</include>
 				<label>[UPPERCASE]$INFO[Player.PlaySpeed,+,X][/UPPERCASE] [UPPERCASE]$INFO[Player.SeekOffset][/UPPERCASE]</label>
-				<visible>Player.HasPerformedSeek(3) + ![Player.Paused | Player.Forwarding | Player.Rewinding] + Player.IsTempo</visible>
+				<visible>Player.HasPerformedSeek(3) + ![Player.Paused | Player.Forwarding | Player.Rewinding] + Player.IsTempo + !$EXP[PendingSeekStep]</visible>
 			</control>
 		</control>
 	</include>

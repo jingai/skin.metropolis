@@ -558,6 +558,12 @@
 		<value condition="Integer.IsGreater(Player.ChapterCount,1) + !VideoPlayer.Content(LiveTV)">$INFO[Player.Chapter,$LOCALIZE[21396]: ]$INFO[Player.ChapterCount, / ]$INFO[Player.ChapterName,[COLOR=TitleText] - (,)[/COLOR]]</value>
 		<value>$INFO[VideoPlayer.Tagline]</value>
 	</variable>
+	<!-- A completed seek can retain its last step after the pending size clears. -->
+	<expression name="PendingSeekStep">Player.Seeking + String.IsEmpty(Player.SeekNumeric) + !String.IsEmpty(Player.SeekStepSize) + !String.IsEmpty(Player.SeekStepValue) + ![Player.Forwarding | Player.Rewinding]</expression>
+	<variable name="SeekStepLabel">
+		<value condition="Player.IsTempo">$INFO[Player.PlaySpeed,+,X] $INFO[Player.SeekStepValue]</value>
+		<value>$INFO[Player.SeekStepValue]</value>
+	</variable>
 	<variable name="SeekTimeLabel">
  		<value condition="!String.IsEmpty(Player.SeekNumeric)">[B]$INFO[Player.SeekNumeric(hh:mm:ss)][/B]</value>
  		<value condition="Player.Seeking">$INFO[Player.SeekTime]$INFO[Player.Duration, [COLOR TextNF]/[/COLOR] ]</value>
