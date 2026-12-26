@@ -61,6 +61,21 @@
 		<value condition="String.IsEqual(Skin.String(WidgetBackgroundOrder),fanart)">Fanart-Landscape-Thumbnail</value>
 		<value condition="String.IsEqual(Skin.String(WidgetBackgroundOrder),landscape)">Landscape-Fanart-Thumbnail</value>
 	</variable>
+	<variable name="MovieVersionTitle">
+		<!-- A grouped movie represents all versions. Asset lists already use Kodi's version labels. -->
+		<value condition="!String.IsEqual(ListItem.DBType,movie) | ListItem.IsFolder | ListItem.IsParentFolder | ListItem.IsVideoExtra">$INFO[ListItem.Label]</value>
+		<value condition="!String.IsEmpty(ListItem.VideoVersionName) + !String.IsEmpty(ListItem.Title) + !String.IsEqual(ListItem.Title,ListItem.Label) + String.IsEqual(ListItem.Label,ListItem.VideoVersionName)">$INFO[ListItem.Title]$INFO[ListItem.VideoVersionName, (,)]</value>
+		<value condition="String.IsEmpty(ListItem.VideoVersionName) | ListItem.IsDefaultVideoVersionName">$INFO[ListItem.Label]</value>
+		<value condition="ListItem.HasVideoVersions + !System.GetBool(videolibrary.flattenversions) + !Window.IsActive(videoplaylist) + !$EXP[VideoAssetList]">$INFO[ListItem.Label]</value>
+		<value condition="String.IsEmpty(ListItem.Label)">$INFO[ListItem.Title]$INFO[ListItem.VideoVersionName, (,)]</value>
+		<value condition="!String.IsEqual(ListItem.Label,ListItem.Title) + String.Contains(ListItem.Label,ListItem.VideoVersionName)">$INFO[ListItem.Label]</value>
+		<value>$INFO[ListItem.Label]$INFO[ListItem.VideoVersionName, (,)]</value>
+	</variable>
+	<variable name="VideoListTitle">
+		<value condition="$EXP[VideoAssetList]">$VAR[ListItemTitle]</value>
+		<value condition="String.IsEqual(ListItem.DBType,movie) + !String.Contains(Container.FolderPath,plugin)">$VAR[MovieVersionTitle]</value>
+		<value>$VAR[ListItemTitle]</value>
+	</variable>
 	<variable name="ListItemTitle">
 		<value condition="Container.Content(videoassets) + $EXP[VideoAssetFile] + ListItem.IsVideoExtra">$LOCALIZE[40211] · $INFO[ListItem.Label]</value>
 		<value condition="Container.Content(videoassets) + $EXP[VideoAssetFile] + !String.IsEmpty(ListItem.VideoVersionName)">$LOCALIZE[40210] · $INFO[ListItem.Label]</value>

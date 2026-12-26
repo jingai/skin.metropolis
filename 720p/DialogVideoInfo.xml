@@ -39,7 +39,7 @@
 				<scrollspeed>20</scrollspeed>
 				<font>METF_TitleTextLarge</font>
 				<textcolor>TextNF</textcolor>
-				<info>ListItem.Label</info>
+				<label>$VAR[MovieVersionTitle]</label>
 				<!-- Title was overlapping progress dialog.  this is probably not the best way to fix this, but it works. -->
 				<visible>!String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(extendedprogressdialog)</visible>
 			</control>
