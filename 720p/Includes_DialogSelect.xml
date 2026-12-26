@@ -226,6 +226,154 @@
 		</control>
 	</include>
 
+	<include name="VideoStreamSelectLayout">
+		<control type="group">
+			<include>Animation_CommonFade</include>
+			<posy>-65</posy>
+			<control type="image">
+				<posx>440</posx>
+				<posy>158</posy>
+				<width>840</width>
+				<height>38</height>
+				<texture>ButtonFO.png</texture>
+				<animation effect="fade" start="100" end="70" condition="True">Conditional</animation>
+			</control>
+			<control type="label" id="2">
+				<description>Item count</description>
+				<posx>460</posx>
+				<posy>158</posy>
+				<width>790</width>
+				<height>38</height>
+				<font>METF_ContextValue</font>
+				<textcolor>ButtonText</textcolor>
+				<aligny>center</aligny>
+			</control>
+			<!-- Kodi registers both views and selects list 6 for video streams. -->
+			<control type="list" id="3">
+				<onup>3</onup>
+				<ondown>3</ondown>
+				<include>VideoStreamSelectList</include>
+			</control>
+			<control type="list" id="6">
+				<onup>6</onup>
+				<ondown>6</ondown>
+				<include>VideoStreamSelectList</include>
+			</control>
+			<control type="scrollbar" id="61">
+				<posx>1262</posx>
+				<posy>206</posy>
+				<width>18</width>
+				<height>380</height>
+				<visible allowhiddenfocus="true">Control.HasFocus(61)</visible>
+				<texturesliderbackground></texturesliderbackground>
+				<textureslidernibfocus>ScrollbarVnibFO.png</textureslidernibfocus>
+				<onleft condition="Control.IsVisible(6)">6</onleft>
+				<onleft condition="!Control.IsVisible(6)">3</onleft>
+				<onright>noop</onright>
+				<showonepage>true</showonepage>
+				<orientation>vertical</orientation>
+			</control>
+			<control type="button" id="7">
+				<description>Cancel button</description>
+				<posx>0</posx>
+				<posy>206</posy>
+				<include>SettingsLabelLeft</include>
+				<onleft>noop</onleft>
+				<onright condition="Control.IsVisible(6)">6</onright>
+				<onright condition="!Control.IsVisible(6)">3</onright>
+			</control>
+		</control>
+	</include>
+
+	<include name="VideoStreamSelectList">
+		<posx>440</posx>
+		<posy>206</posy>
+		<width>810</width>
+		<height>380</height>
+		<onleft>7</onleft>
+		<onright>61</onright>
+		<pagecontrol>61</pagecontrol>
+		<itemlayout height="76" width="810">
+			<include>VideoStreamSelectItem</include>
+		</itemlayout>
+		<focusedlayout height="76" width="810">
+			<control type="image">
+				<width>810</width>
+				<height>76</height>
+				<texture>ButtonFO.png</texture>
+				<animation effect="fade" start="100" end="50" condition="![Control.HasFocus(6) | Control.HasFocus(3)]">Conditional</animation>
+			</control>
+			<include>VideoStreamSelectItem</include>
+		</focusedlayout>
+	</include>
+
+	<include name="VideoStreamSelectItem">
+		<control type="image">
+			<posx>10</posx>
+			<posy>18</posy>
+			<width>40</width>
+			<height>40</height>
+			<aspectratio>keep</aspectratio>
+			<texture>buttons/button_radio_on.png</texture>
+			<visible>ListItem.IsSelected</visible>
+		</control>
+		<control type="label">
+			<posx>58</posx>
+			<posy>3</posy>
+			<width>732</width>
+			<height>36</height>
+			<font>METF_ContextValue</font>
+			<textcolor>SettingsDetail</textcolor>
+			<focusedcolor>ButtonText</focusedcolor>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label>$VAR[VideoStreamTitle]$INFO[ListItem.Property(stream.language), (,)]$VAR[VideoStreamDefault,  •  ]$VAR[VideoStreamForced,  •  ]$VAR[VideoStreamCaptions,  •  ]$VAR[VideoStreamAudioDescription,  •  ]</label>
+		</control>
+		<control type="label">
+			<posx>58</posx>
+			<posy>39</posy>
+			<width>732</width>
+			<height>32</height>
+			<font>METF_DialogSmall</font>
+			<textcolor>SettingsDetail</textcolor>
+			<focusedcolor>ButtonText</focusedcolor>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label>$VAR[VideoStreamResolution,,   ]$INFO[ListItem.Property(stream.codec),,   ]$VAR[VideoStreamHDR,,   ]$INFO[ListItem.Property(stream.fps),, FPS   ]$VAR[VideoStreamBitrate,,   ]$VAR[VideoStreamStereoMode]</label>
+		</control>
+	</include>
+
+	<variable name="VideoStreamTitle">
+		<value condition="!String.IsEmpty(ListItem.Label)">$INFO[ListItem.Label]</value>
+		<value>$LOCALIZE[38031] $INFO[ListItem.CurrentItem]</value>
+	</variable>
+	<variable name="VideoStreamDefault">
+		<value condition="ListItem.Property(stream.isdefault)">$LOCALIZE[39105]</value>
+	</variable>
+	<variable name="VideoStreamForced">
+		<value condition="ListItem.Property(stream.isforced)">$LOCALIZE[39106]</value>
+	</variable>
+	<variable name="VideoStreamCaptions">
+		<value condition="ListItem.Property(stream.ishearingimpaired)">$LOCALIZE[39107]</value>
+	</variable>
+	<variable name="VideoStreamAudioDescription">
+		<value condition="ListItem.Property(stream.isvisualimpaired)">$LOCALIZE[39108]</value>
+	</variable>
+	<variable name="VideoStreamResolution">
+		<value condition="!String.StartsWith(ListItem.Property(stream.resolution),0x) + !String.EndsWith(ListItem.Property(stream.resolution),x0)">$INFO[ListItem.Property(stream.resolution)]</value>
+	</variable>
+	<variable name="VideoStreamHDR">
+		<value condition="String.IsEqual(ListItem.Property(stream.hdrtype),dolbyvision)">Dolby Vision</value>
+		<value condition="String.IsEqual(ListItem.Property(stream.hdrtype),hdr10plus)">HDR10+</value>
+		<value condition="!String.IsEmpty(ListItem.Property(stream.hdrtype))">[UPPERCASE]$INFO[ListItem.Property(stream.hdrtype)][/UPPERCASE]</value>
+	</variable>
+	<variable name="VideoStreamBitrate">
+		<value condition="Integer.IsGreater(ListItem.Property(stream.bitrate),0)">$INFO[ListItem.Property(stream.bitrate),, $LOCALIZE[25019]]</value>
+	</variable>
+	<variable name="VideoStreamStereoMode">
+		<value condition="ListItem.Property(stream.is3d)">$INFO[ListItem.Property(stream.stereomode)]</value>
+	</variable>
+
 			<!-- WIP ?x1 selector -->
 	<include name="GameDialogSelectViewFilter">
 		<control type="group">
