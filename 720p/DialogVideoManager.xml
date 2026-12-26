@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">50</defaultcontrol>
+	<controls>
+		<include>Animation_OpenCloseFade</include>
+		<include>Global_Background</include>
+
+		<!-- Kodi supplies the manager heading and movie title. -->
+		<control type="label" id="2">
+			<posx>30</posx>
+			<posy>10</posy>
+			<width>1220</width>
+			<height>40</height>
+			<font>METF_Heading</font>
+			<textcolor>GlobalHeading</textcolor>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label></label>
+		</control>
+
+		<!-- Kodi handles asset actions and enables them for the selected item. -->
+		<control type="grouplist" id="7001">
+			<posx>0</posx>
+			<posy>120</posy>
+			<width>380</width>
+			<height>440</height>
+			<orientation>vertical</orientation>
+			<align>center</align>
+			<onup>7001</onup>
+			<ondown>7001</ondown>
+			<onleft>noop</onleft>
+			<onright condition="Integer.IsGreater(Container(50).NumItems,0)">50</onright>
+			<control type="button" id="21">
+				<include>SettingsLabelLeft</include>
+				<label>$LOCALIZE[208]</label>
+			</control>
+			<control type="button" id="22">
+				<include>SettingsLabelLeft</include>
+				<label>$LOCALIZE[40014]</label>
+				<visible>Window.IsVisible(managevideoversions)</visible>
+			</control>
+			<control type="button" id="23">
+				<include>SettingsLabelLeft</include>
+				<label>$LOCALIZE[40015]</label>
+				<visible>Window.IsVisible(managevideoextras)</visible>
+			</control>
+			<control type="button" id="27">
+				<include>SettingsLabelLeft</include>
+				<label>$LOCALIZE[13511]</label>
+			</control>
+			<control type="button" id="24">
+				<include>SettingsLabelLeft</include>
+				<label>$LOCALIZE[40004]</label>
+				<visible>Window.IsVisible(managevideoversions)</visible>
+			</control>
+			<control type="button" id="28">
+				<include>SettingsLabelLeft</include>
+				<label>$LOCALIZE[118]</label>
+				<visible>Window.IsVisible(managevideoextras)</visible>
+			</control>
+			<control type="button" id="26">
+				<include>SettingsLabelLeft</include>
+				<label>$LOCALIZE[15015]</label>
+			</control>
+			<control type="button" id="25">
+				<include>SettingsLabelLeft</include>
+				<label>$LOCALIZE[40023]</label>
+				<visible>Window.IsVisible(managevideoversions)</visible>
+			</control>
+			<control type="button" id="30">
+				<include>SettingsLabelLeft</include>
+				<label>$LOCALIZE[15067]</label>
+				<onclick>Close</onclick>
+			</control>
+		</control>
+
+		<!-- Asset artwork -->
+		<control type="group">
+			<posx>400</posx>
+			<posy>120</posy>
+			<visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+			<control type="image">
+				<width>300</width>
+				<height>440</height>
+				<aspectratio>keep</aspectratio>
+				<fadetime>100</fadetime>
+				<texture background="true" fallback="DefaultVideoCover.png">$INFO[Container(50).ListItem.Art(poster)]</texture>
+				<visible>!String.IsEmpty(Container(50).ListItem.Art(poster)) + !String.IsEqual(Container(50).ListItem.Art(poster),-)</visible>
+			</control>
+			<control type="image">
+				<width>300</width>
+				<height>440</height>
+				<aspectratio>keep</aspectratio>
+				<fadetime>100</fadetime>
+				<texture background="true" fallback="DefaultVideoCover.png">$INFO[Container(50).ListItem.Icon]</texture>
+				<visible>String.IsEmpty(Container(50).ListItem.Art(poster)) | String.IsEqual(Container(50).ListItem.Art(poster),-)</visible>
+			</control>
+		</control>
+
+		<!-- Kodi marks the default version as selected independently of list focus. -->
+		<control type="list" id="50">
+			<posx>720</posx>
+			<posy>120</posy>
+			<width>540</width>
+			<height>440</height>
+			<onup>50</onup>
+			<ondown>50</ondown>
+			<!-- Select the current row before moving to Play, including after paging. -->
+			<onleft>Action(Select)</onleft>
+			<onright>60</onright>
+			<pagecontrol>60</pagecontrol>
+			<scrolltime>120</scrolltime>
+			<itemlayout width="540" height="44">
+				<control type="image">
+					<posx>5</posx>
+					<posy>2</posy>
+					<width>40</width>
+					<height>40</height>
+					<aspectratio>keep</aspectratio>
+					<texture>buttons/button_radio_on.png</texture>
+					<visible>Window.IsVisible(managevideoversions) + ListItem.IsSelected</visible>
+				</control>
+				<control type="label">
+					<posx>50</posx>
+					<width>475</width>
+					<height>44</height>
+					<font>METF_DialogLarge</font>
+					<textcolor>TextNF</textcolor>
+					<selectedcolor>TextFO</selectedcolor>
+					<aligny>center</aligny>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</itemlayout>
+			<focusedlayout width="540" height="44">
+				<control type="image">
+					<width>540</width>
+					<height>44</height>
+					<texture>ButtonFO.png</texture>
+					<animation effect="fade" start="100" end="50" condition="!Control.HasFocus(50)">Conditional</animation>
+				</control>
+				<control type="image">
+					<posx>5</posx>
+					<posy>2</posy>
+					<width>40</width>
+					<height>40</height>
+					<aspectratio>keep</aspectratio>
+					<texture>buttons/button_radio_on.png</texture>
+					<visible>Window.IsVisible(managevideoversions) + ListItem.IsSelected</visible>
+				</control>
+				<control type="label">
+					<posx>50</posx>
+					<width>475</width>
+					<height>44</height>
+					<font>METF_DialogLargeBold</font>
+					<textcolor>ButtonText</textcolor>
+					<selectedcolor>ButtonText</selectedcolor>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</focusedlayout>
+		</control>
+		<control type="scrollbar" id="60">
+			<posx>1262</posx>
+			<posy>120</posy>
+			<width>18</width>
+			<height>440</height>
+			<onleft>50</onleft>
+			<onright>noop</onright>
+			<texturesliderbackground></texturesliderbackground>
+			<textureslidernibfocus>ScrollbarVnibFO.png</textureslidernibfocus>
+			<showonepage>false</showonepage>
+			<orientation>vertical</orientation>
+		</control>
+		<control type="label">
+			<posx>720</posx>
+			<posy>318</posy>
+			<width>540</width>
+			<height>44</height>
+			<font>METF_DialogLarge</font>
+			<textcolor>SettingsDetail</textcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<label>$LOCALIZE[2080]</label>
+			<visible>!Integer.IsGreater(Container(50).NumItems,0)</visible>
+		</control>
+		<control type="label">
+			<posx>30</posx>
+			<posy>610</posy>
+			<width>1220</width>
+			<height>40</height>
+			<font>METF_ContextValue</font>
+			<textcolor>SettingsDetail</textcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label>$INFO[Container(50).ListItem.DecodedFileNameAndPath]</label>
+		</control>
+		<include condition="Skin.HasSetting(DebugGrid)">Object_DebugGrid</include>
+	</controls>
+</window>

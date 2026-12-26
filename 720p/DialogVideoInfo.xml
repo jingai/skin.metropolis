@@ -546,6 +546,24 @@
 				<include>Animation_ButtonFocus</include>
 			</control>
 
+			<!-- Kodi enables Choose Art (10) for writable profiles and rating (7) for non-plugin movies. -->
+			<control type="button" id="14">
+				<description>Manage Versions</description>
+				<include>VideoInfoButton</include>
+				<texturenofocus>buttons/button_layers.png</texturenofocus>
+				<texturefocus>buttons/button_layersFO.png</texturefocus>
+				<include>Animation_ButtonFocus</include>
+				<visible>String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.DBID) + !ListItem.IsVideoExtra + Control.IsEnabled(10) + Control.IsEnabled(7)</visible>
+			</control>
+			<control type="button" id="15">
+				<description>Manage Extras</description>
+				<include>VideoInfoButton</include>
+				<texturenofocus>osd/osd_button_video_nf.png</texturenofocus>
+				<texturefocus>osd/osd_button_video_fo.png</texturefocus>
+				<include>Animation_ButtonFocus</include>
+				<visible>String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.DBID) + !ListItem.IsVideoExtra + Control.IsEnabled(10) + Control.IsEnabled(7)</visible>
+			</control>
+
 			<!-- Artwork Downloading Button, artwork.beef -->
 			<control type="button" id="20">
 				<include>VideoInfoButton</include>
@@ -647,6 +665,18 @@
 				<include>VideoInfoButtonLabel</include>
 				<label>$LOCALIZE[20339]</label>
 				<visible>ControlGroup(7003).HasFocus(13)</visible>
+			</control>
+			<control type="label">
+				<description>Manage Versions</description>
+				<include>VideoInfoButtonLabel</include>
+				<label>$LOCALIZE[40000]</label>
+				<visible>ControlGroup(7003).HasFocus(14)</visible>
+			</control>
+			<control type="label">
+				<description>Manage Extras</description>
+				<include>VideoInfoButtonLabel</include>
+				<label>$LOCALIZE[40211]</label>
+				<visible>ControlGroup(7003).HasFocus(15)</visible>
 			</control>
 		</control>
 
