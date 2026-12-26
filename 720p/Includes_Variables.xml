@@ -740,4 +740,9 @@
 		<value condition="Integer.IsGreater(PVR.ClientCount,1) + !String.IsEmpty(ListItem.PVRInstanceName)">$INFO[ListItem.PVRInstanceName]</value>
 		<value condition="Integer.IsGreater(PVR.ClientCount,1) + !String.IsEmpty(ListItem.PVRClientName)">$INFO[ListItem.PVRClientName]</value>
 	</variable>
+	<variable name="RadioProviderTitle">
+		<value condition="PVR.IsPlayingRadio + String.IsEmpty(MusicPlayer.Title)">$INFO[MusicPlayer.MediaProviders]</value>
+		<value condition="PVR.IsPlayingRadio">$INFO[MusicPlayer.Title]$INFO[MusicPlayer.MediaProviders,  •  ]</value>
+		<value>$INFO[MusicPlayer.Title]</value>
+	</variable>
 </includes>

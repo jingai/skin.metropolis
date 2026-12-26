@@ -1970,6 +1970,20 @@
 				<texture>osd/osd_dialog_bg_top.png</texture>
 				<colordiffuse>OSDBackgroundColor</colordiffuse>
 			</control>
+			<control type="label">
+				<description>Live TV media providers</description>
+				<posx>1255</posx>
+				<posy>52</posy>
+				<width>190</width>
+				<height>26</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>METF_DialogVerySmall</font>
+				<textcolor>TextNF</textcolor>
+				<scroll>true</scroll>
+				<label>$INFO[VideoPlayer.MediaProviders]</label>
+				<visible>Window.IsActive(FullscreenInfo) + PVR.IsPlayingTV + !String.IsEmpty(VideoPlayer.MediaProviders)</visible>
+			</control>
 			<!-- Live TV programme rating below the clock -->
 			<control type="grouplist">
 				<posx>25</posx>

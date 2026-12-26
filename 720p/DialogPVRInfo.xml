@@ -83,7 +83,7 @@
 				<aligny>center</aligny>
 				<include>SettingsLabel</include>
 				<scroll>true</scroll>
-				<label>$INFO[ListItem.ChannelName]$VAR[PVRClient,  •  ]</label>
+				<label>$INFO[ListItem.ChannelName]$VAR[PVRClient,  •  ]$INFO[ListItem.MediaProviders,  •  $LOCALIZE[19334]: ]</label>
 			</control>
 			<control type="label">
 				<description>Duration Header Label</description>

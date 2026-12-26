@@ -63,7 +63,7 @@
 					<scrollspeed>40</scrollspeed>
 					<scroll>true</scroll>
 					<font>METF_TitleTextMedium</font>
-					<label>$INFO[MusicPlayer.Title]</label>
+					<label>$VAR[RadioProviderTitle]</label>
 					<textcolor>NowPlayingDetails</textcolor>
 					<animation effect="slide" end="0,26" condition="String.IsEmpty(MusicPlayer.Artist) + String.IsEmpty(MusicPlayer.Album)">Conditional</animation>
 				</control>
