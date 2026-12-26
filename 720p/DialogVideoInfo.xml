@@ -231,7 +231,7 @@
 					<align>center</align>
 					<font>METF_PlotText</font>
 					<textcolor>TextNF</textcolor>
-					<label>$INFO[ListItem.Cast]</label>
+					<label>$INFO[ListItem.Cast(comma)]</label>
 					<visible>!Control.IsVisible(50)</visible>
 				</control>
 				<control type="label">
