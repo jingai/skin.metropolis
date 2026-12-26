@@ -50,7 +50,7 @@
 				<posx>440</posx>
 				<posy>126</posy>
 				<width>840</width>
-				<height>380</height>
+				<height>456</height>
 				<visible>!ControlGroup(9000).HasFocus(100)</visible>
 				<control type="label" id="2">
 					<width>778</width>
@@ -118,6 +118,20 @@
 					<description>Label 11</description>
 					<posx>0</posx>
 					<posy>342</posy>
+					<include>SettingsLabel</include>
+				</control>
+				<control type="label" id="12">
+					<width>778</width>
+					<description>Label 12</description>
+					<posx>0</posx>
+					<posy>380</posy>
+					<include>SettingsLabel</include>
+				</control>
+				<control type="label" id="13">
+					<width>778</width>
+					<description>Label 13</description>
+					<posx>0</posx>
+					<posy>418</posy>
 					<include>SettingsLabel</include>
 				</control>
 			</control>
