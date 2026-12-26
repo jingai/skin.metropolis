@@ -259,7 +259,7 @@
 				<onright>24</onright>
 				<onleft>24</onleft>
 				<onup>18</onup>
-				<ondown>22</ondown>
+				<ondown>25</ondown>
 			</control>
 			<control type="togglebutton" id="24">
 				<posx>440</posx>
@@ -272,11 +272,24 @@
 				<onright>23</onright>
 				<onleft>23</onleft>
 				<onup>18</onup>
-				<ondown>22</ondown>
+				<ondown>25</ondown>
 				<texturenofocus></texturenofocus>
 				<texturefocus>ButtonFO.png</texturefocus>
 				<alttexturenofocus></alttexturenofocus>
 				<alttexturefocus>ButtonFO.png</alttexturefocus>
+			</control>
+			<control type="button" id="25">
+				<description>Watched Mode</description>
+				<posx>440</posx>
+				<posy>595</posy>
+				<include>SettingsLabel</include>
+				<label>$LOCALIZE[20479]</label>
+				<onright>25</onright>
+				<onleft>25</onleft>
+				<onup condition="Control.IsEnabled(23)">23</onup>
+				<onup condition="!Control.IsEnabled(23)">19</onup>
+				<ondown>22</ondown>
+				<visible>Integer.IsGreater(System.BuildVersionShort,21)</visible>
 			</control>
 			<include condition="Skin.HasSetting(DebugGrid)">Object_DebugGrid</include>
 		</control>
