@@ -1970,6 +1970,32 @@
 				<texture>osd/osd_dialog_bg_top.png</texture>
 				<colordiffuse>OSDBackgroundColor</colordiffuse>
 			</control>
+			<!-- Live TV programme rating below the clock -->
+			<control type="grouplist">
+				<posx>25</posx>
+				<posy>52</posy>
+				<width>190</width>
+				<height>26</height>
+				<orientation>horizontal</orientation>
+				<itemgap>6</itemgap>
+				<visible>Window.IsActive(FullscreenInfo) + PVR.IsPlayingTV + [!String.IsEmpty(VideoPlayer.ParentalRatingCode) | !String.IsEmpty(VideoPlayer.ParentalRatingIcon)]</visible>
+				<control type="image">
+					<width>38</width>
+					<height>26</height>
+					<aspectratio>keep</aspectratio>
+					<texture>$INFO[VideoPlayer.ParentalRatingIcon]</texture>
+					<visible>!String.IsEmpty(VideoPlayer.ParentalRatingIcon)</visible>
+				</control>
+				<control type="label">
+					<width>146</width>
+					<height>26</height>
+					<aligny>center</aligny>
+					<font>METF_DialogVerySmall</font>
+					<textcolor>TextNF</textcolor>
+					<scroll>true</scroll>
+					<label>$INFO[VideoPlayer.ParentalRatingCode,,    ]$INFO[VideoPlayer.ParentalRatingSource]</label>
+				</control>
+			</control>
 			<control type="group">
 				<posx>225</posx>
 				<posy>6</posy>
