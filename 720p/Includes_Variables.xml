@@ -736,4 +736,8 @@
 		<value condition="String.IsEmpty(Container.FolderPath)">$INFO[System.CurrentWindow]</value>
 		<value>$INFO[Container.FolderName]</value>
 	</variable>
+	<variable name="PVRClient">
+		<value condition="Integer.IsGreater(PVR.ClientCount,1) + !String.IsEmpty(ListItem.PVRInstanceName)">$INFO[ListItem.PVRInstanceName]</value>
+		<value condition="Integer.IsGreater(PVR.ClientCount,1) + !String.IsEmpty(ListItem.PVRClientName)">$INFO[ListItem.PVRClientName]</value>
+	</variable>
 </includes>

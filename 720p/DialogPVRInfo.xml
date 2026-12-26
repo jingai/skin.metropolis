@@ -82,7 +82,8 @@
 				<align>left</align>
 				<aligny>center</aligny>
 				<include>SettingsLabel</include>
-				<info>ListItem.ChannelName</info>
+				<scroll>true</scroll>
+				<label>$INFO[ListItem.ChannelName]$VAR[PVRClient,  •  ]</label>
 			</control>
 			<control type="label">
 				<description>Duration Header Label</description>
