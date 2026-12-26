@@ -327,7 +327,7 @@
 			<focusedcolor>ButtonText</focusedcolor>
 			<aligny>center</aligny>
 			<scroll>true</scroll>
-			<label>$VAR[StreamTitle]$VAR[StreamOriginal,  •  ]$VAR[StreamDefault,  •  ]$VAR[StreamForced,  •  ]$VAR[StreamHearingImpaired,  •  ]$VAR[StreamAudioDescription,  •  ]</label>
+			<label>$VAR[StreamTitle]$VAR[StreamOriginal,  •  ]$VAR[StreamDefault,  •  ]$VAR[StreamForced,  •  ]$VAR[StreamHearingImpaired,  •  ]$VAR[StreamVisuallyImpaired,  •  ]</label>
 		</control>
 		<control type="label">
 			<posx>58</posx>
@@ -345,12 +345,17 @@
 
 	<variable name="StreamTitle">
 		<value condition="Window.IsActive(12301) + String.IsEmpty(ListItem.Label)">$LOCALIZE[460] $INFO[ListItem.CurrentItem]</value>
-		<value condition="Window.IsActive(12301)">$INFO[ListItem.Label]</value>
+		<value condition="Window.IsActive(12302) + String.IsEmpty(ListItem.Label)">$LOCALIZE[462] $INFO[ListItem.CurrentItem]</value>
+		<value condition="Window.IsActive(12301) | Window.IsActive(12302)">$INFO[ListItem.Label]</value>
 		<value>$VAR[VideoStreamTitle]$INFO[ListItem.Property(stream.language), (,)]</value>
 	</variable>
 	<variable name="StreamDetails">
-		<value condition="Window.IsActive(12301)">$VAR[AudioStreamFormat,,   ]$VAR[AudioStreamDescription]</value>
+		<value condition="Window.IsActive(12301)">$VAR[AudioStreamFormat,,   ]$VAR[StreamDescription]</value>
+		<value condition="Window.IsActive(12302)">$VAR[SubtitleStreamFormat,,   ]$VAR[StreamDescription]$VAR[SubtitleStreamExternal, ]</value>
 		<value>$VAR[VideoStreamResolution,,   ]$INFO[ListItem.Property(stream.codec),,   ]$VAR[VideoStreamHDR,,   ]$INFO[ListItem.Property(stream.fps),, FPS   ]$VAR[VideoStreamBitrate,,   ]$VAR[VideoStreamStereoMode]</value>
+	</variable>
+	<variable name="StreamDescription">
+		<value condition="!String.IsEqual(ListItem.Property(stream.description),ListItem.Label) + !String.IsEqual(ListItem.Property(stream.description),ListItem.Property(stream.codecdesc)) + !String.IsEqual(ListItem.Property(stream.description),ListItem.Property(stream.codec))">$INFO[ListItem.Property(stream.description)]</value>
 	</variable>
 	<variable name="StreamOriginal">
 		<value condition="ListItem.Property(stream.isoriginal)">$LOCALIZE[39111]</value>
@@ -365,7 +370,8 @@
 		<value condition="Window.IsActive(12301) + ListItem.Property(stream.ishearingimpaired)">$LOCALIZE[31734]</value>
 		<value condition="ListItem.Property(stream.ishearingimpaired)">$LOCALIZE[39107]</value>
 	</variable>
-	<variable name="StreamAudioDescription">
+	<variable name="StreamVisuallyImpaired">
+		<value condition="Window.IsActive(12302) + ListItem.Property(stream.isvisualimpaired)">$LOCALIZE[37000]</value>
 		<value condition="ListItem.Property(stream.isvisualimpaired)">$LOCALIZE[39108]</value>
 	</variable>
 
@@ -397,8 +403,14 @@
 	<variable name="AudioStreamChannels">
 		<value condition="!String.IsEqual(ListItem.Property(stream.channels),0.0)">$INFO[ListItem.Property(stream.channels)]</value>
 	</variable>
-	<variable name="AudioStreamDescription">
-		<value condition="!String.IsEqual(ListItem.Property(stream.description),ListItem.Label) + !String.IsEqual(ListItem.Property(stream.description),ListItem.Property(stream.codecdesc)) + !String.IsEqual(ListItem.Property(stream.description),ListItem.Property(stream.codec))">$INFO[ListItem.Property(stream.description)]</value>
+
+	<variable name="SubtitleStreamFormat">
+		<value condition="!String.IsEmpty(ListItem.Property(stream.codecdesc))">$INFO[ListItem.Property(stream.codecdesc)]</value>
+		<value>$INFO[ListItem.Property(stream.codec)]</value>
+	</variable>
+	<variable name="SubtitleStreamExternal">
+		<!-- Kodi appends the localized marker when parsing external filenames. -->
+		<value condition="ListItem.Property(stream.isexternal) + !String.EndsWith(ListItem.Property(stream.description),$LOCALIZE[21602])">$LOCALIZE[21602]</value>
 	</variable>
 
 			<!-- WIP ?x1 selector -->

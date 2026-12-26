@@ -17,16 +17,16 @@
 				<aligny>center</aligny>
 				<label></label>
 			</control>
-			<!-- Numeric IDs keep DialogSelectVideo and DialogSelectAudio compatible with Omega. -->
-			<include condition="![Window.IsActive(12300) | Window.IsActive(12301) | Window.IsActive(gamestretchmode) | Window.IsActive(gamevideofilter) | Window.IsActive(gamevideorotation)]">DefaultDialogSelectLayout</include>
-			<include condition="Window.IsActive(12300) | Window.IsActive(12301)">StreamSelectLayout</include>
+			<!-- Use numeric IDs for the video, audio and subtitle selectors for Omega compatibility. -->
+			<include condition="![Window.IsActive(12300) | Window.IsActive(12301) | Window.IsActive(12302) | Window.IsActive(gamestretchmode) | Window.IsActive(gamevideofilter) | Window.IsActive(gamevideorotation)]">DefaultDialogSelectLayout</include>
+			<include condition="Window.IsActive(12300) | Window.IsActive(12301) | Window.IsActive(12302)">StreamSelectLayout</include>
 			<include condition="Window.IsActive(gamevideofilter)">GameDialogSelectViewFilter</include>
 			<include condition="Window.IsActive(gamestretchmode) | Window.IsActive(gamevideorotation)">GameDialogSelectViewLayout</include>
 			<include>Global_ContextFilter</include>
 			<include>Global_Weather</include>
 			<include>Global_Time</include>
-			<include condition="![Window.IsActive(12300) | Window.IsActive(12301)]">Global_MediaOverlay</include>
-			<include condition="![Window.IsActive(12300) | Window.IsActive(12301)]">Setting_Heading</include>
+			<include condition="![Window.IsActive(12300) | Window.IsActive(12301) | Window.IsActive(12302)]">Global_MediaOverlay</include>
+			<include condition="![Window.IsActive(12300) | Window.IsActive(12301) | Window.IsActive(12302)]">Setting_Heading</include>
 			<include condition="Skin.HasSetting(DebugGrid)">Object_DebugGrid</include>
 	</controls>
 </window>
