@@ -14,7 +14,7 @@
 				<left>0</left>
 				<top>-50</top>
 				<width>650</width>
-				<height>500</height>
+				<height>550</height>
 				<texture>frames/Dialog_Glass2Panel.png</texture>
 			</control>
 			<control type="label">
@@ -218,18 +218,21 @@
 				<font>METF_HomeStatsText</font>
 				<textcolor>HomeStatsCategory</textcolor>
 			</control>
-			<control type="label">
+			<control type="fadelabel">
 				<description>CPU value</description>
 				<left>260</left>
 				<top>280</top>
-				<width>340</width>
+				<width>345</width>
 				<height>25</height>
-				<info>System.CpuUsage</info>
+				<label>$INFO[System.CpuUsage]</label>
+				<scroll>true</scroll>
+				<scrollout>false</scrollout>
+				<resetonlabelchange>false</resetonlabelchange>
 				<align>left</align>
 				<aligny>center</aligny>
 				<font>METF_HomeStatsText</font>
 				<textcolor>HomeStatsNumber</textcolor>
-				<visible>String.StartsWith(System.CpuUsage,CPU)</visible>
+				<visible>[String.StartsWith(System.CpuUsage,#) | String.StartsWith(System.CpuUsage,CPU)]</visible>
 			</control>
 			<control type="progress">
 				<description>Progress Bar</description>
@@ -244,20 +247,20 @@
 				<righttexture>osd/osd_progress_right2.png</righttexture>
 				<colordiffuse>DialogProgressBar</colordiffuse>
 				<info>System.CpuUsage</info>
-				<visible>!String.StartsWith(System.CpuUsage,CPU)</visible>
+				<visible>![String.StartsWith(System.CpuUsage,#) | String.StartsWith(System.CpuUsage,CPU)]</visible>
 			</control>
 			<control type="label">
 				<description>CPU value</description>
 				<left>545</left>
 				<top>280</top>
-				<width>180</width>
+				<width>75</width>
 				<height>25</height>
 				<info>System.CpuUsage</info>
 				<align>left</align>
 				<aligny>center</aligny>
 				<font>METF_HomeStatsText</font>
 				<textcolor>HomeStatsNumber</textcolor>
-				<visible>!String.StartsWith(System.CpuUsage,CPU)</visible>
+				<visible>![String.StartsWith(System.CpuUsage,#) | String.StartsWith(System.CpuUsage,CPU)]</visible>
 			</control>
 			<control type="label">
 				<description>Memory</description>
@@ -289,7 +292,7 @@
 				<description>Memory value</description>
 				<left>545</left>
 				<top>305</top>
-				<width>180</width>
+				<width>75</width>
 				<height>25</height>
 				<label>$INFO[System.Memory(used.percent)]</label>
 				<align>left</align>
@@ -297,10 +300,47 @@
 				<font>METF_HomeStatsText</font>
 				<textcolor>HomeStatsNumber</textcolor>
 			</control>
+			<!-- Subtitle codec and decoder -->
+			<control type="group">
+				<left>50</left>
+				<top>335</top>
+				<visible>VideoPlayer.SubtitlesEnabled + [!String.IsEmpty(VideoPlayer.SubtitleCodec) | !String.IsEmpty(Player.Process(SubtitleDecoder))]</visible>
+				<control type="label">
+					<width>205</width>
+					<height>25</height>
+					<label>$LOCALIZE[287]:</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsCategory</textcolor>
+				</control>
+				<control type="label">
+					<left>210</left>
+					<width>345</width>
+					<height>25</height>
+					<label>$INFO[VideoPlayer.SubtitleCodec]$INFO[Player.Process(SubtitleDecoder), (,)]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsNumber</textcolor>
+					<visible>!String.IsEmpty(VideoPlayer.SubtitleCodec)</visible>
+				</control>
+				<control type="label">
+					<left>210</left>
+					<width>345</width>
+					<height>25</height>
+					<label>$INFO[Player.Process(SubtitleDecoder)]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsNumber</textcolor>
+					<visible>String.IsEmpty(VideoPlayer.SubtitleCodec)</visible>
+				</control>
+			</control>
 			<control type="grouplist" id="9000">
 				<orientation>horizontal</orientation>
 				<left>50</left>
-				<top>340</top>
+				<top>365</top>
 				<width>560</width>
 				<align>center</align>
 				<control type="button">
