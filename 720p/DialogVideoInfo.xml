@@ -158,8 +158,8 @@
 				<pauseatend>1000</pauseatend>
 				<font>METF_MPAA</font>
 				<textcolor>MPAADescription</textcolor>
-				<label>$INFO[ListItem.FilenameAndPath]</label>
-				<visible>!String.Contains(ListItem.FilenameAndPath," ") + Skin.HasSetting(ShowVideoPath)</visible>
+				<label>$VAR[VideoInfoDisplayPath]</label>
+				<visible>!$EXP[VideoInfoPathHasSpaces] + Skin.HasSetting(ShowVideoPath)</visible>
 			</control>
 			<control type="textbox">
 				<posx>-8</posx>
@@ -169,8 +169,8 @@
 				<align>left</align>
 				<font>METF_MPAA</font>
 				<textcolor>MPAADescription</textcolor>
-				<label>$INFO[ListItem.FilenameAndPath]</label>
-				<visible>String.Contains(ListItem.FilenameAndPath," ") + Skin.HasSetting(ShowVideoPath)</visible>
+				<label>$VAR[VideoInfoDisplayPath]</label>
+				<visible>$EXP[VideoInfoPathHasSpaces] + Skin.HasSetting(ShowVideoPath)</visible>
 			</control>
 			<!-- TV Show Next Aired info -->
 			<control type="label">

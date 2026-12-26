@@ -61,6 +61,11 @@
 		<value condition="String.IsEqual(Skin.String(WidgetBackgroundOrder),fanart)">Fanart-Landscape-Thumbnail</value>
 		<value condition="String.IsEqual(Skin.String(WidgetBackgroundOrder),landscape)">Landscape-Fanart-Thumbnail</value>
 	</variable>
+	<variable name="VideoInfoDisplayPath">
+		<value condition="!String.IsEmpty(ListItem.DecodedFileNameAndPath)">$INFO[ListItem.DecodedFileNameAndPath]</value>
+		<value>$INFO[ListItem.FilenameAndPath]</value>
+	</variable>
+	<expression name="VideoInfoPathHasSpaces">[!String.IsEmpty(ListItem.DecodedFileNameAndPath) + String.Contains(ListItem.DecodedFileNameAndPath," ")] | [String.IsEmpty(ListItem.DecodedFileNameAndPath) + String.Contains(ListItem.FilenameAndPath," ")]</expression>
 	<variable name="MovieVersionTitle">
 		<!-- A grouped movie represents all versions. Asset lists already use Kodi's version labels. -->
 		<value condition="!String.IsEqual(ListItem.DBType,movie) | ListItem.IsFolder | ListItem.IsParentFolder | ListItem.IsVideoExtra">$INFO[ListItem.Label]</value>
