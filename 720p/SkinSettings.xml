@@ -373,7 +373,7 @@
 					</control>
 					<control type="radiobutton" id="510">
 						<include>SettingsLabel</include>
-						<label>$LOCALIZE[31405]</label>
+						<label>$LOCALIZE[31441] $LOCALIZE[202] ($LOCALIZE[342] / $LOCALIZE[20343])</label>
 						<onclick>Skin.ToggleSetting(Hide_MovieTagline)</onclick>
 						<selected>Skin.HasSetting(Hide_MovieTagline)</selected>
 					</control>
