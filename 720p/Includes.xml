@@ -1415,6 +1415,13 @@
 	</include>
 
 	<!-- Onscreen Displays -->
+	<include name="OSD_BookmarkMarkers">
+		<!-- Each bookmark ends a range. Match the background and marker heights for scaling. -->
+		<texturebg colordiffuse="00FFFFFF">osd/slider_nib_fo.png</texturebg>
+		<righttexture colordiffuse="TextNF">osd/slider_nib_fo.png</righttexture>
+		<info>Player.Bookmarks</info>
+		<visible>Player.HasVideo + !Player.HasGame + !VideoPlayer.Content(LiveTV) + Player.HasBookmarks</visible>
+	</include>
 	<include name="OSD_Progress_Bar">
 		<control type="group">
 			<include>Animation_CommonFade</include>
@@ -1493,6 +1500,13 @@
 				<righttexture>osd/osd_progress_right.png</righttexture>
 				<colordiffuse>OSDProgressBar</colordiffuse>
 				<overlaytexture></overlaytexture>
+			</control>
+			<control type="ranges">
+				<posx>295</posx>
+				<posy>627</posy>
+				<width>960</width>
+				<height>15</height>
+				<include>OSD_BookmarkMarkers</include>
 			</control>
 			<control type="slider" id="87">
 				<description>Seek Slider</description>
@@ -1707,6 +1721,13 @@
 				<righttexture>osd/osd_progress_right.png</righttexture>
 				<colordiffuse>OSDProgressBar</colordiffuse>
 				<overlaytexture></overlaytexture>
+			</control>
+			<control type="ranges">
+				<posx>295</posx>
+				<posy>47</posy>
+				<width>700</width>
+				<height>15</height>
+				<include>OSD_BookmarkMarkers</include>
 			</control>
 			<control type="slider" id="87">
 				<description>Seek Slider</description>
