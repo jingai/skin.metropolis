@@ -232,7 +232,15 @@ msgctxt "#31143"
 msgid "Memory used"
 msgstr ""
 
-#empty strings from id 31144 to 31158
+msgctxt "#31144"
+msgid "Queue level"
+msgstr ""
+
+msgctxt "#31145"
+msgid "Queue data level"
+msgstr ""
+
+#empty strings from id 31146 to 31158
 
 msgctxt "#31159"
 msgid "ffx2"

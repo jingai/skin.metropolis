@@ -7,14 +7,14 @@
 			<include>Animation_OpenCloseFade</include>
 			<include>Animation_FadedByOSDSettings</include>
 			<left>630</left>
-			<top>110</top>
+			<top>70</top>
 			<visible>Window.IsActive(FullScreenVideo) + !VideoPlayer.Content(LiveTV)</visible>
 			<control type="image">
 				<description>media info background image</description>
 				<left>0</left>
-				<top>-50</top>
+				<top>-70</top>
 				<width>650</width>
-				<height>600</height>
+				<height>720</height>
 				<texture>frames/Dialog_Glass2Panel.png</texture>
 			</control>
 			<control type="label">
@@ -391,10 +391,147 @@
 					<scrollout>false</scrollout>
 				</control>
 			</control>
+			<control type="group">
+				<description>Live bitrate and queue levels</description>
+				<left>50</left>
+				<top>410</top>
+				<control type="label">
+					<left>210</left>
+					<top>0</top>
+					<width>165</width>
+					<height>25</height>
+					<label>$LOCALIZE[291]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsCategory</textcolor>
+					<visible>Player.HasVideo</visible>
+				</control>
+				<control type="label">
+					<left>210</left>
+					<top>25</top>
+					<width>165</width>
+					<height>25</height>
+					<label>$INFO[Player.Process(VideoLiveBitrate)]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsNumber</textcolor>
+					<visible>Player.HasVideo</visible>
+				</control>
+				<control type="label">
+					<left>210</left>
+					<top>50</top>
+					<width>165</width>
+					<height>25</height>
+					<label>$INFO[Player.Process(VideoQueueLevel),,%]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsNumber</textcolor>
+					<visible>Player.HasVideo</visible>
+				</control>
+				<control type="label">
+					<left>210</left>
+					<top>75</top>
+					<width>165</width>
+					<height>25</height>
+					<label>$INFO[Player.Process(VideoQueueDataLevel),,%]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsNumber</textcolor>
+					<visible>Player.HasVideo</visible>
+				</control>
+				<control type="label">
+					<left>390</left>
+					<top>0</top>
+					<width>165</width>
+					<height>25</height>
+					<label>$LOCALIZE[292]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsCategory</textcolor>
+					<visible>Integer.IsGreater(VideoPlayer.AudioStreamCount,0)</visible>
+				</control>
+				<control type="label">
+					<left>390</left>
+					<top>25</top>
+					<width>165</width>
+					<height>25</height>
+					<label>$INFO[Player.Process(AudioLiveBitrate)]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsNumber</textcolor>
+					<visible>Integer.IsGreater(VideoPlayer.AudioStreamCount,0)</visible>
+				</control>
+				<control type="label">
+					<left>390</left>
+					<top>50</top>
+					<width>165</width>
+					<height>25</height>
+					<label>$INFO[Player.Process(AudioQueueLevel),,%]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsNumber</textcolor>
+					<visible>Integer.IsGreater(VideoPlayer.AudioStreamCount,0)</visible>
+				</control>
+				<control type="label">
+					<left>390</left>
+					<top>75</top>
+					<width>165</width>
+					<height>25</height>
+					<label>$INFO[Player.Process(AudioQueueDataLevel),,%]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsNumber</textcolor>
+					<visible>Integer.IsGreater(VideoPlayer.AudioStreamCount,0)</visible>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>25</top>
+					<width>205</width>
+					<height>25</height>
+					<label>$LOCALIZE[623]:</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsCategory</textcolor>
+					<visible>[Player.HasVideo + !String.IsEmpty(Player.Process(VideoLiveBitrate))] | [Integer.IsGreater(VideoPlayer.AudioStreamCount,0) + !String.IsEmpty(Player.Process(AudioLiveBitrate))]</visible>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>50</top>
+					<width>205</width>
+					<height>25</height>
+					<label>$LOCALIZE[31144]:</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsCategory</textcolor>
+					<visible>[Player.HasVideo + !String.IsEmpty(Player.Process(VideoQueueLevel))] | [Integer.IsGreater(VideoPlayer.AudioStreamCount,0) + !String.IsEmpty(Player.Process(AudioQueueLevel))]</visible>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>75</top>
+					<width>205</width>
+					<height>25</height>
+					<label>$LOCALIZE[31145]:</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsCategory</textcolor>
+					<visible>[Player.HasVideo + !String.IsEmpty(Player.Process(VideoQueueDataLevel))] | [Integer.IsGreater(VideoPlayer.AudioStreamCount,0) + !String.IsEmpty(Player.Process(AudioQueueDataLevel))]</visible>
+				</control>
+			</control>
 			<control type="grouplist" id="9000">
 				<orientation>horizontal</orientation>
 				<left>50</left>
-				<top>415</top>
+				<top>515</top>
 				<width>560</width>
 				<align>center</align>
 				<control type="button">
