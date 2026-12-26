@@ -253,7 +253,7 @@
 				<align>left</align>
 				<aligny>center</aligny>
 				<textcolor>Temp</textcolor>
-				<label>[B]$INFO[Window(Weather).Property(Current.Temperature)]$INFO[System.TemperatureUnits][/B]</label>
+				<label>[B]$INFO[Weather.Data(Current.Temperature)][/B]</label>
 			</control>
 		</control>
 	</include>

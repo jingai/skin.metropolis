@@ -570,30 +570,30 @@
 				<textcolor>WeatherDay</textcolor>
 			</control>
 			<control type="label">
-				<info>Window(2600).Property(Daily.1.Outlook)</info>
+				<info>Weather.Data(Daily.1.Outlook)</info>
 				<posy>60</posy>
 				<font>METF_WeatherOutlookHome</font>
 				<align>center</align>
 				<textcolor>WeatherDetails</textcolor>
 				<wrapmultiline>true</wrapmultiline>
-				<visible>!String.Contains(Window(2600).Property(Daily.1.Outlook),Chance)</visible>
+				<visible>!String.Contains(Weather.Data(Daily.1.Outlook),Chance)</visible>
 			</control>
 			<control type="label">
-				<label>$INFO[Window(2600).Property(Daily.1.Outlook)] $INFO[Window(2600).Property(Daily.1.ChancePrecipitation)]</label>
+				<label>$INFO[Weather.Data(Daily.1.Outlook)] $INFO[Weather.Data(Daily.1.ChancePrecipitation)]</label>
 				<posy>60</posy>
 				<font>METF_WeatherOutlookHome</font>
 				<align>center</align>
 				<textcolor>WeatherDetails</textcolor>
 				<wrapmultiline>true</wrapmultiline>
-				<visible>String.Contains(Window(2600).Property(Daily.1.Outlook),Chance)</visible>
+				<visible>String.Contains(Weather.Data(Daily.1.Outlook),Chance)</visible>
 			</control>
 			<control type="label">
-				<label>$INFO[Window(2600).Property(Day0.HighTemp)]</label>
+				<label>$INFO[Weather.Data(Day0.HighTemp)]</label>
 				<posy>100</posy>
 				<align>center</align>
 				<font>METF_WeatherHighHome</font>
 				<textcolor>WeatherHighTemp</textcolor>
-				<visible>!String.IsEmpty(Window(2600).Property(Day0.HighTemp))</visible>
+				<visible>!String.IsEmpty(Weather.Data(Day0.HighTemp))</visible>
 			</control>
 			<control type="label">
 				<label>$LOCALIZE[31010]</label>
@@ -601,15 +601,15 @@
 				<align>center</align>
 				<font>METF_WeatherHighHome</font>
 				<textcolor>WeatherHighTemp</textcolor>
-				<visible>String.IsEmpty(Window(2600).Property(Day0.HighTemp))</visible>
+				<visible>String.IsEmpty(Weather.Data(Day0.HighTemp))</visible>
 			</control>
 			<control type="label">
-				<label>$INFO[Window(2600).Property(Day0.LowTemp)]</label>
+				<label>$INFO[Weather.Data(Day0.LowTemp)]</label>
 				<posy>125</posy>>
 				<align>center</align>
 				<font>METF_WeatherLowHome</font>
 				<textcolor>WeatherLowTemp</textcolor>
-				<visible>!String.IsEmpty(Window(2600).Property(Day0.LowTemp))</visible>
+				<visible>!String.IsEmpty(Weather.Data(Day0.LowTemp))</visible>
 			</control>
 			<control type="label">
 				<label>$LOCALIZE[31010]</label>
@@ -617,7 +617,7 @@
 				<align>center</align>
 				<font>METF_WeatherLowHome</font>
 				<textcolor>WeatherLowTemp</textcolor>
-				<visible>String.IsEmpty(Window(2600).Property(Day0.LowTemp))</visible>
+				<visible>String.IsEmpty(Weather.Data(Day0.LowTemp))</visible>
 			</control>
 		</control>
 		<!-- Next Day Forecast or One Day From Today -->
@@ -635,37 +635,37 @@
 				<imagepath>$VAR[Weather_Icons_Day1]</imagepath>
 			</control>
 			<control type="label">
-				<info>Window(2600).Property(Day1.Title)</info>
+				<info>Weather.Data(Day1.Title)</info>
 				<posy>35</posy>
 				<align>center</align>
 				<font>METF_WeatherDayName7Day</font>
 				<textcolor>WeatherDay</textcolor>
 			</control>
 			<control type="label">
-				<info>Window(2600).Property(Daily.2.Outlook)</info>
+				<info>Weather.Data(Daily.2.Outlook)</info>
 				<posy>60</posy>
 				<font>METF_WeatherOutlookHome</font>
 				<align>center</align>
 				<textcolor>WeatherDetails</textcolor>
 				<wrapmultiline>true</wrapmultiline>
-				<visible>!String.Contains(Window(2600).Property(Daily.2.Outlook),Chance)</visible>
+				<visible>!String.Contains(Weather.Data(Daily.2.Outlook),Chance)</visible>
 			</control>
 			<control type="label">
-				<label>$INFO[Window(2600).Property(Daily.2.Outlook)] $INFO[Window(2600).Property(Daily.2.ChancePrecipitation)]</label>
+				<label>$INFO[Weather.Data(Daily.2.Outlook)] $INFO[Weather.Data(Daily.2.ChancePrecipitation)]</label>
 				<posy>60</posy>
 				<font>METF_WeatherOutlookHome</font>
 				<align>center</align>
 				<textcolor>WeatherDetails</textcolor>
 				<wrapmultiline>true</wrapmultiline>
-				<visible>String.Contains(Window(2600).Property(Daily.2.Outlook),Chance)</visible>
+				<visible>String.Contains(Weather.Data(Daily.2.Outlook),Chance)</visible>
 			</control>
 			<control type="label">
-				<label>$INFO[Window(2600).Property(Day1.HighTemp)]</label>
+				<label>$INFO[Weather.Data(Day1.HighTemp)]</label>
 				<posy>100</posy>
 				<align>center</align>
 				<font>METF_WeatherHighHome</font>
 				<textcolor>WeatherHighTemp</textcolor>
-				<visible>!String.IsEmpty(Window(2600).Property(Day1.HighTemp))</visible>
+				<visible>!String.IsEmpty(Weather.Data(Day1.HighTemp))</visible>
 			</control>
 			<control type="label">
 				<label>$LOCALIZE[31010]</label>
@@ -673,15 +673,15 @@
 				<align>center</align>
 				<font>METF_WeatherHighHome</font>
 				<textcolor>WeatherHighTemp</textcolor>
-				<visible>String.IsEmpty(Window(2600).Property(Day1.HighTemp))</visible>
+				<visible>String.IsEmpty(Weather.Data(Day1.HighTemp))</visible>
 			</control>
 			<control type="label">
-				<label>$INFO[Window(2600).Property(Day1.LowTemp)]</label>
+				<label>$INFO[Weather.Data(Day1.LowTemp)]</label>
 				<posy>125</posy>>
 				<align>center</align>
 				<font>METF_WeatherLowHome</font>
 				<textcolor>WeatherLowTemp</textcolor>
-				<visible>!String.IsEmpty(Window(2600).Property(Day1.LowTemp))</visible>
+				<visible>!String.IsEmpty(Weather.Data(Day1.LowTemp))</visible>
 			</control>
 			<control type="label">
 				<label>$LOCALIZE[31010]</label>
@@ -689,7 +689,7 @@
 				<align>center</align>
 				<font>METF_WeatherLowHome</font>
 				<textcolor>WeatherLowTemp</textcolor>
-				<visible>String.IsEmpty(Window(2600).Property(Day1.LowTemp))</visible>
+				<visible>String.IsEmpty(Weather.Data(Day1.LowTemp))</visible>
 			</control>
 		</control>
 		<!-- Two Days From Today -->
@@ -707,37 +707,37 @@
 				<imagepath>$VAR[Weather_Icons_Day2]</imagepath>
 			</control>
 			<control type="label">
-				<info>Window(2600).Property(Day2.Title)</info>
+				<info>Weather.Data(Day2.Title)</info>
 				<posy>35</posy>
 				<align>center</align>
 				<font>METF_WeatherDayName7Day</font>
 				<textcolor>WeatherDay</textcolor>
 			</control>
 			<control type="label">
-				<info>Window(2600).Property(Daily.3.Outlook)</info>
+				<info>Weather.Data(Daily.3.Outlook)</info>
 				<posy>60</posy>
 				<font>METF_WeatherOutlookHome</font>
 				<align>center</align>
 				<textcolor>WeatherDetails</textcolor>
 				<wrapmultiline>true</wrapmultiline>
-				<visible>!String.Contains(Window(2600).Property(Daily.3.Outlook),Chance)</visible>
+				<visible>!String.Contains(Weather.Data(Daily.3.Outlook),Chance)</visible>
 			</control>
 			<control type="label">
-				<label>$INFO[Window(2600).Property(Daily.3.Outlook)] $INFO[Window(2600).Property(Daily.3.ChancePrecipitation)]</label>
+				<label>$INFO[Weather.Data(Daily.3.Outlook)] $INFO[Weather.Data(Daily.3.ChancePrecipitation)]</label>
 				<posy>60</posy>
 				<font>METF_WeatherOutlookHome</font>
 				<align>center</align>
 				<textcolor>WeatherDetails</textcolor>
 				<wrapmultiline>true</wrapmultiline>
-				<visible>String.Contains(Window(2600).Property(Daily.3.Outlook),Chance)</visible>
+				<visible>String.Contains(Weather.Data(Daily.3.Outlook),Chance)</visible>
 			</control>
 			<control type="label">
-				<label>$INFO[Window(2600).Property(Day2.HighTemp)]</label>
+				<label>$INFO[Weather.Data(Day2.HighTemp)]</label>
 				<posy>100</posy>
 				<align>center</align>
 				<font>METF_WeatherHighHome</font>
 				<textcolor>WeatherHighTemp</textcolor>
-				<visible>!String.IsEmpty(Window(2600).Property(Day2.HighTemp))</visible>
+				<visible>!String.IsEmpty(Weather.Data(Day2.HighTemp))</visible>
 			</control>
 			<control type="label">
 				<label>$LOCALIZE[31010]</label>
@@ -745,15 +745,15 @@
 				<align>center</align>
 				<font>METF_WeatherHighHome</font>
 				<textcolor>WeatherHighTemp</textcolor>
-				<visible>String.IsEmpty(Window(2600).Property(Day2.HighTemp))</visible>
+				<visible>String.IsEmpty(Weather.Data(Day2.HighTemp))</visible>
 			</control>
 			<control type="label">
-				<label>$INFO[Window(2600).Property(Day2.LowTemp)]</label>
+				<label>$INFO[Weather.Data(Day2.LowTemp)]</label>
 				<posy>125</posy>>
 				<align>center</align>
 				<font>METF_WeatherLowHome</font>
 				<textcolor>WeatherLowTemp</textcolor>
-				<visible>!String.IsEmpty(Window(2600).Property(Day2.LowTemp))</visible>
+				<visible>!String.IsEmpty(Weather.Data(Day2.LowTemp))</visible>
 			</control>
 			<control type="label">
 				<label>$LOCALIZE[31010]</label>
@@ -761,7 +761,7 @@
 				<align>center</align>
 				<font>METF_WeatherLowHome</font>
 				<textcolor>WeatherLowTemp</textcolor>
-				<visible>String.IsEmpty(Window(2600).Property(Day2.LowTemp))</visible>
+				<visible>String.IsEmpty(Weather.Data(Day2.LowTemp))</visible>
 			</control>
 		</control>
 		<!-- Three Days From Today -->
@@ -779,37 +779,37 @@
 				<imagepath>$VAR[Weather_Icons_Day3]</imagepath>
 			</control>
 			<control type="label">
-				<info>Window(2600).Property(Day3.Title)</info>
+				<info>Weather.Data(Day3.Title)</info>
 				<posy>35</posy>
 				<align>center</align>
 				<font>METF_WeatherDayName7Day</font>
 				<textcolor>WeatherDay</textcolor>
 			</control>
 			<control type="label">
-				<info>Window(2600).Property(Daily.4.Outlook)</info>
+				<info>Weather.Data(Daily.4.Outlook)</info>
 				<posy>60</posy>
 				<font>METF_WeatherOutlookHome</font>
 				<align>center</align>
 				<textcolor>WeatherDetails</textcolor>
 				<wrapmultiline>true</wrapmultiline>
-				<visible>!String.Contains(Window(2600).Property(Daily.4.Outlook),Chance)</visible>
+				<visible>!String.Contains(Weather.Data(Daily.4.Outlook),Chance)</visible>
 			</control>
 			<control type="label">
-				<label>$INFO[Window(2600).Property(Daily.4.Outlook)] $INFO[Window(2600).Property(Daily.4.ChancePrecipitation)]</label>
+				<label>$INFO[Weather.Data(Daily.4.Outlook)] $INFO[Weather.Data(Daily.4.ChancePrecipitation)]</label>
 				<posy>60</posy>
 				<font>METF_WeatherOutlookHome</font>
 				<align>center</align>
 				<textcolor>WeatherDetails</textcolor>
 				<wrapmultiline>true</wrapmultiline>
-				<visible>String.Contains(Window(2600).Property(Daily.4.Outlook),Chance)</visible>
+				<visible>String.Contains(Weather.Data(Daily.4.Outlook),Chance)</visible>
 			</control>
 			<control type="label">
-				<label>$INFO[Window(2600).Property(Day3.HighTemp)]</label>
+				<label>$INFO[Weather.Data(Day3.HighTemp)]</label>
 				<posy>100</posy>
 				<align>center</align>
 				<font>METF_WeatherHighHome</font>
 				<textcolor>WeatherHighTemp</textcolor>
-				<visible>!String.IsEmpty(Window(2600).Property(Day3.HighTemp))</visible>
+				<visible>!String.IsEmpty(Weather.Data(Day3.HighTemp))</visible>
 			</control>
 			<control type="label">
 				<label>$LOCALIZE[31010]</label>
@@ -817,15 +817,15 @@
 				<align>center</align>
 				<font>METF_WeatherHighHome</font>
 				<textcolor>WeatherHighTemp</textcolor>
-				<visible>String.IsEmpty(Window(2600).Property(Day3.HighTemp))</visible>
+				<visible>String.IsEmpty(Weather.Data(Day3.HighTemp))</visible>
 			</control>
 			<control type="label">
-				<label>$INFO[Window(2600).Property(Day3.LowTemp)]</label>
+				<label>$INFO[Weather.Data(Day3.LowTemp)]</label>
 				<posy>125</posy>>
 				<align>center</align>
 				<font>METF_WeatherLowHome</font>
 				<textcolor>WeatherLowTemp</textcolor>
-				<visible>!String.IsEmpty(Window(2600).Property(Day3.LowTemp))</visible>
+				<visible>!String.IsEmpty(Weather.Data(Day3.LowTemp))</visible>
 			</control>
 			<control type="label">
 				<label>$LOCALIZE[31010]</label>
@@ -833,7 +833,7 @@
 				<align>center</align>
 				<font>METF_WeatherLowHome</font>
 				<textcolor>WeatherLowTemp</textcolor>
-				<visible>String.IsEmpty(Window(2600).Property(Day3.LowTemp))</visible>
+				<visible>String.IsEmpty(Weather.Data(Day3.LowTemp))</visible>
 			</control>
 		</control>
 		<!-- Four Days From Today -->
@@ -851,37 +851,37 @@
 				<imagepath>$VAR[Weather_Icons_Day4]</imagepath>
 			</control>
 			<control type="label">
-				<info>Window(2600).Property(Day4.Title)</info>
+				<info>Weather.Data(Day4.Title)</info>
 				<posy>35</posy>
 				<align>center</align>
 				<font>METF_WeatherDayName7Day</font>
 				<textcolor>WeatherDay</textcolor>
 			</control>
 			<control type="label">
-				<info>Window(2600).Property(Daily.5.Outlook)</info>
+				<info>Weather.Data(Daily.5.Outlook)</info>
 				<posy>60</posy>
 				<font>METF_WeatherOutlookHome</font>
 				<align>center</align>
 				<textcolor>WeatherDetails</textcolor>
 				<wrapmultiline>true</wrapmultiline>
-				<visible>!String.Contains(Window(2600).Property(Daily.5.Outlook),Chance)</visible>
+				<visible>!String.Contains(Weather.Data(Daily.5.Outlook),Chance)</visible>
 			</control>
 			<control type="label">
-				<label>$INFO[Window(2600).Property(Daily.5.Outlook)] $INFO[Window(2600).Property(Daily.5.ChancePrecipitation)]</label>
+				<label>$INFO[Weather.Data(Daily.5.Outlook)] $INFO[Weather.Data(Daily.5.ChancePrecipitation)]</label>
 				<posy>60</posy>
 				<font>METF_WeatherOutlookHome</font>
 				<align>center</align>
 				<textcolor>WeatherDetails</textcolor>
 				<wrapmultiline>true</wrapmultiline>
-				<visible>String.Contains(Window(2600).Property(Daily.5.Outlook),Chance)</visible>
+				<visible>String.Contains(Weather.Data(Daily.5.Outlook),Chance)</visible>
 			</control>
 			<control type="label">
-				<label>$INFO[Window(2600).Property(Day4.HighTemp)]</label>
+				<label>$INFO[Weather.Data(Day4.HighTemp)]</label>
 				<posy>100</posy>
 				<align>center</align>
 				<font>METF_WeatherHighHome</font>
 				<textcolor>WeatherHighTemp</textcolor>
-				<visible>!String.IsEmpty(Window(2600).Property(Day4.HighTemp))</visible>
+				<visible>!String.IsEmpty(Weather.Data(Day4.HighTemp))</visible>
 			</control>
 			<control type="label">
 				<label>$LOCALIZE[31010]</label>
@@ -889,15 +889,15 @@
 				<align>center</align>
 				<font>METF_WeatherHighHome</font>
 				<textcolor>WeatherHighTemp</textcolor>
-				<visible>String.IsEmpty(Window(2600).Property(Day4.HighTemp))</visible>
+				<visible>String.IsEmpty(Weather.Data(Day4.HighTemp))</visible>
 			</control>
 			<control type="label">
-				<label>$INFO[Window(2600).Property(Day4.LowTemp)]</label>
+				<label>$INFO[Weather.Data(Day4.LowTemp)]</label>
 				<posy>125</posy>>
 				<align>center</align>
 				<font>METF_WeatherLowHome</font>
 				<textcolor>WeatherLowTemp</textcolor>
-				<visible>!String.IsEmpty(Window(2600).Property(Day4.LowTemp))</visible>
+				<visible>!String.IsEmpty(Weather.Data(Day4.LowTemp))</visible>
 			</control>
 			<control type="label">
 				<label>$LOCALIZE[31010]</label>
@@ -905,7 +905,7 @@
 				<align>center</align>
 				<font>METF_WeatherLowHome</font>
 				<textcolor>WeatherLowTemp</textcolor>
-				<visible>String.IsEmpty(Window(2600).Property(Day4.LowTemp))</visible>
+				<visible>String.IsEmpty(Weather.Data(Day4.LowTemp))</visible>
 			</control>
 		</control>
 	</include>
