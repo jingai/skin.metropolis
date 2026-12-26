@@ -63,7 +63,7 @@
 							<width>50</width>
 							<height>50</height>
 							<aligny>center</aligny>
-							<texture>$INFO[ListItem.Icon]</texture>
+							<texture fallback="$INFO[ListItem.Icon]">$INFO[ListItem.ChannelLogo]</texture>
 						</control>
 						<control type="progress">
 							<description>Channel progressbar</description>
@@ -124,7 +124,7 @@
 							<width>50</width>
 							<height>50</height>
 							<aligny>center</aligny>
-							<texture>$INFO[ListItem.Icon]</texture>
+							<texture fallback="$INFO[ListItem.Icon]">$INFO[ListItem.ChannelLogo]</texture>
 						</control>
 						<control type="progress">
 							<description>Channel progressbar</description>

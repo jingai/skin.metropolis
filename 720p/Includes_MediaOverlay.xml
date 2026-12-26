@@ -23,7 +23,17 @@
 					<aspectratio aligny="bottom">scale</aspectratio>
 					<bordertexture border="8">frames/thumb_border_square.png</bordertexture>
 					<bordersize>6</bordersize>
-					<visible>Player.HasAudio</visible>
+					<visible>Player.HasAudio + [!PVR.IsPlayingRadio | String.IsEmpty(MusicPlayer.ChannelLogo)]</visible>
+				</control>
+				<control type="image">
+					<description>Radio channel logo</description>
+					<width>150</width>
+					<height>150</height>
+					<texture background="true" fallback="$INFO[MusicPlayer.Cover]">$INFO[MusicPlayer.ChannelLogo]</texture>
+					<aspectratio aligny="bottom">keep</aspectratio>
+					<bordertexture border="8">frames/thumb_border_square.png</bordertexture>
+					<bordersize>6</bordersize>
+					<visible>Player.HasAudio + PVR.IsPlayingRadio + !String.IsEmpty(MusicPlayer.ChannelLogo)</visible>
 				</control>
 				<!-- Video overlay for screens other than Default Home Screen -->
 				<control type="videowindow" id="1">
