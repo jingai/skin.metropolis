@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
+	<include name="GameDialogDefaults">
+		<defaultcontrol>3</defaultcontrol>
+		<include>Animation_OpenCloseFade</include>
+	</include>
 	<include name="GameDialogControllers">
 		<control type="group">
 			<width>1280</width>
@@ -329,6 +333,122 @@
 					<font>METF_ContextValue</font>
 					<label>[COLOR GlobalHeading]$LOCALIZE[35273]:[/COLOR] $VAR[GameDiscSelection]</label>
 					<scroll>true</scroll>
+				</control>
+			</control>
+		</control>
+	</include>
+
+	<include name="GameIndicatorBackground">
+		<control type="image">
+			<width>340</width>
+			<height>100%</height>
+			<texture border="14">dialogs/DialogBG_Icon2.png</texture>
+			<colordiffuse>DialogBackgroundColor</colordiffuse>
+		</control>
+	</include>
+	<include name="GameIndicatorHeading">
+		<include>GameIndicatorBackground</include>
+		<control type="image">
+			<left>10</left>
+			<centertop>50%</centertop>
+			<width>40</width>
+			<height>40</height>
+			<aspectratio>keep</aspectratio>
+			<texture background="true">$INFO[$PARAM[badge]]</texture>
+			<visible>!String.IsEmpty($PARAM[badge])</visible>
+		</control>
+		<control type="label">
+			<left>60</left>
+			<top>4</top>
+			<width>266</width>
+			<height>$PARAM[height]</height>
+			<font>METF_DialogSmallBold</font>
+			<textcolor>DialogTextFO</textcolor>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label>$INFO[$PARAM[title]]</label>
+		</control>
+	</include>
+	<include name="GameChallengeIndicator">
+		<control type="group">
+			<width>340</width>
+			<height>56</height>
+			<visible>!String.IsEmpty(RetroPlayer.AchievementsChallengeTitle($PARAM[slot]))</visible>
+			<include content="GameIndicatorHeading">
+				<param name="badge" value="RetroPlayer.AchievementsChallengeBadge($PARAM[slot])" />
+				<param name="title" value="RetroPlayer.AchievementsChallengeTitle($PARAM[slot])" />
+				<param name="height" value="48" />
+			</include>
+		</control>
+	</include>
+	<include name="GameDialogIndicators">
+		<control type="grouplist">
+			<right>24</right>
+			<top>24</top>
+			<width>340</width>
+			<height>294</height>
+			<orientation>vertical</orientation>
+			<itemgap>4</itemgap>
+			<enable>false</enable>
+			<visible>!System.HasVisibleModalDialog</visible>
+			<include content="GameChallengeIndicator">
+				<param name="slot" value="1" />
+			</include>
+			<include content="GameChallengeIndicator">
+				<param name="slot" value="2" />
+			</include>
+			<include content="GameChallengeIndicator">
+				<param name="slot" value="3" />
+			</include>
+			<control type="group">
+				<width>340</width>
+				<height>68</height>
+				<visible>!String.IsEmpty(RetroPlayer.AchievementsIndicatorTitle)</visible>
+				<include content="GameIndicatorHeading">
+					<param name="badge" value="RetroPlayer.AchievementsIndicatorBadge" />
+					<param name="title" value="RetroPlayer.AchievementsIndicatorTitle" />
+					<param name="height" value="30" />
+				</include>
+				<control type="label">
+					<left>60</left>
+					<top>34</top>
+					<width>186</width>
+					<height>30</height>
+					<font>METF_DialogSmall</font>
+					<textcolor>TextNF</textcolor>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$INFO[RetroPlayer.AchievementsIndicatorProgress]</label>
+				</control>
+				<!-- Piers supplies the percentage as a label. Some measured values already include it. -->
+				<control type="label">
+					<left>250</left>
+					<top>34</top>
+					<width>76</width>
+					<height>30</height>
+					<font>METF_DialogSmallBold</font>
+					<textcolor>TextNF</textcolor>
+					<align>right</align>
+					<aligny>center</aligny>
+					<label>$INFO[RetroPlayer.AchievementsIndicatorPercent,,%]</label>
+					<visible>!String.Contains(RetroPlayer.AchievementsIndicatorProgress,%)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<width>340</width>
+				<height>42</height>
+				<visible>!String.IsEmpty(RetroPlayer.LeaderboardTracker)</visible>
+				<include>GameIndicatorBackground</include>
+				<control type="label">
+					<left>14</left>
+					<width>312</width>
+					<height>42</height>
+					<font>METF_DialogSmallBold</font>
+					<textcolor>TextNF</textcolor>
+					<align>right</align>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$INFO[RetroPlayer.LeaderboardTracker]</label>
 				</control>
 			</control>
 		</control>

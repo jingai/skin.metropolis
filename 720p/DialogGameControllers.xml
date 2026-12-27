@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-	<defaultcontrol>3</defaultcontrol>
-	<include>Animation_OpenCloseFade</include>
+	<include condition="!Window.IsDialogTopMost(GameIndicators)">GameDialogDefaults</include>
 	<controls>
-		<!-- Both dialogs use control 3, with different control types. -->
-		<include condition="!Window.IsDialogTopMost(GameDiscManager)">GameDialogControllers</include>
+		<!-- The modeless overlay must never load either dialog's control 3. -->
+		<include condition="Window.IsDialogTopMost(GameIndicators)">GameDialogIndicators</include>
+		<include condition="![Window.IsDialogTopMost(GameDiscManager) | Window.IsDialogTopMost(GameIndicators)]">GameDialogControllers</include>
 		<include condition="Window.IsDialogTopMost(GameDiscManager)">GameDialogDiscManager</include>
 	</controls>
 </window>
