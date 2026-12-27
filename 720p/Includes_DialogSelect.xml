@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
+	<variable name="PVRChannelSwitchLabel">
+		<value condition="String.IsEmpty(Window.Property(IsRadio))">$LOCALIZE[19024]</value>
+		<value>$LOCALIZE[19023]</value>
+	</variable>
 	<include name="SpecialSelectHeading">
 		<control type="label" id="1">
 			<description>Heading</description>
@@ -21,9 +25,9 @@
 			<posy>-65</posy>
 			<control type="label" id="2">
 				<description>Item count</description>
-				<posx>360</posx>
+				<posx>30</posx>
 				<posy>158</posy>
-				<width>340</width>
+				<width>330</width>
 				<height>38</height>
 				<font>METF_ContextValue</font>
 				<textcolor>SettingsDetail</textcolor>
@@ -100,8 +104,8 @@
 				</focusedlayout>
 			</control>
 			<control type="list" id="6">
-				<posx>450</posx>
-				<posy>206</posy>
+				<posx>440</posx>
+				<posy>210</posy>
 				<width>840</width>
 				<height>388</height>
 				<onleft>7</onleft>
@@ -123,7 +127,7 @@
 					</control>
 					<control type="label">
 						<posx>92</posx>
-						<width>810</width>
+						<width>710</width>
 						<height>76</height>
 						<textcolor>SettingsDetail</textcolor>
 						<font>METF_ContextValue</font>
@@ -148,7 +152,7 @@
 					<control type="image">
 						<posx>175</posx>
 						<posy>20</posy>
-						<width>675</width>
+						<width>635</width>
 						<height>38</height>
 						<align>left</align>
 						<aligny>center</aligny>
@@ -159,21 +163,22 @@
 					<control type="label">
 						<posx>195</posx>
 						<posy>20</posy>
-						<width>615</width>
+						<width>595</width>
 						<height>38</height>
 						<textcolor>ButtonText</textcolor>
 						<font>METF_ContextValue</font>
 						<align>left</align>
 						<aligny>center</aligny>
 						<focusedcolor>ButtonText</focusedcolor>
-						<label>$INFO[ListItem.Label]$INFO[ListItem.Label2, (,)]</label>
+						<label>$INFO[ListItem.Label]</label>
 						<animation effect="slide" end="0,20" condition="String.IsEmpty(ListItem.Label2)">Conditional</animation>
 					</control>
 					<control type="textbox">
 						<posx>195</posx>
-						<posy>72</posy>
-						<width>615</width>
-						<height>78</height>
+						<posy>64</posy>
+						<width>595</width>
+						<height>88</height>
+						<autoscroll delay="3000" time="1500" repeat="4000">true</autoscroll>
 						<textcolor>SettingsDetail</textcolor>
 						<font>METF_ContextValue</font>
 						<align>left</align>
@@ -199,10 +204,10 @@
 				<animation effect="fade" start="0" end="100" time="400" condition="Control.HasFocus(60)">Conditional</animation>
 			</control>
 			<control type="scrollbar" id="61">
-				<posx>1270</posx>
-				<posy>112</posy>
+				<posx>1260</posx>
+				<posy>210</posy>
 				<width>18</width>
-				<height>450</height>
+				<height>388</height>
 				<visible allowhiddenfocus="true">Control.IsVisible(6) + Control.HasFocus(61)</visible>
 				<texturesliderbackground></texturesliderbackground>
 				<textureslidernibfocus>ScrollbarVnibFO.png</textureslidernibfocus>
@@ -214,26 +219,44 @@
 			</control>
 
 			<control type="button" id="5">
-				<include>Animation_CommonFade</include>
-				<description>Default Button</description>
-				<posx>0</posx>
-				<posy>166</posy>
+				<left>0</left>
+				<top>166</top>
+				<width>380</width>
+				<height>38</height>
 				<include>SettingsLabelLeft</include>
 				<onleft>noop</onleft>
 				<onright condition="Control.IsVisible(6)">6</onright>
 				<onright condition="!Control.IsVisible(6)">3</onright>
 				<onup>7</onup>
-				<ondown>7</ondown>
+				<ondown condition="Control.IsVisible(8)">8</ondown>
+				<ondown condition="!Control.IsVisible(8)">7</ondown>
+				<label></label>
 			</control>
-			<control type="button" id="7">
-				<description>Cancel button</description>
-				<posx>0</posx>
-				<posy>206</posy>
+			<control type="button" id="8">
+				<left>0</left>
+				<top>206</top>
+				<width>380</width>
+				<height>38</height>
 				<include>SettingsLabelLeft</include>
 				<onleft>noop</onleft>
 				<onright condition="Control.IsVisible(6)">6</onright>
 				<onright condition="!Control.IsVisible(6)">3</onright>
 				<onup>5</onup>
+				<ondown>7</ondown>
+				<label></label>
+			</control>
+			<control type="button" id="7">
+				<left>0</left>
+				<top>246</top>
+				<animation effect="slide" end="0,-40" time="0" condition="!Control.IsVisible(8)">Conditional</animation>
+				<width>380</width>
+				<height>38</height>
+				<include>SettingsLabelLeft</include>
+				<onleft>noop</onleft>
+				<onright condition="Control.IsVisible(6)">6</onright>
+				<onright condition="!Control.IsVisible(6)">3</onright>
+				<onup condition="Control.IsVisible(8)">8</onup>
+				<onup condition="!Control.IsVisible(8)">5</onup>
 				<ondown>5</ondown>
 				<label></label>
 			</control>
@@ -486,6 +509,203 @@
 			<visible>Integer.IsGreater(Container(10811).NumPages,1)</visible>
 		</control>
 	</include>
+	<include name="GameSaveTile">
+		<control type="image">
+			<left>2</left>
+			<top>1</top>
+			<width>300</width>
+			<height>230</height>
+			<texture>ButtonFO.png</texture>
+			<visible>$PARAM[focused]</visible>
+		</control>
+		<control type="image">
+			<left>32</left>
+			<top>17</top>
+			<width>240</width>
+			<height>135</height>
+			<texture>frames/ClassicFrame_Background.png</texture>
+			<colordiffuse>FrameBackgroundDiffuse</colordiffuse>
+		</control>
+		<control type="image">
+			<left>32</left>
+			<top>17</top>
+			<width>240</width>
+			<height>135</height>
+			<texture background="true" fallback="DefaultAddonGame.png">$VAR[InGameSavePreview]</texture>
+			<aspectratio>keep</aspectratio>
+		</control>
+		<control type="image">
+			<left>18</left>
+			<top>1</top>
+			<width>268</width>
+			<height>167</height>
+			<texture>frames/ClassicFrame_FanartSmall.png</texture>
+		</control>
+		<control type="label">
+			<left>12</left>
+			<top>165</top>
+			<width>280</width>
+			<height>31</height>
+			<font>METF_DialogMediumBold</font>
+			<textcolor>$PARAM[titlecolor]</textcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+		<control type="label">
+			<left>12</left>
+			<top>196</top>
+			<width>280</width>
+			<height>26</height>
+			<font>METF_DialogSmall</font>
+			<textcolor>SettingsDetail</textcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<label>$INFO[ListItem.Label2]</label>
+		</control>
+	</include>
+
+	<!-- Launch-time save selection. Kodi handles New and Cancel and redirects empty lists to New. -->
+	<include name="GameSaveLayout">
+		<control type="label" id="10820">
+			<left>30</left>
+			<top>10</top>
+			<width>895</width>
+			<height>38</height>
+			<font>METF_Heading</font>
+			<textcolor>GlobalHeading</textcolor>
+			<aligny>center</aligny>
+			<label>$LOCALIZE[35260]</label>
+		</control>
+		<control type="panel" id="3">
+			<left>338</left>
+			<top>64</top>
+			<width>912</width>
+			<height>464</height>
+			<viewtype label="536">icon</viewtype>
+			<orientation>vertical</orientation>
+			<scrolltime tween="sine">200</scrolltime>
+			<onleft>10825</onleft>
+			<onright>noop</onright>
+			<onup>3</onup>
+			<ondown>3</ondown>
+			<itemlayout width="304" height="232">
+				<include content="GameSaveTile">
+					<param name="focused" value="false" />
+					<param name="titlecolor" value="TextNF" />
+				</include>
+			</itemlayout>
+			<focusedlayout width="304" height="232">
+				<include content="GameSaveTile">
+					<param name="focused" value="Control.HasFocus(3)" />
+					<param name="titlecolor" value="DialogTextFO" />
+				</include>
+			</focusedlayout>
+		</control>
+		<control type="image">
+			<left>30</left>
+			<top>74</top>
+			<width>298</width>
+			<height>38</height>
+			<texture flipx="true">FocusLine.png</texture>
+			<colordiffuse>FocusBar</colordiffuse>
+			<visible>Control.HasFocus(10825)</visible>
+		</control>
+		<control type="button" id="10825">
+			<left>30</left>
+			<top>74</top>
+			<width>298</width>
+			<height>38</height>
+			<align>right</align>
+			<aligny>center</aligny>
+			<textoffsetx>14</textoffsetx>
+			<font>METF_TitleTextMedium</font>
+			<textcolor>TextNF</textcolor>
+			<focusedcolor>FocusBarText</focusedcolor>
+			<texturefocus></texturefocus>
+			<texturenofocus></texturenofocus>
+			<label>$LOCALIZE[35261]</label>
+			<onleft>noop</onleft>
+			<onright>3</onright>
+			<onup>10826</onup>
+			<ondown>10826</ondown>
+		</control>
+		<control type="image">
+			<left>30</left>
+			<top>118</top>
+			<width>298</width>
+			<height>38</height>
+			<texture flipx="true">FocusLine.png</texture>
+			<colordiffuse>FocusBar</colordiffuse>
+			<visible>Control.HasFocus(10826)</visible>
+		</control>
+		<control type="button" id="10826">
+			<left>30</left>
+			<top>118</top>
+			<width>298</width>
+			<height>38</height>
+			<align>right</align>
+			<aligny>center</aligny>
+			<textoffsetx>14</textoffsetx>
+			<font>METF_TitleTextMedium</font>
+			<textcolor>TextNF</textcolor>
+			<focusedcolor>FocusBarText</focusedcolor>
+			<texturefocus></texturefocus>
+			<texturenofocus></texturenofocus>
+			<label>$LOCALIZE[222]</label>
+			<onleft>noop</onleft>
+			<onright>3</onright>
+			<onup>10825</onup>
+			<ondown>10825</ondown>
+		</control>
+		<control type="image">
+			<left>30</left>
+			<top>160</top>
+			<width>298</width>
+			<height>2</height>
+			<texture>VideoInfoLine.png</texture>
+		</control>
+		<control type="image" id="10824">
+			<left>60</left>
+			<top>176</top>
+			<width>238</width>
+			<height>148</height>
+			<aspectratio>keep</aspectratio>
+			<texture></texture>
+		</control>
+		<control type="label" id="10823">
+			<left>32</left>
+			<top>328</top>
+			<width>294</width>
+			<height>32</height>
+			<font>METF_DialogMediumBold</font>
+			<textcolor>TextNF</textcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<label></label>
+		</control>
+		<control type="label" id="10828">
+			<left>32</left>
+			<top>362</top>
+			<width>294</width>
+			<height>32</height>
+			<font>METF_DialogSmall</font>
+			<textcolor>SettingsDetail</textcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<label></label>
+		</control>
+		<control type="textbox" id="10822">
+			<left>40</left>
+			<top>560</top>
+			<width>980</width>
+			<height>120</height>
+			<font>METF_ContextValue</font>
+			<textcolor>SettingsDetail</textcolor>
+			<autoscroll time="3000" delay="5000" repeat="5000">true</autoscroll>
+		</control>
+	</include>
+
 	<include name="InGameSaveLayout">
 		<control type="label" id="10810">
 			<left>30</left>

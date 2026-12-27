@@ -55,7 +55,7 @@
 				<include>SettingsLabel</include>
 				<onright>noop</onright>
 				<onleft>20</onleft>
-				<onup>9001</onup>
+				<onup>25</onup>
 				<ondown>12</ondown>
 			</control>
 			<control type="label">
