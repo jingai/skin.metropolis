@@ -33,6 +33,7 @@
 		<value condition="!String.IsEmpty(ListItem.DecodedFileNameAndPath)">$INFO[ListItem.DecodedFileNameAndPath]</value>
 		<value>$INFO[ListItem.FilenameAndPath]</value>
 	</variable>
+	<expression name="VideoInfoHasDimensions">Integer.IsGreater(ListItem.VideoWidth,0) + Integer.IsGreater(ListItem.VideoHeight,0)</expression>
 	<expression name="VideoInfoPathHasSpaces">[!String.IsEmpty(ListItem.DecodedFileNameAndPath) + String.Contains(ListItem.DecodedFileNameAndPath," ")] | [String.IsEmpty(ListItem.DecodedFileNameAndPath) + String.Contains(ListItem.FilenameAndPath," ")]</expression>
 	<variable name="MovieVersionTitle">
 		<!-- Show the named edition in Movie Information even when the library groups versions. -->
