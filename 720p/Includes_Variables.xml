@@ -522,10 +522,25 @@
 		<value condition="String.IsEmpty(VideoPlayer.Year) + !VideoPlayer.Content(MusicVideos) + !Window.IsActive(GameOSD)">$INFO[VideoPlayer.Season,,x]$INFO[VideoPlayer.Episode,,. ]$INFO[VideoPlayer.TVShowTitle,, - ]$INFO[VideoPlayer.Title]</value>
 		<value>$INFO[VideoPlayer.Title]</value>
 	</variable>
-	<expression name="GameOSDHasDetails">Control.HasFocus(49) | !String.IsEmpty(RetroPlayer.Platform) | !String.IsEmpty(RetroPlayer.GameClientName) | !String.IsEmpty(RetroPlayer.Genres) | !String.IsEmpty(RetroPlayer.Developer) | !String.IsEmpty(RetroPlayer.Publisher) | !String.IsEmpty(RetroPlayer.Overview)</expression>
+	<expression name="GameOSDHasDetails">ControlGroup(100).HasFocus | !String.IsEmpty(RetroPlayer.Platform) | !String.IsEmpty(RetroPlayer.GameClientName) | !String.IsEmpty(RetroPlayer.Genres) | !String.IsEmpty(RetroPlayer.Developer) | !String.IsEmpty(RetroPlayer.Publisher) | !String.IsEmpty(RetroPlayer.Overview)</expression>
 	<variable name="GameOSDDetails">
+		<!-- Show the focused GameOSD action before falling back to game information. -->
+		<value condition="Control.HasFocus(10)">$LOCALIZE[13007]</value>
+		<value condition="Control.HasFocus(15)">$LOCALIZE[35309]</value>
+		<value condition="Control.HasFocus(20)">$LOCALIZE[35222]</value>
+		<value condition="Control.HasFocus(25) + [Player.Paused | Player.Forwarding | Player.Rewinding]">$LOCALIZE[35277]</value>
+		<value condition="Control.HasFocus(25)">$LOCALIZE[36045]</value>
+		<value condition="Control.HasFocus(44)">$LOCALIZE[35249]</value>
+		<value condition="Control.HasFocus(45)">$LOCALIZE[35058]</value>
+		<value condition="Control.HasFocus(46)">$LOCALIZE[35272]</value>
+		<value condition="Control.HasFocus(48)">$LOCALIZE[35287]</value>
 		<value condition="Control.HasFocus(49) + !RetroPlayer.HasCheats">$LOCALIZE[35320]  •  $LOCALIZE[35323]</value>
 		<value condition="Control.HasFocus(49)">$LOCALIZE[35320]</value>
+		<value condition="Control.HasFocus(50)">$LOCALIZE[35233]</value>
+		<value condition="Control.HasFocus(51)">$LOCALIZE[35227]</value>
+		<value condition="Control.HasFocus(53)">$LOCALIZE[35226]</value>
+		<value condition="Control.HasFocus(55)">$LOCALIZE[35225]</value>
+		<value condition="Control.HasFocus(60)">$LOCALIZE[13376]</value>
 		<value condition="!String.IsEmpty(RetroPlayer.Platform)">$INFO[RetroPlayer.Platform]$INFO[RetroPlayer.GameClientName, - ]$INFO[RetroPlayer.Genres, - ]</value>
 		<value condition="!String.IsEmpty(RetroPlayer.GameClientName)">$INFO[RetroPlayer.GameClientName]$INFO[RetroPlayer.Genres, - ]</value>
 		<value condition="!String.IsEmpty(RetroPlayer.Genres)">$INFO[RetroPlayer.Genres]</value>
