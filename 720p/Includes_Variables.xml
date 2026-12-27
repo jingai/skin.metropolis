@@ -654,7 +654,7 @@
 		<value condition="String.StartsWith(Container.FolderPath, videodb://tvshows/)">$INFO[System.CurrentWindow,, · ]$LOCALIZE[20343]</value>
 
 		<!-- Left side files titles -->
-		<value condition="[System.CurrentWindow(Videos) + Container.Content(files)]">$INFO[System.CurrentWindow],, · ]$LOCALIZE[744]$INFO[Container.FolderName, · ]</value>
+		<value condition="Window.IsActive(videos) + Container.Content(files)">$INFO[System.CurrentWindow,, · ]$LOCALIZE[744]$INFO[Container.FolderName, · ]</value>
 
 		<!-- Left side playlist titles -->
 		<value condition="[String.StartsWith(Container.FolderPath, special://profile/playlists/) + !String.EndsWith(Container.FolderPath, special://profile/playlists/)]">$INFO[System.CurrentWindow,, · ]$LOCALIZE[136]$INFO[Container.FolderName, · ]</value>
