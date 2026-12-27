@@ -473,7 +473,7 @@
 						<textcolor>white</textcolor>
 						<focusedcolor>white</focusedcolor>
 						<texturefocus border="5">ButtonFO.png</texturefocus>
-						<texturenofocus border="5">ButtonNf.png</texturenofocus>
+						<texturenofocus border="5">ButtonNF.png</texturenofocus>
 						<label>$ADDON[script.skinshortcuts 32000]</label>
 					</control>
 					<!-- OK Button -->
@@ -486,7 +486,7 @@
 						<textcolor>white</textcolor>
 						<focusedcolor>white</focusedcolor>
 						<texturefocus border="5">ButtonFO.png</texturefocus>
-						<texturenofocus border="5">ButtonNf.png</texturenofocus>
+						<texturenofocus border="5">ButtonNF.png</texturenofocus>
 						<onclick>Action(Back)</onclick>
 					</control>
 					<!-- Restore deleted item -->
@@ -499,7 +499,7 @@
 						<textcolor>white</textcolor>
 						<focusedcolor>white</focusedcolor>
 						<texturefocus border="5">ButtonFO.png</texturefocus>
-						<texturenofocus border="5">ButtonNf.png</texturenofocus>
+						<texturenofocus border="5">ButtonNF.png</texturenofocus>
 						<label>$ADDON[script.skinshortcuts 32137]</label>
 					</control>
 					<!-- Reset current item -->
@@ -512,7 +512,7 @@
 						<textcolor>white</textcolor>
 						<focusedcolor>white</focusedcolor>
 						<texturefocus border="5">ButtonFO.png</texturefocus>
-						<texturenofocus border="5">ButtonNf.png</texturenofocus>
+						<texturenofocus border="5">ButtonNF.png</texturenofocus>
 						<label>$ADDON[script.skinshortcuts 32138]</label>
 					</control>
 				</control>
