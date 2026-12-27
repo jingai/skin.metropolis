@@ -68,7 +68,7 @@
 			<fadetime>500</fadetime>
 			<imagepath background="true" diffuse="FanartDiffuse.png">$VAR[HomeBackground]</imagepath>
 			<aspectratio>scale</aspectratio>
-			<visible>!String.IsEqual(Container(9000).ListItem.Property(background),home\weather\)</visible>
+			<visible>!String.IsEqual(Container(9000).ListItem.Property(background),weather)</visible>
 			<visible allowhiddenfocus="true">!Skin.HasSetting(HomeStretchBackgrounds) + !Control.HasFocus(8000)</visible>
 		</control>
 		<control type="multiimage">
@@ -81,7 +81,7 @@
 			<fadetime>500</fadetime>
 			<imagepath background="true">$VAR[HomeBackground]</imagepath>
 			<aspectratio>stretch</aspectratio>
-			<visible>!String.IsEqual(Container(9000).ListItem.Property(background),home\weather\)</visible>
+			<visible>!String.IsEqual(Container(9000).ListItem.Property(background),weather)</visible>
 			<visible allowhiddenfocus="true">Skin.HasSetting(HomeStretchBackgrounds) | Control.HasFocus(8000)</visible>
 		</control>
 		<control type="multiimage">
@@ -91,7 +91,7 @@
 			<fadetime>500</fadetime>
 			<imagepath background="true" diffuse="FanartDiffuse.png">$VAR[Weather_Fanart]</imagepath>
 			<aspectratio>scale</aspectratio>
-			<visible>String.IsEqual(Container(9000).ListItem.Property(background),home\weather\)</visible>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(background),weather)</visible>
 			<visible allowhiddenfocus="true">!Skin.HasSetting(HomeStretchBackgrounds)</visible>
 		</control>
 		<control type="multiimage">
@@ -104,7 +104,7 @@
 			<fadetime>500</fadetime>
 			<imagepath background="true">$VAR[Weather_Fanart]</imagepath>
 			<aspectratio>stretch</aspectratio>
-			<visible>String.IsEqual(Container(9000).ListItem.Property(background),home\weather\)</visible>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(background),weather)</visible>
 			<visible allowhiddenfocus="true">Skin.HasSetting(HomeStretchBackgrounds)</visible>
 		</control>
 
@@ -285,7 +285,7 @@
 				</control>
 			</focusedlayout>
 			<content>
-				<include>skinshortcuts-submenu</include>
+				<include>skinshortcuts-mainmenu-submenu</include>
 			</content>
 		</control>
 

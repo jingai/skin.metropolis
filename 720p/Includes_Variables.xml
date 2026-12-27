@@ -10,44 +10,12 @@
 		<value condition="Control.HasFocus(8000) + !String.IsEmpty(Container(8000).ListItem.Art(landscape)) + String.IsEqual(Skin.String(WidgetBackgroundOrder),landscape)">$INFO[Container(8000).ListItem.Art(landscape)]</value>
 		<value condition="Control.HasFocus(8000) + !String.IsEmpty(Container(8000).ListItem.Art(fanart)) + String.IsEqual(Skin.String(WidgetBackgroundOrder),landscape)">$INFO[Container(8000).ListItem.Art(fanart)]</value>
 		<value condition="Control.HasFocus(8000) + !String.IsEmpty(Container(8000).ListItem.Art(thumb)) + String.IsEqual(Skin.String(WidgetBackgroundOrder),landscape)">$INFO[Container(8000).ListItem.Art(thumb)]</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\dvd\)">home_art/playdisc.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\movies\)">home_art/movies.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\tvshows\)">home_art/tvshows.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\videos\)">home_art/videos.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\games\)">home_art/games.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\trailers\)">home_art/trailers.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\livetv\)">home_art/livetv.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\music\)">home_art/music.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\musicvideos\)">home_art/musicvideos.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\radio\)">home_art/radio.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\pictures\)">home_art/pictures.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\programs\)">home_art/programs.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\weather\)">home_art/weather.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\favourites\)">home_art/favourites.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\search\)">home_art/search.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\settings\)">home_art/settings.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\shutdown\)">home_art/shutdown.jpg</value>
-		<value condition="!String.IsEmpty(Container(9000).ListItem.Property(background)) + !String.StartsWith(Container(9000).ListItem.Property(background),home\)">$INFO[Container(9000).ListItem.Property(background)]</value>
+		<value>$INFO[Container(9000).ListItem.Property(backgroundPath)]</value>
 	</variable>
-	<variable name="HomeBackgroundSkinShortcuts">
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\dvd\)">home_art/playdisc.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\movies\)">home_art/movies.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\tvshows\)">home_art/tvshows.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\videos\)">home_art/videos.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\games\)">home_art/games.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\trailers\)">home_art/trailers.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\livetv\)">home_art/livetv.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\music\)">home_art/music.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\musicvideos\)">home_art/musicvideos.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\radio\)">home_art/radio.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\pictures\)">home_art/pictures.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\programs\)">home_art/programs.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\weather\)">home_art/weather.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\favourites\)">home_art/favourites.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\search\)">home_art/search.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\settings\)">home_art/settings.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\shutdown\)">home_art/shutdown.jpg</value>
-		<value>$INFO[Container(211).ListItem.Property(background)] + !String.StartsWith(Container(9000).ListItem.Property(background),home\)</value>
+
+	<variable name="ShortcutEditorHeading">
+		<value condition="String.IsEqual(Window.Property(menuname),mainmenu)">$ADDON[script.skinshortcuts 32071]</value>
+		<value>$ADDON[script.skinshortcuts 32072]</value>
 	</variable>
 
 	<variable name="MusicDiscArt">
@@ -354,14 +322,16 @@
 		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(303)">$LOCALIZE[31721]</value>
 		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(304)">$LOCALIZE[31722]</value>
 		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(401)">$LOCALIZE[31723]</value>
-		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(306)">$LOCALIZE[31724]</value>
+		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(310)">$LOCALIZE[31724]</value>
 		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(305)">$LOCALIZE[31725]</value>
 		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(309)">$LOCALIZE[31726]</value>
 		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(307)">$LOCALIZE[31727]</value>
 		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(405)">$LOCALIZE[31728]</value>
 		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(10)">$LOCALIZE[31729]</value>
 		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(301)">$LOCALIZE[31730]</value>
-		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(308)">$LOCALIZE[31731]</value>
+		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(306)">$ADDON[script.skinshortcuts 32173]</value>
+		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(311)">$ADDON[script.skinshortcuts 32137]</value>
+		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(312)">$ADDON[script.skinshortcuts 32138]</value>
 		<!-- Videos -->
 		<value condition="[[Container.Content(Movies) | $EXP[VideoAssetFile]] + [!Skin.HasSetting(Show_PlotOutline) | String.IsEmpty(ListItem.PlotOutline)]] | Container.Content(TVShows) | Container.Content(Episodes) | Container.Content(MusicVideos) | String.Contains(Container.FolderPath,plugin)">$INFO[ListItem.Plot]</value>
 		<value condition="[Container.Content(Movies) | $EXP[VideoAssetFile]] + Skin.HasSetting(Show_PlotOutline) + !String.IsEmpty(ListItem.PlotOutline)">$INFO[ListItem.PlotOutline]</value>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
 	<defaultcontrol always="true">9000</defaultcontrol>
-	<onload>RunScript(script.skinshortcuts,type=buildxml&amp;mainmenuID=9000&amp;levels=0)</onload>
+	<onload>RunScript(script.skinshortcuts,type=buildxml)</onload>
 	<controls>
 		<include>Global_Background</include>
 		<include condition="![Skin.HasSetting(Home2) | Skin.HasSetting(Home3)]">Home1_Default</include>

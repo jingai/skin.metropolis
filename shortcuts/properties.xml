@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<properties>
+	<buttons>
+		<button id="309" property="widget" type="widget" />
+		<button id="310" property="background" type="background" />
+	</buttons>
+</properties>

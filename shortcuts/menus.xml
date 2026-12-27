@@ -1,0 +1,875 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<menus>
+	<menu name="mainmenu" container="9000">
+		<item name="dvd" background="dvd" submenu="dvd">
+			<label>$ADDON[script.skinshortcuts 32032]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>home_icons/playdisc.png</icon>
+			<action>XBMC.PlayDVD()</action>
+			<visible>System.HasMediaDVD</visible>
+		</item>
+		<item name="movies" background="movies" submenu="movies" widget="RecentMovies">
+			<label>$LOCALIZE[342]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>home_icons/movies.png</icon>
+			<action>ActivateWindow(Videos,MovieTitles,return)</action>
+			<visible>Library.HasContent(Movies)</visible>
+		</item>
+		<item name="tvshows" background="tvshows" submenu="tvshows" widget="RecentEpisodes">
+			<label>$LOCALIZE[20343]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>home_icons/tvshows.png</icon>
+			<action>ActivateWindow(Videos,TVShowTitles,return)</action>
+			<visible>Library.HasContent(TVShows)</visible>
+		</item>
+		<item name="videos" background="videos" submenu="videos">
+			<label>$LOCALIZE[3]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>home_icons/videos.png</icon>
+			<action>ActivateWindow(Videos)</action>
+		</item>
+		<item name="games" background="games">
+			<label>$LOCALIZE[15016]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>home_icons/games.png</icon>
+			<action>ActivateWindow(Games,files,return)</action>
+			<visible>System.GetBool(gamesgeneral.enable)</visible>
+		</item>
+		<item name="trailers" background="trailers">
+			<label>$LOCALIZE[31334]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>home_icons/trailers.png</icon>
+			<action>ActivateWindow(Videos,plugin://plugin.video.imdb.trailers,return)</action>
+			<visible>System.HasAddon(plugin.video.imdb.trailers)</visible>
+		</item>
+		<item name="livetv" background="livetv" submenu="livetv" widget="PVRStatusWidget">
+			<label>$ADDON[script.skinshortcuts 32022]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>home_icons/livetv.png</icon>
+			<action>ActivateWindow(TVChannels)</action>
+			<visible>System.HasPVRAddon</visible>
+		</item>
+		<item name="music" background="music" submenu="music" widget="RecentAlbums">
+			<label>$LOCALIZE[2]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>home_icons/music.png</icon>
+			<action>ActivateWindow(Music)</action>
+		</item>
+		<item name="musicvideos" background="musicvideos" submenu="musicvideos" widget="RecentMusicVideos">
+			<label>$LOCALIZE[20389]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>home_icons/musicvideos.png</icon>
+			<action>ActivateWindow(Videos,MusicVideoTitles,return)</action>
+			<visible>Library.HasContent(MusicVideos)</visible>
+		</item>
+		<item name="radio" background="radio" submenu="radio">
+			<label>$ADDON[script.skinshortcuts 32087]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>home_icons/radio.png</icon>
+			<action>ActivateWindow(RadioChannels)</action>
+			<visible>System.HasPVRAddon</visible>
+		</item>
+		<item name="pictures" background="pictures" submenu="pictures">
+			<label>$LOCALIZE[10002]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>home_icons/pictures.png</icon>
+			<action>ActivateWindow(Pictures)</action>
+		</item>
+		<item name="programs" background="programs" submenu="programs">
+			<label>$LOCALIZE[10001]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>home_icons/programs.png</icon>
+			<action>ActivateWindow(Programs,Addons,return)</action>
+		</item>
+		<item name="weather" background="weather" widget="WeatherForecastWidget">
+			<label>$LOCALIZE[12600]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>home_icons/weather.png</icon>
+			<action>ActivateWindow(Weather)</action>
+			<visible>!String.IsEmpty(Weather.Plugin)</visible>
+		</item>
+		<item name="favourites" background="favourites" widget="Favourites">
+			<label>$LOCALIZE[1036]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>home_icons/favourites.png</icon>
+			<action>ActivateWindow(favouritesbrowser)</action>
+		</item>
+		<item name="search" background="search" submenu="search">
+			<label>$LOCALIZE[137]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>home_icons/search.png</icon>
+			<action>RunScript(script.globalsearch)</action>
+			<visible>System.HasAddon(script.globalsearch)</visible>
+		</item>
+		<item name="settings" background="settings" submenu="settings">
+			<label>$LOCALIZE[10004]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>home_icons/settings.png</icon>
+			<action>ActivateWindow(Settings)</action>
+			<protect type="all" heading="$LOCALIZE[750]" message="$LOCALIZE[31732]" />
+		</item>
+		<item name="shutdown" background="shutdown" submenu="shutdown">
+			<label>$LOCALIZE[13005]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>home_icons/shutdown.png</icon>
+			<action>ShutDown</action>
+		</item>
+	</menu>
+	<submenu name="dvd" standalone="false">
+		<item name="eject">
+			<label>$ADDON[script.skinshortcuts 32033]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultDVDFull.png</icon>
+			<action>EjectTray()</action>
+		</item>
+	</submenu>
+	<submenu name="movies" standalone="false">
+		<item name="recent">
+			<label>$LOCALIZE[31438]</label>
+			<label2>$ADDON[script.skinshortcuts 32014]</label2>
+			<icon>DefaultRecentlyAddedMovies.png</icon>
+			<action>ActivateWindow(Videos,videodb://recentlyaddedmovies/,return)</action>
+		</item>
+		<item name="genres">
+			<label>$LOCALIZE[135]</label>
+			<label2>$LOCALIZE[342]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,videodb://movies/genres/,return)</action>
+			<visible>Library.HasContent(Movies)</visible>
+		</item>
+		<item name="years">
+			<label>$LOCALIZE[652]</label>
+			<label2>$LOCALIZE[342]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,videodb://movies/years/,return)</action>
+			<visible>Library.HasContent(Movies)</visible>
+		</item>
+		<item name="actors">
+			<label>$LOCALIZE[344]</label>
+			<label2>$LOCALIZE[342]</label2>
+			<icon>DefaultActor.png</icon>
+			<action>ActivateWindow(Videos,videodb://movies/actors/,return)</action>
+			<visible>Library.HasContent(Movies)</visible>
+		</item>
+		<item name="directors">
+			<label>$LOCALIZE[20348]</label>
+			<label2>$LOCALIZE[342]</label2>
+			<icon>DefaultActor.png</icon>
+			<action>ActivateWindow(Videos,videodb://movies/directors/,return)</action>
+			<visible>Library.HasContent(Movies)</visible>
+		</item>
+		<item name="sets">
+			<label>$LOCALIZE[20434]</label>
+			<label2>$LOCALIZE[342]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,videodb://movies/sets/,return)</action>
+			<visible>Library.HasContent(MovieSets)</visible>
+		</item>
+		<item name="tags">
+			<label>$LOCALIZE[20459]</label>
+			<label2>$LOCALIZE[342]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,videodb://movies/tags/,return)</action>
+			<visible>Library.HasContent(Movies)</visible>
+		</item>
+		<item name="files">
+			<label>$LOCALIZE[31289]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultFolder.png</icon>
+			<action>ActivateWindow(Videos,videodb://files/,return)</action>
+		</item>
+		<item name="clean">
+			<label>$LOCALIZE[31465]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>CleanLibrary(video)</action>
+		</item>
+		<item name="update">
+			<label>$LOCALIZE[653]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>UpdateLibrary(video)</action>
+		</item>
+	</submenu>
+	<submenu name="tvshows" standalone="false">
+		<item name="recent">
+			<label>$LOCALIZE[31438]</label>
+			<label2>$ADDON[script.skinshortcuts 32014]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,videodb://recentlyaddedepisodes/,return)</action>
+		</item>
+		<item name="nextaired">
+			<label>$LOCALIZE[31428]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultAddonTvInfo.png</icon>
+			<action>RunAddOn(script.tv.show.next.aired)</action>
+			<visible>System.HasAddon(script.tv.show.next.aired)</visible>
+		</item>
+		<item name="genres">
+			<label>$LOCALIZE[135]</label>
+			<label2>$LOCALIZE[20343]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,videodb://tvshows/genres/,return)</action>
+			<visible>Library.HasContent(TVShows)</visible>
+		</item>
+		<item name="years">
+			<label>$LOCALIZE[652]</label>
+			<label2>$LOCALIZE[20343]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,videodb://tvshows/years/,return)</action>
+			<visible>Library.HasContent(TVShows)</visible>
+		</item>
+		<item name="actors">
+			<label>$LOCALIZE[344]</label>
+			<label2>$LOCALIZE[20343]</label2>
+			<icon>DefaultActor.png</icon>
+			<action>ActivateWindow(Videos,videodb://tvshows/actors/,return)</action>
+			<visible>Library.HasContent(TVShows)</visible>
+		</item>
+		<item name="studios">
+			<label>$LOCALIZE[20388]</label>
+			<label2>$LOCALIZE[20343]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,videodb://tvshows/studios/,return)</action>
+			<visible>Library.HasContent(TVShows)</visible>
+		</item>
+		<item name="tags">
+			<label>$LOCALIZE[20459]</label>
+			<label2>$LOCALIZE[20343]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,videodb://tvshows/tags/,return)</action>
+			<visible>Library.HasContent(TVShows)</visible>
+		</item>
+		<item name="files">
+			<label>$LOCALIZE[31289]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultFolder.png</icon>
+			<action>ActivateWindow(Videos,videodb://tvshows/files/,return)</action>
+			<visible>Library.HasContent(TVShows)</visible>
+		</item>
+		<item name="clean">
+			<label>$LOCALIZE[31465]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>CleanLibrary(video)</action>
+		</item>
+		<item name="update">
+			<label>$LOCALIZE[653]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>UpdateLibrary(video)</action>
+		</item>
+	</submenu>
+	<submenu name="videos" standalone="false">
+		<item name="addons">
+			<label>$LOCALIZE[24001]</label>
+			<label2>$ADDON[script.skinshortcuts 32014]</label2>
+			<icon>DefaultAddonVideo.png</icon>
+			<action>ActivateWindow(Videos,Addons,return)</action>
+		</item>
+		<item name="movies">
+			<label>$LOCALIZE[20342]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultMovies.png</icon>
+			<action>ActivateWindow(Videos,videodb://movies/titles/,return)</action>
+			<visible>Library.HasContent(Movies)</visible>
+		</item>
+		<item name="tvshows">
+			<label>$LOCALIZE[20343]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultTVShows.png</icon>
+			<action>ActivateWindow(Videos,videodb://tvshows/titles/,return)</action>
+			<visible>Library.HasContent(TVShows)</visible>
+		</item>
+		<item name="musicvideos">
+			<label>$LOCALIZE[20389]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultMusicVideos.png</icon>
+			<action>ActivateWindow(Videos,videodb://musicvideos/titles/,return)</action>
+			<visible>Library.HasContent(MusicVideos)</visible>
+		</item>
+		<item name="playlists">
+			<label>$LOCALIZE[136]</label>
+			<label2>$ADDON[script.skinshortcuts 32014]</label2>
+			<icon>DefaultPlaylist.png</icon>
+			<action>ActivateWindow(Videos,videodb://playlists/,return)</action>
+		</item>
+		<item name="files">
+			<label>$LOCALIZE[31289]</label>
+			<label2>$ADDON[script.skinshortcuts 32014]</label2>
+			<icon>DefaultFolder.png</icon>
+			<action>ActivateWindow(Videos,Files,return)</action>
+		</item>
+		<item name="clean">
+			<label>$LOCALIZE[31465]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>CleanLibrary(video)</action>
+		</item>
+		<item name="update">
+			<label>$LOCALIZE[653]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>UpdateLibrary(video)</action>
+		</item>
+	</submenu>
+	<submenu name="livetv" standalone="false">
+		<item name="channels">
+			<label>$LOCALIZE[19023]</label>
+			<label2>$ADDON[script.skinshortcuts 32017]</label2>
+			<icon>DefaultTVShows.png</icon>
+			<action>ActivateWindow(TVChannels)</action>
+			<visible>System.HasPVRAddon</visible>
+		</item>
+		<item name="guide">
+			<label>$LOCALIZE[22020]</label>
+			<label2>$ADDON[script.skinshortcuts 32017]</label2>
+			<icon>DefaultTVShows.png</icon>
+			<action>ActivateWindow(TVGuide)</action>
+			<visible>System.HasPVRAddon</visible>
+		</item>
+		<item name="recordings">
+			<label>$LOCALIZE[19163]</label>
+			<label2>$ADDON[script.skinshortcuts 32017]</label2>
+			<icon>DefaultTVShows.png</icon>
+			<action>ActivateWindow(TVRecordings)</action>
+			<visible>System.HasPVRAddon</visible>
+		</item>
+		<item name="timers">
+			<label>$LOCALIZE[19040]</label>
+			<label2>$ADDON[script.skinshortcuts 32017]</label2>
+			<icon>DefaultTVShows.png</icon>
+			<action>ActivateWindow(TVTimers)</action>
+			<visible>System.HasPVRAddon</visible>
+		</item>
+		<item name="search">
+			<label>$LOCALIZE[137]</label>
+			<label2>$ADDON[script.skinshortcuts 32017]</label2>
+			<icon>DefaultTVShows.png</icon>
+			<action>ActivateWindow(TVSearch)</action>
+			<visible>System.HasPVRAddon</visible>
+		</item>
+	</submenu>
+	<submenu name="music" standalone="false">
+		<item name="recent">
+			<label>$LOCALIZE[31438]</label>
+			<label2>$ADDON[script.skinshortcuts 32019]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Music,musicdb://recentlyaddedalbums/,return)</action>
+			<visible>Library.HasContent(Music)</visible>
+		</item>
+		<item name="addons">
+			<label>$LOCALIZE[24001]</label>
+			<label2>$ADDON[script.skinshortcuts 32019]</label2>
+			<icon>DefaultAddonMusic.png</icon>
+			<action>ActivateWindow(Music,Addons,return)</action>
+		</item>
+		<item name="genres">
+			<label>$LOCALIZE[135]</label>
+			<label2>$ADDON[script.skinshortcuts 32019]</label2>
+			<icon>DefaultMusicGenres.png</icon>
+			<action>ActivateWindow(Music,musicdb://genres/,return)</action>
+			<visible>Library.HasContent(Music)</visible>
+		</item>
+		<item name="roles">
+			<label>$LOCALIZE[29994]</label>
+			<label2>$ADDON[script.skinshortcuts 32019]</label2>
+			<icon>DefaultMusicRoles.png</icon>
+			<action>ActivateWindow(Music,musicdb://roles/,return)</action>
+		</item>
+		<item name="years">
+			<label>$LOCALIZE[652]</label>
+			<label2>$ADDON[script.skinshortcuts 32019]</label2>
+			<icon>DefaultMusicYears.png</icon>
+			<action>ActivateWindow(Music,musicdb://years/,return)</action>
+			<visible>Library.HasContent(Music)</visible>
+		</item>
+		<item name="artists">
+			<label>$LOCALIZE[133]</label>
+			<label2>$ADDON[script.skinshortcuts 32019]</label2>
+			<icon>DefaultMusicArtists.png</icon>
+			<action>ActivateWindow(Music,musicdb://artists/,return)</action>
+			<visible>Library.HasContent(Music)</visible>
+		</item>
+		<item name="albums">
+			<label>$LOCALIZE[132]</label>
+			<label2>$ADDON[script.skinshortcuts 32019]</label2>
+			<icon>DefaultMusicAlbums.png</icon>
+			<action>ActivateWindow(Music,musicdb://albums/,return)</action>
+			<visible>Library.HasContent(Music)</visible>
+		</item>
+		<item name="songs">
+			<label>$LOCALIZE[134]</label>
+			<label2>$ADDON[script.skinshortcuts 32019]</label2>
+			<icon>DefaultMusicSongs.png</icon>
+			<action>ActivateWindow(Music,musicdb://songs/,return)</action>
+			<visible>Library.HasContent(Music)</visible>
+		</item>
+		<item name="partymode">
+			<label>$LOCALIZE[589]</label>
+			<label2>$ADDON[script.skinshortcuts 32019]</label2>
+			<icon>DefaultMusicPlaylists.png</icon>
+			<action>PlayerControl(Partymode(music))</action>
+		</item>
+		<item name="files">
+			<label>$LOCALIZE[31289]</label>
+			<label2>$ADDON[script.skinshortcuts 32019]</label2>
+			<icon>DefaultFolder.png</icon>
+			<action>ActivateWindow(Music,Files,return)</action>
+		</item>
+		<item name="clean">
+			<label>$LOCALIZE[31465]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>CleanLibrary(music)</action>
+		</item>
+		<item name="update">
+			<label>$LOCALIZE[653]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>UpdateLibrary(music)</action>
+		</item>
+	</submenu>
+	<submenu name="musicvideos" standalone="false">
+		<item name="recent">
+			<label>$LOCALIZE[31438]</label>
+			<label2>$ADDON[script.skinshortcuts 32018]</label2>
+			<icon>DefaultRecentlyAddedMusicVideos.png</icon>
+			<action>ActivateWindow(Videos,videodb://recentlyaddedmusicvideos/,Return)</action>
+		</item>
+		<item name="genres">
+			<label>$LOCALIZE[135]</label>
+			<label2>$ADDON[script.skinshortcuts 32018]</label2>
+			<icon>DefaultMusicGenres.png</icon>
+			<action>ActivateWindow(Videos,videodb://musicvideos/genres/,return)</action>
+			<visible>Library.HasContent(MusicVideos)</visible>
+		</item>
+		<item name="years">
+			<label>$LOCALIZE[652]</label>
+			<label2>$ADDON[script.skinshortcuts 32018]</label2>
+			<icon>DefaultMusicYears.png</icon>
+			<action>ActivateWindow(Videos,videodb://musicvideos/years/,return)</action>
+			<visible>Library.HasContent(MusicVideos)</visible>
+		</item>
+		<item name="artists">
+			<label>$LOCALIZE[133]</label>
+			<label2>$ADDON[script.skinshortcuts 32018]</label2>
+			<icon>DefaultMusicArtists.png</icon>
+			<action>ActivateWindow(Videos,videodb://musicvideos/artists/,return)</action>
+			<visible>Library.HasContent(MusicVideos)</visible>
+		</item>
+		<item name="albums">
+			<label>$LOCALIZE[132]</label>
+			<label2>$ADDON[script.skinshortcuts 32018]</label2>
+			<icon>DefaultMusicAlbums.png</icon>
+			<action>ActivateWindow(Videos,videodb://musicvideos/albums/,return)</action>
+			<visible>Library.HasContent(MusicVideos)</visible>
+		</item>
+		<item name="titles">
+			<label>$LOCALIZE[134]</label>
+			<label2>$ADDON[script.skinshortcuts 32018]</label2>
+			<icon>DefaultMusicSongs.png</icon>
+			<action>ActivateWindow(Videos,videodb://musicvideos/titles/,Return)</action>
+			<visible>Library.HasContent(MusicVideos)</visible>
+		</item>
+		<item name="files">
+			<label>$LOCALIZE[31289]</label>
+			<label2>$ADDON[script.skinshortcuts 32018]</label2>
+			<icon>DefaultFolder.png</icon>
+			<action>ActivateWindow(Videos,videodb://musicvideos/files/,return)</action>
+			<visible>Library.HasContent(MusicVideos)</visible>
+		</item>
+		<item name="clean">
+			<label>$LOCALIZE[31465]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>CleanLibrary(video)</action>
+		</item>
+		<item name="update">
+			<label>$LOCALIZE[653]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>UpdateLibrary(video)</action>
+		</item>
+	</submenu>
+	<submenu name="radio" standalone="false">
+		<item name="channels">
+			<label>$LOCALIZE[19019]</label>
+			<label2>$ADDON[script.skinshortcuts 32087]</label2>
+			<icon>DefaultAudio.png</icon>
+			<action>ActivateWindow(RadioChannels)</action>
+			<visible>System.HasPVRAddon</visible>
+		</item>
+		<item name="guide">
+			<label>$LOCALIZE[22020]</label>
+			<label2>$ADDON[script.skinshortcuts 32087]</label2>
+			<icon>DefaultAudio.png</icon>
+			<action>ActivateWindow(RadioGuide)</action>
+			<visible>System.HasPVRAddon</visible>
+		</item>
+		<item name="recordings">
+			<label>$LOCALIZE[19163]</label>
+			<label2>$ADDON[script.skinshortcuts 32087]</label2>
+			<icon>DefaultAudio.png</icon>
+			<action>ActivateWindow(RadioRecordings)</action>
+			<visible>System.HasPVRAddon</visible>
+		</item>
+		<item name="timers">
+			<label>$LOCALIZE[19040]</label>
+			<label2>$ADDON[script.skinshortcuts 32087]</label2>
+			<icon>DefaultAudio.png</icon>
+			<action>ActivateWindow(RadioTimers)</action>
+			<visible>System.HasPVRAddon</visible>
+		</item>
+		<item name="search">
+			<label>$LOCALIZE[137]</label>
+			<label2>$ADDON[script.skinshortcuts 32087]</label2>
+			<icon>DefaultAudio.png</icon>
+			<action>ActivateWindow(RadioSearch)</action>
+			<visible>System.HasPVRAddon</visible>
+		</item>
+	</submenu>
+	<submenu name="pictures" standalone="false">
+		<item name="addons">
+			<label>$LOCALIZE[24001]</label>
+			<label2>$ADDON[script.skinshortcuts 32020]</label2>
+			<icon>DefaultAddonPicture.png</icon>
+			<action>ActivateWindow(Pictures,Addons,return)</action>
+		</item>
+	</submenu>
+	<submenu name="programs" standalone="false">
+		<item name="video">
+			<label>$LOCALIZE[1212]</label>
+			<label2>$ADDON[script.skinshortcuts 32021]</label2>
+			<icon>DefaultAddonVideo.png</icon>
+			<action>ActivateWindow(Videos,Addons,return)</action>
+		</item>
+		<item name="music">
+			<label>$LOCALIZE[1211]</label>
+			<label2>$ADDON[script.skinshortcuts 32021]</label2>
+			<icon>DefaultAddonMusic.png</icon>
+			<action>ActivateWindow(Music,Addons,return)</action>
+		</item>
+		<item name="pictures">
+			<label>$LOCALIZE[1213]</label>
+			<label2>$ADDON[script.skinshortcuts 32021]</label2>
+			<icon>DefaultAddonPicture.png</icon>
+			<action>ActivateWindow(Pictures,Addons,return)</action>
+		</item>
+		<item name="browser">
+			<label>$LOCALIZE[31009]</label>
+			<label2>$ADDON[script.skinshortcuts 32021]</label2>
+			<icon>DefaultAddon.png</icon>
+			<action>ActivateWindow(AddonBrowser)</action>
+		</item>
+	</submenu>
+	<submenu name="search" standalone="false">
+		<item name="actors">
+			<label>$LOCALIZE[344]</label>
+			<label2>$ADDON[script.skinshortcuts 32009]</label2>
+			<icon>DefaultProgram.png</icon>
+			<action>RunScript(script.globalsearch,actors=true)</action>
+		</item>
+		<item name="directors">
+			<label>$LOCALIZE[20348]</label>
+			<label2>$ADDON[script.skinshortcuts 32009]</label2>
+			<icon>DefaultProgram.png</icon>
+			<action>RunScript(script.globalsearch,directors=true)</action>
+		</item>
+		<item name="movies">
+			<label>$LOCALIZE[342]</label>
+			<label2>$ADDON[script.skinshortcuts 32009]</label2>
+			<icon>DefaultProgram.png</icon>
+			<action>RunScript(script.globalsearch,movies=true)</action>
+		</item>
+		<item name="tvshows">
+			<label>$LOCALIZE[20343]</label>
+			<label2>$ADDON[script.skinshortcuts 32009]</label2>
+			<icon>DefaultProgram.png</icon>
+			<action>RunScript(script.globalsearch,tvshows=true)</action>
+		</item>
+		<item name="seasons">
+			<label>$LOCALIZE[33054]</label>
+			<label2>$ADDON[script.skinshortcuts 32009]</label2>
+			<icon>DefaultProgram.png</icon>
+			<action>RunScript(script.globalsearch,seasons=true)</action>
+		</item>
+		<item name="episodes">
+			<label>$LOCALIZE[20360]</label>
+			<label2>$ADDON[script.skinshortcuts 32009]</label2>
+			<icon>DefaultProgram.png</icon>
+			<action>RunScript(script.globalsearch,episodes=true)</action>
+		</item>
+		<item name="musicvideos">
+			<label>$LOCALIZE[20389]</label>
+			<label2>$ADDON[script.skinshortcuts 32009]</label2>
+			<icon>DefaultProgram.png</icon>
+			<action>RunScript(script.globalsearch,musicvideos=true)</action>
+		</item>
+		<item name="artists">
+			<label>$LOCALIZE[133]</label>
+			<label2>$ADDON[script.skinshortcuts 32009]</label2>
+			<icon>DefaultProgram.png</icon>
+			<action>RunScript(script.globalsearch,artists=true)</action>
+		</item>
+		<item name="albums">
+			<label>$LOCALIZE[132]</label>
+			<label2>$ADDON[script.skinshortcuts 32009]</label2>
+			<icon>DefaultProgram.png</icon>
+			<action>RunScript(script.globalsearch,albums=true)</action>
+		</item>
+		<item name="songs">
+			<label>$LOCALIZE[134]</label>
+			<label2>$ADDON[script.skinshortcuts 32009]</label2>
+			<icon>DefaultProgram.png</icon>
+			<action>RunScript(script.globalsearch,songs=true)</action>
+		</item>
+	</submenu>
+	<submenu name="settings" standalone="false">
+		<item name="skin">
+			<label>$LOCALIZE[31011]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(SkinSettings)</action>
+		</item>
+		<item name="system">
+			<label>$LOCALIZE[13000]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(SystemSettings)</action>
+		</item>
+		<item name="services">
+			<label>$LOCALIZE[31468]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(ServiceSettings)</action>
+		</item>
+		<item name="interface">
+			<label>$LOCALIZE[14206]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(InterfaceSettings)</action>
+		</item>
+		<item name="player">
+			<label>$LOCALIZE[14200]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(PlayerSettings)</action>
+		</item>
+		<item name="media">
+			<label>$LOCALIZE[14211]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(MediaSettings)</action>
+		</item>
+		<item name="files">
+			<label>$LOCALIZE[7]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultFolder.png</icon>
+			<action>ActivateWindow(FileManager)</action>
+		</item>
+		<item name="profiles">
+			<label>$LOCALIZE[13200]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>UnknownUser.png</icon>
+			<action>ActivateWindow(Profiles)</action>
+		</item>
+		<item name="info">
+			<label>$LOCALIZE[130]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(SystemInfo)</action>
+		</item>
+		<item name="eventlog">
+			<label>$LOCALIZE[14111]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(EventLog)</action>
+			<visible>system.getbool(eventlog.enabled)</visible>
+		</item>
+	</submenu>
+	<submenu name="shutdown" standalone="false">
+		<item name="timer">
+			<label>$LOCALIZE[31458]</label>
+			<label2>$ADDON[script.skinshortcuts 32054]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>AlarmClock(ShutdownTimer,Shutdown())</action>
+			<visible>!System.HasAlarm(shutdowntimer) + [System.CanPowerDown | System.CanSuspend | System.CanHibernate]</visible>
+		</item>
+		<item name="cancel">
+			<label>$LOCALIZE[31459]</label>
+			<label2>$ADDON[script.skinshortcuts 32054]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>CancelAlarm(ShutdownTimer)</action>
+			<visible>System.HasAlarm(shutdowntimer)</visible>
+		</item>
+		<item name="suspend">
+			<label>$LOCALIZE[13011]</label>
+			<label2>$ADDON[script.skinshortcuts 32054]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>Suspend()</action>
+			<visible>System.CanSuspend</visible>
+		</item>
+		<item name="hibernate">
+			<label>$LOCALIZE[13010]</label>
+			<label2>$ADDON[script.skinshortcuts 32054]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>Hibernate()</action>
+			<visible>System.CanHibernate</visible>
+		</item>
+		<item name="reboot">
+			<label>$LOCALIZE[13013]</label>
+			<label2>$ADDON[script.skinshortcuts 32054]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>Reset()</action>
+			<visible>System.CanReboot</visible>
+		</item>
+		<item name="powerdown">
+			<label>$LOCALIZE[13005]</label>
+			<label2>$ADDON[script.skinshortcuts 32054]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>PowerDown()</action>
+			<visible>System.CanPowerDown</visible>
+		</item>
+		<item name="logoff">
+			<label>$LOCALIZE[20126]</label>
+			<label2>$ADDON[script.skinshortcuts 32054]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>System.LogOff</action>
+			<visible>[System.HasLoginScreen | Integer.IsGreater(System.ProfileCount,1)] + System.Loggedon</visible>
+		</item>
+		<item name="reload">
+			<label>$LOCALIZE[20183]</label>
+			<label2>$ADDON[script.skinshortcuts 32054]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>ReloadSkin()</action>
+		</item>
+		<item name="quit">
+			<label>$LOCALIZE[13012]</label>
+			<label2>$ADDON[script.skinshortcuts 32054]</label2>
+			<icon>DefaultShortcut.png</icon>
+			<action>Quit()</action>
+			<visible>System.ShowExitButton</visible>
+		</item>
+	</submenu>
+	<icons>
+		<source label="$ADDON[script.skinshortcuts 32050]">special://skin/media/home_icons/</source>
+		<source label="$LOCALIZE[1024]">browse</source>
+	</icons>
+	<overrides>
+		<action replace="ActivateWindow(favourites)">ActivateWindow(favouritesbrowser)</action>
+	</overrides>
+	<groupings>
+		<group name="common" label="$ADDON[script.skinshortcuts 32029]">
+			<shortcut name="dvd" icon="home_icons/playdisc.png" label="$ADDON[script.skinshortcuts 32032]">
+				<action>XBMC.PlayDVD()</action>
+				<visible>System.HasMediaDVD</visible>
+			</shortcut>
+			<shortcut name="movies" icon="home_icons/movies.png" label="$LOCALIZE[342]">
+				<action>ActivateWindow(Videos,MovieTitles,return)</action>
+				<visible>Library.HasContent(Movies)</visible>
+			</shortcut>
+			<shortcut name="tvshows" icon="home_icons/tvshows.png" label="$LOCALIZE[20343]">
+				<action>ActivateWindow(Videos,TVShowTitles,return)</action>
+				<visible>Library.HasContent(TVShows)</visible>
+			</shortcut>
+			<shortcut name="videos" icon="home_icons/videos.png" label="$LOCALIZE[3]">
+				<action>ActivateWindow(Videos)</action>
+			</shortcut>
+			<shortcut name="games" icon="home_icons/games.png" label="$LOCALIZE[15016]">
+				<action>ActivateWindow(Games,files,return)</action>
+				<visible>System.GetBool(gamesgeneral.enable)</visible>
+			</shortcut>
+			<shortcut name="trailers" icon="home_icons/trailers.png" label="$LOCALIZE[31334]">
+				<action>ActivateWindow(Videos,plugin://plugin.video.imdb.trailers,return)</action>
+				<visible>System.HasAddon(plugin.video.imdb.trailers)</visible>
+			</shortcut>
+			<shortcut name="livetv" icon="home_icons/livetv.png" label="$ADDON[script.skinshortcuts 32022]">
+				<action>ActivateWindow(TVChannels)</action>
+				<visible>System.HasPVRAddon</visible>
+			</shortcut>
+			<shortcut name="music" icon="home_icons/music.png" label="$LOCALIZE[2]">
+				<action>ActivateWindow(Music)</action>
+			</shortcut>
+			<shortcut name="musicvideos" icon="home_icons/musicvideos.png" label="$LOCALIZE[20389]">
+				<action>ActivateWindow(Videos,MusicVideoTitles,return)</action>
+				<visible>Library.HasContent(MusicVideos)</visible>
+			</shortcut>
+			<shortcut name="radio" icon="home_icons/radio.png" label="$ADDON[script.skinshortcuts 32087]">
+				<action>ActivateWindow(RadioChannels)</action>
+				<visible>System.HasPVRAddon</visible>
+			</shortcut>
+			<shortcut name="pictures" icon="home_icons/pictures.png" label="$LOCALIZE[10002]">
+				<action>ActivateWindow(Pictures)</action>
+			</shortcut>
+			<shortcut name="programs" icon="home_icons/programs.png" label="$LOCALIZE[10001]">
+				<action>ActivateWindow(Programs,Addons,return)</action>
+			</shortcut>
+			<shortcut name="weather" icon="home_icons/weather.png" label="$LOCALIZE[12600]">
+				<action>ActivateWindow(Weather)</action>
+				<visible>!String.IsEmpty(Weather.Plugin)</visible>
+			</shortcut>
+			<shortcut name="favourites" icon="home_icons/favourites.png" label="$LOCALIZE[1036]">
+				<action>ActivateWindow(favouritesbrowser)</action>
+			</shortcut>
+			<shortcut name="search" icon="home_icons/search.png" label="$LOCALIZE[137]">
+				<action>RunScript(script.globalsearch)</action>
+				<visible>System.HasAddon(script.globalsearch)</visible>
+			</shortcut>
+			<shortcut name="settings" icon="home_icons/settings.png" label="$LOCALIZE[10004]">
+				<action>ActivateWindow(Settings)</action>
+			</shortcut>
+			<shortcut name="shutdown" icon="home_icons/shutdown.png" label="$LOCALIZE[13005]">
+				<action>ShutDown</action>
+			</shortcut>
+		</group>
+		<group name="video-nodes" label="$ADDON[script.skinshortcuts 32030]">
+			<content source="nodes" target="video" />
+		</group>
+		<group name="music-nodes" label="$ADDON[script.skinshortcuts 32031]">
+			<content source="nodes" target="music" />
+		</group>
+		<group name="video-sources" label="$ADDON[script.skinshortcuts 32069]">
+			<content source="sources" target="video" />
+		</group>
+		<group name="music-sources" label="$ADDON[script.skinshortcuts 32073]">
+			<content source="sources" target="music" />
+		</group>
+		<group name="pictures-sources" label="$ADDON[script.skinshortcuts 32089]">
+			<content source="sources" target="pictures" />
+		</group>
+		<group name="video-playlists" label="$ADDON[script.skinshortcuts 32004]">
+			<content source="playlists" target="video" />
+		</group>
+		<group name="music-playlists" label="$ADDON[script.skinshortcuts 32005]">
+			<content source="playlists" target="music" />
+		</group>
+		<group name="video-addons" label="$ADDON[script.skinshortcuts 32010]">
+			<content source="addons" target="video" />
+		</group>
+		<group name="music-addons" label="$ADDON[script.skinshortcuts 32011]">
+			<content source="addons" target="music" />
+		</group>
+		<group name="pictures-addons" label="$ADDON[script.skinshortcuts 32012]">
+			<content source="addons" target="pictures" />
+		</group>
+		<group name="programs-addons" label="$ADDON[script.skinshortcuts 32021]">
+			<content source="addons" target="programs" />
+		</group>
+		<group name="favourites" label="$LOCALIZE[1036]">
+			<content source="favourites" />
+		</group>
+		<group name="tv-pvr" label="$ADDON[script.skinshortcuts 32076]">
+			<content source="pvr" target="tv" />
+		</group>
+		<group name="radio-pvr" label="$ADDON[script.skinshortcuts 32077]">
+			<content source="pvr" target="radio" />
+		</group>
+		<group name="settings" label="$LOCALIZE[10004]">
+			<content source="settings" />
+		</group>
+		<group name="commands" label="$ADDON[script.skinshortcuts 32057]">
+			<content source="commands" />
+		</group>
+	</groupings>
+</menus>
