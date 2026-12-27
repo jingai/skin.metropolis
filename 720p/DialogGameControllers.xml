@@ -2,9 +2,10 @@
 <window>
 	<include condition="!Window.IsDialogTopMost(GameIndicators)">GameDialogDefaults</include>
 	<controls>
-		<!-- The modeless overlay must never load either dialog's control 3. -->
+		<!-- The modeless overlay must never load a dialog's control 3. -->
 		<include condition="Window.IsDialogTopMost(GameIndicators)">GameDialogIndicators</include>
-		<include condition="![Window.IsDialogTopMost(GameDiscManager) | Window.IsDialogTopMost(GameIndicators)]">GameDialogControllers</include>
+		<include condition="![Window.IsDialogTopMost(GameDiscManager) | Window.IsDialogTopMost(GameIndicators) | Window.IsDialogTopMost(GameAchievements)]">GameDialogControllers</include>
 		<include condition="Window.IsDialogTopMost(GameDiscManager)">GameDialogDiscManager</include>
+		<include condition="Window.IsDialogTopMost(GameAchievements)">GameDialogAchievements</include>
 	</controls>
 </window>

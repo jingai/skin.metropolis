@@ -8,7 +8,7 @@
 	</coordinates>
 	<controls>
 		<control type="group">
-			<visible>!Window.IsActive(1101) + !Window.IsActive(GameVideoFilter) + !Window.IsActive(GameStretchMode) + !Window.IsActive(GameVideoRotation) + !Window.IsActive(GameControllers) + !Window.IsActive(GameDiscManager) + !Window.IsActive(InGameSaves)</visible>
+			<visible>!Window.IsActive(1101) + !Window.IsActive(GameVideoFilter) + !Window.IsActive(GameStretchMode) + !Window.IsActive(GameVideoRotation) + !Window.IsActive(GameControllers) + !Window.IsActive(GameDiscManager) + !Window.IsActive(InGameSaves) + !Window.IsActive(GameAchievements)</visible>
 			<include>Animation_OpenCloseFade</include>
 			<include>Animation_FadedByOSDSettings</include>
 			<include>OSD_Player_Banner</include>
@@ -17,7 +17,7 @@
 			<include>OSD_Player_Time</include>
 			<control type="grouplist" id="100">
 				<posx>292</posx>
-				<posy>650</posy>
+				<posy>653</posy>
 				<width>775</width>
 				<itemgap>0</itemgap>
 				<orientation>horizontal</orientation>
@@ -28,8 +28,8 @@
 				<control type="button" id="10">
 					<description>Reset</description>
 					<include>Animation_ButtonFocus</include>
-					<height>60</height>
-					<width>60</width>
+					<height>54</height>
+					<width>54</width>
 					<texturefocus>osd/osd_button_prev_fo.png</texturefocus>
 					<texturenofocus>osd/osd_button_prev_nf.png</texturenofocus>
 					<onclick>PlayerControl(Reset)</onclick>
@@ -37,8 +37,8 @@
 				<control type="button" id="15">
 					<description>Rewind</description>
 					<include>Animation_ButtonFocus</include>
-					<height>60</height>
-					<width>60</width>
+					<height>54</height>
+					<width>54</width>
 					<texturefocus>osd/osd_button_rew_fo.png</texturefocus>
 					<texturenofocus>osd/osd_button_rew_nf.png</texturenofocus>
 					<onclick>PlayerControl(rewind)</onclick>
@@ -46,8 +46,8 @@
 				<control type="button" id="20">
 					<description>Stop</description>
 					<include>Animation_ButtonFocus</include>
-					<height>60</height>
-					<width>60</width>
+					<height>54</height>
+					<width>54</width>
 					<texturefocus>osd/osd_button_stop_fo.png</texturefocus>
 					<texturenofocus>osd/osd_button_stop_nf.png</texturenofocus>
 					<onclick>PlayerControl(stop)</onclick>
@@ -55,8 +55,8 @@
 				<control type="togglebutton" id="25">
 					<description>Play</description>
 					<include>Animation_ButtonFocus</include>
-					<height>60</height>
-					<width>60</width>
+					<height>54</height>
+					<width>54</width>
 					<texturefocus>osd/osd_button_pause_fo.png</texturefocus>
 					<texturenofocus>osd/osd_button_pause_nf.png</texturenofocus>
 					<usealttexture>Player.Paused | Player.Forwarding | Player.Rewinding</usealttexture>
@@ -96,8 +96,8 @@
 	-->			<control type="button" id="44">
 					<description>Save / Load</description>
 					<include>Animation_ButtonFocus</include>
-					<height>60</height>
-					<width>60</width>
+					<height>54</height>
+					<width>54</width>
 					<texturefocus>osd/osd_button_book_fo.png</texturefocus>
 					<texturenofocus>osd/osd_button_book_nf.png</texturenofocus>
 					<visible>RetroPlayer.SupportsSavestates</visible>
@@ -106,8 +106,8 @@
 				<control type="button" id="45">
 					<description>Controller Settings</description>
 					<include>Animation_ButtonFocus</include>
-					<height>60</height>
-					<width>60</width>
+					<height>54</height>
+					<width>54</width>
 					<texturefocus>buttons/button_gameFO.png</texturefocus>
 					<texturenofocus>buttons/button_game.png</texturenofocus>
 					<onclick>ActivateWindow(GameControllers)</onclick>
@@ -115,18 +115,42 @@
 				<control type="button" id="46">
 					<description>Disc menu</description>
 					<include>Animation_ButtonFocus</include>
-					<height>60</height>
-					<width>60</width>
+					<height>54</height>
+					<width>54</width>
 					<texturefocus>osd/osd_button_playlist_fo.png</texturefocus>
 					<texturenofocus>osd/osd_button_playlist_nf.png</texturenofocus>
 					<visible>RetroPlayer.SupportsEject</visible>
 					<onclick>ActivateWindow(GameDiscManager)</onclick>
 				</control>
+				<control type="group" id="47">
+					<width>54</width>
+					<height>54</height>
+					<control type="button" id="48">
+						<description>Achievements</description>
+						<include>Animation_ButtonFocus</include>
+						<width>54</width>
+						<height>54</height>
+						<texturefocus>buttons/Button_TemplateWhite.png</texturefocus>
+						<texturenofocus>buttons/Button_TemplateBlack.png</texturenofocus>
+						<onleft>46</onleft>
+						<onright>50</onright>
+						<onup>Close</onup>
+						<ondown>Close</ondown>
+						<onclick>ActivateWindow(GameAchievements)</onclick>
+					</control>
+					<control type="image">
+						<left>13</left>
+						<top>12</top>
+						<width>28</width>
+						<height>28</height>
+						<texture colordiffuse="$VAR[GameAchievementStarColor]">Star.png</texture>
+					</control>
+				</control>
 				<control type="button" id="50">
 					<description>View stretch button</description>
 					<include>Animation_ButtonFocus</include>
-					<height>60</height>
-					<width>60</width>
+					<height>54</height>
+					<width>54</width>
 					<texturefocus>buttons/button_videoconfigFO.png</texturefocus>
 					<texturenofocus>buttons/button_videoconfig.png</texturenofocus>
 					<onclick>ActivateWindow(GameStretchMode)</onclick>
@@ -134,8 +158,8 @@
 				<control type="button" id="51">
 					<description>Rotate button</description>
 					<include>Animation_ButtonFocus</include>
-					<height>60</height>
-					<width>60</width>
+					<height>54</height>
+					<width>54</width>
 					<texturefocus>osd/osd_button_repeat_fo.png</texturefocus>
 					<texturenofocus>osd/osd_button_repeat_nf.png</texturenofocus>
 					<onclick>ActivateWindow(GameVideoRotation)</onclick>
@@ -143,8 +167,8 @@
 				<control type="button" id="53">
 					<description>Game Settings</description>
 					<include>Animation_ButtonFocus</include>
-					<height>60</height>
-					<width>60</width>
+					<height>54</height>
+					<width>54</width>
 					<texturefocus>osd/osd_button_settings_fo.png</texturefocus>
 					<texturenofocus>osd/osd_button_settings_nf.png</texturenofocus>
 					<onclick>ActivateWindow(GameAdvancedSettings)</onclick>
@@ -152,8 +176,8 @@
 				<control type="button" id="55">
 					<description>Video filter button</description>
 					<include>Animation_ButtonFocus</include>
-					<height>60</height>
-					<width>60</width>
+					<height>54</height>
+					<width>54</width>
 					<texturefocus>buttons/button_layersFO.png</texturefocus>
 					<texturenofocus>buttons/button_layers.png</texturenofocus>
 					<onclick>ActivateWindow(GameVideoFilter)</onclick>
@@ -161,8 +185,8 @@
 				<control type="button" id="60">
 					<description>Audio Settings</description>
 					<include>Animation_ButtonFocus</include>
-					<height>60</height>
-					<width>60</width>
+					<height>54</height>
+					<width>54</width>
 					<texturefocus>osd/osd_button_audio_fo.png</texturefocus>
 					<texturenofocus>osd/osd_button_audio_nf.png</texturenofocus>
 					<onclick>ActivateWindow(GameVolume)</onclick>

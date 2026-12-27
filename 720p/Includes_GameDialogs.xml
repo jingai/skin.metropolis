@@ -453,4 +453,388 @@
 			</control>
 		</control>
 	</include>
+
+	<variable name="GameAchievementStarColor">
+		<value condition="Control.HasFocus(48)">Black</value>
+		<value>TextNF</value>
+	</variable>
+	<variable name="GameAchievementHeading">
+		<value condition="RetroPlayer.AchievementsLoggedIn + Player.HasGame + !String.IsEmpty(Window.Property(Header))">$INFO[Window.Property(Header)]</value>
+		<value>$LOCALIZE[35287]</value>
+	</variable>
+	<variable name="GameAchievementStatus">
+		<value condition="!String.IsEmpty(Window.Property(Achievements.HasSets))">$INFO[Window.Property(Achievements.Beaten)]</value>
+		<value>$INFO[RetroPlayer.AchievementsProgress]$INFO[Window.Property(Achievements.Beaten),   •   ,]</value>
+	</variable>
+	<variable name="GameAchievementAttempt">
+		<value condition="!String.IsEmpty(ListItem.Property(achievement.attempting))">$LOCALIZE[35718]</value>
+	</variable>
+	<variable name="GameAchievementMissable">
+		<value condition="!String.IsEmpty(ListItem.Property(achievement.missable))">$LOCALIZE[35710]</value>
+	</variable>
+	<variable name="GameAchievementHelp">
+		<value condition="Control.HasFocus(108340)">$LOCALIZE[35302]</value>
+		<value condition="Control.HasFocus(108331)">$LOCALIZE[35304][CR][CR]$LOCALIZE[35719]</value>
+		<value condition="Control.HasFocus(108332)">$LOCALIZE[35366]</value>
+	</variable>
+
+	<include name="GameAchievementRow">
+		<control type="image">
+			<left>12</left>
+			<top>13</top>
+			<width>72</width>
+			<height>72</height>
+			<aspectratio>keep</aspectratio>
+			<texture background="true">$INFO[ListItem.Icon]</texture>
+			<animation effect="fade" start="100" end="55" time="0" condition="String.IsEmpty(ListItem.Property(achievement.earned))">Conditional</animation>
+		</control>
+		<control type="label">
+			<left>98</left>
+			<top>2</top>
+			<width>584</width>
+			<height>32</height>
+			<font>METF_DialogSmallBold</font>
+			<textcolor>$PARAM[titlecolor]</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+		<control type="label">
+			<left>98</left>
+			<top>34</top>
+			<width>652</width>
+			<height>30</height>
+			<font>METF_DialogSmall</font>
+			<textcolor>TextNF</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Label2]</label>
+		</control>
+		<control type="label">
+			<left>98</left>
+			<top>64</top>
+			<width>344</width>
+			<height>30</height>
+			<font>METF_DialogSmall</font>
+			<textcolor>SettingsTitle</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$VAR[GameAchievementAttempt,,   •   ]$INFO[ListItem.Property(achievement.points)]$INFO[ListItem.Property(achievement.raritycategory),   •   ,]$VAR[GameAchievementMissable,   •   ,]</label>
+		</control>
+		<control type="label">
+			<left>450</left>
+			<top>64</top>
+			<width>300</width>
+			<height>30</height>
+			<font>METF_DialogSmall</font>
+			<textcolor>SettingsDetail</textcolor>
+			<align>right</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Property(achievement.unlockeddate)]</label>
+			<visible>String.IsEmpty(ListItem.Property(achievement.measured))</visible>
+		</control>
+		<control type="label">
+			<left>450</left>
+			<top>64</top>
+			<width>134</width>
+			<height>30</height>
+			<font>METF_DialogSmall</font>
+			<textcolor>TextNF</textcolor>
+			<align>right</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Property(achievement.measuredprogress)]</label>
+			<visible>!String.IsEmpty(ListItem.Property(achievement.measured))</visible>
+		</control>
+		<control type="image">
+			<left>596</left>
+			<top>73</top>
+			<width>154</width>
+			<height>12</height>
+			<texture>osd/osd_progress_back.png</texture>
+			<visible>!String.IsEmpty(ListItem.Property(achievement.measuredzero))</visible>
+		</control>
+		<control type="progress">
+			<left>596</left>
+			<top>73</top>
+			<width>154</width>
+			<height>12</height>
+			<info>ListItem.Property(achievement.measuredpercent)</info>
+			<visible>!String.IsEmpty(ListItem.Property(achievement.measured)) + String.IsEmpty(ListItem.Property(achievement.measuredzero))</visible>
+		</control>
+		<control type="image">
+			<left>688</left>
+			<top>6</top>
+			<width>24</width>
+			<height>24</height>
+			<texture colordiffuse="DialogTextFO">Arrow2Up.png</texture>
+			<aspectratio>keep</aspectratio>
+			<visible>!String.IsEmpty(ListItem.Property(achievement.progression))</visible>
+		</control>
+		<control type="image">
+			<left>688</left>
+			<top>6</top>
+			<width>24</width>
+			<height>24</height>
+			<texture colordiffuse="DialogTextFO">Star.png</texture>
+			<visible>!String.IsEmpty(ListItem.Property(achievement.win))</visible>
+		</control>
+		<control type="image">
+			<left>724</left>
+			<top>5</top>
+			<width>26</width>
+			<height>26</height>
+			<texture>OverlayWatched.png</texture>
+			<visible>!String.IsEmpty(ListItem.Property(achievement.earned))</visible>
+		</control>
+	</include>
+
+	<include name="GameAchievementOption">
+		<width>322</width>
+		<height>46</height>
+		<font>METF_ContextValue</font>
+		<textcolor>TextNF</textcolor>
+		<focusedcolor>DialogTextFO</focusedcolor>
+		<align>left</align>
+		<aligny>center</aligny>
+		<textoffsetx>12</textoffsetx>
+		<texturefocus>ButtonFO.png</texturefocus>
+		<texturenofocus />
+	</include>
+	<include name="GameAchievementToggle">
+		<include>GameAchievementOption</include>
+		<textwidth>278</textwidth>
+		<radiowidth>34</radiowidth>
+		<radioheight>34</radioheight>
+	</include>
+	<include name="GameAchievementOptions">
+		<control type="label">
+			<left>882</left>
+			<top>116</top>
+			<width>322</width>
+			<height>40</height>
+			<font>METF_Heading</font>
+			<textcolor>SettingsHeading</textcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label>$LOCALIZE[5]</label>
+		</control>
+		<!-- Kodi handles clicks, confirmation and the availability of Hardcore mode. -->
+		<control type="grouplist" id="108334">
+			<left>882</left>
+			<top>160</top>
+			<width>322</width>
+			<height>296</height>
+			<orientation>vertical</orientation>
+			<itemgap>4</itemgap>
+			<onup>108334</onup>
+			<ondown>108334</ondown>
+			<onleft>3</onleft>
+			<onright>3</onright>
+			<control type="button" id="108345">
+				<include>GameAchievementOption</include>
+				<label>$LOCALIZE[35711]  •  $INFO[Window.Property(Achievements.SetTitle)]</label>
+				<visible>!String.IsEmpty(Window.Property(Achievements.HasSets))</visible>
+			</control>
+			<control type="radiobutton" id="108346">
+				<include>GameAchievementToggle</include>
+				<label>$LOCALIZE[305]</label>
+				<selected>!String.IsEmpty(Window.Property(Achievements.SetEnabled))</selected>
+				<visible>!String.IsEmpty(Window.Property(Achievements.SetToggleable))</visible>
+			</control>
+			<control type="radiobutton" id="108340">
+				<include>GameAchievementToggle</include>
+				<label>$LOCALIZE[35700]</label>
+				<selected>RetroPlayer.AchievementsHardcore</selected>
+			</control>
+			<control type="radiobutton" id="108331">
+				<include>GameAchievementToggle</include>
+				<label>$LOCALIZE[35303]</label>
+				<selected>System.GetBool(gamesachievements.encore)</selected>
+			</control>
+			<control type="radiobutton" id="108332">
+				<include>GameAchievementToggle</include>
+				<label>$LOCALIZE[35365]</label>
+				<selected>System.GetBool(gamesachievements.challengeindicator)</selected>
+			</control>
+		</control>
+		<control type="textbox">
+			<left>894</left>
+			<top>466</top>
+			<width>298</width>
+			<height>178</height>
+			<font>METF_DialogSmall</font>
+			<textcolor>SettingsDetail</textcolor>
+			<label>$VAR[GameAchievementHelp]</label>
+			<autoscroll time="2500" delay="4000" repeat="5000">true</autoscroll>
+		</control>
+	</include>
+
+	<include name="GameAchievementList">
+		<control type="list" id="3">
+			<left>76</left>
+			<top>116</top>
+			<width>766</width>
+			<height>490</height>
+			<viewtype label="535">list</viewtype>
+			<orientation>vertical</orientation>
+			<scrolltime tween="sine">200</scrolltime>
+			<pagecontrol>108335</pagecontrol>
+			<onleft>108334</onleft>
+			<onright>108334</onright>
+			<onup>3</onup>
+			<ondown>3</ondown>
+			<animation effect="fade" start="100" end="55" time="0" condition="String.IsEmpty(Window.Property(Achievements.SetEnabled))">Conditional</animation>
+			<itemlayout width="766" height="98">
+				<include content="GameAchievementRow">
+					<param name="titlecolor" value="TextNF" />
+					<param name="scroll" value="false" />
+				</include>
+			</itemlayout>
+			<focusedlayout width="766" height="98">
+				<control type="image">
+					<width>766</width>
+					<height>98</height>
+					<texture>ButtonFO.png</texture>
+					<animation effect="fade" start="100" end="45" condition="!Control.HasFocus(3)">Conditional</animation>
+				</control>
+				<include content="GameAchievementRow">
+					<param name="titlecolor" value="DialogTextFO" />
+					<param name="scroll" value="true" />
+				</include>
+			</focusedlayout>
+		</control>
+		<control type="scrollbar" id="108335">
+			<left>846</left>
+			<top>116</top>
+			<width>24</width>
+			<height>490</height>
+			<orientation>vertical</orientation>
+			<texturesliderbackground />
+			<textureslidernib>ScrollbarVnibFO.png</textureslidernib>
+			<textureslidernibfocus>ScrollbarVnibFO.png</textureslidernibfocus>
+			<showonepage>false</showonepage>
+			<onleft>3</onleft>
+			<onright>108334</onright>
+		</control>
+		<control type="label">
+			<left>76</left>
+			<top>612</top>
+			<width>580</width>
+			<height>36</height>
+			<font>METF_ContextValue</font>
+			<textcolor>SettingsDetail</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label>$VAR[GameAchievementStatus]</label>
+		</control>
+		<control type="label">
+			<left>668</left>
+			<top>612</top>
+			<width>174</width>
+			<height>36</height>
+			<font>METF_ContextValue</font>
+			<textcolor>SettingsDetail</textcolor>
+			<align>right</align>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label>$INFO[Container(3).CurrentPage] / $INFO[Container(3).NumPages]</label>
+			<visible>Integer.IsGreater(Container(3).NumPages,1)</visible>
+		</control>
+	</include>
+
+	<include name="GameDialogAchievements">
+		<control type="group">
+			<control type="image">
+				<width>1280</width>
+				<height>720</height>
+				<texture>frames/Menu_Glass2c.png</texture>
+				<colordiffuse>BackgroundColor</colordiffuse>
+			</control>
+			<control type="label">
+				<left>76</left>
+				<top>62</top>
+				<width>1128</width>
+				<height>46</height>
+				<font>METF_TitleTextMedium</font>
+				<textcolor>GlobalHeading</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+				<label>$VAR[GameAchievementHeading]</label>
+			</control>
+			<control type="group">
+				<visible>!RetroPlayer.AchievementsLoggedIn</visible>
+				<control type="label">
+					<left>76</left>
+					<top>112</top>
+					<width>1128</width>
+					<height>44</height>
+					<font>METF_ContextValue</font>
+					<textcolor>TextNF</textcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$LOCALIZE[35367]</label>
+				</control>
+				<control type="image">
+					<left>448</left>
+					<top>164</top>
+					<width>384</width>
+					<height>384</height>
+					<aspectratio>keep</aspectratio>
+					<texture>special://xbmc/media/qr/games/retroachievements.png</texture>
+				</control>
+				<control type="label">
+					<left>76</left>
+					<top>558</top>
+					<width>1128</width>
+					<height>40</height>
+					<font>METF_ContextValue</font>
+					<textcolor>SettingsTitle</textcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$LOCALIZE[35285]</label>
+				</control>
+			</control>
+			<control type="label">
+				<left>76</left>
+				<top>600</top>
+				<width>1128</width>
+				<height>42</height>
+				<font>METF_ContextValue</font>
+				<textcolor>SettingsDetail</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+				<label>$LOCALIZE[35368]</label>
+				<visible>!RetroPlayer.AchievementsLoggedIn | !Player.HasGame</visible>
+			</control>
+			<control type="label">
+				<left>76</left>
+				<top>336</top>
+				<width>1128</width>
+				<height>48</height>
+				<font>METF_ContextValue</font>
+				<textcolor>TextNF</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+				<label>$LOCALIZE[19055]</label>
+				<visible>RetroPlayer.AchievementsLoggedIn + !Player.HasGame</visible>
+			</control>
+			<control type="group">
+				<visible>RetroPlayer.AchievementsLoggedIn + Player.HasGame</visible>
+				<include>GameAchievementList</include>
+				<include>GameAchievementOptions</include>
+			</control>
+		</control>
+	</include>
 </includes>
