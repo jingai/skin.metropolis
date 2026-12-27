@@ -1284,3 +1284,8 @@ msgstr ""
 msgctxt "#31736"
 msgid "Publisher"
 msgstr ""
+
+#. Active game video filter heading
+msgctxt "#31737"
+msgid "Currently Active:"
+msgstr ""

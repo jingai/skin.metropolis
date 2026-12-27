@@ -541,7 +541,7 @@
 		</control>
 		<include>GameSelectorPageCount</include>
 	</include>
-	<include name="GameVideoPreview">
+	<include name="GameVideoPreviewImage">
 		<control type="gamewindow">
 			<left>$PARAM[left]</left>
 			<top>$PARAM[top]</top>
@@ -561,6 +561,14 @@
 			<texture fallback="DefaultAddonGame.png">$INFO[ListItem.Icon]</texture>
 			<visible>Window.IsActive(gamevideofilter) + String.IsEmpty(ListItem.Property(game.videofilter))</visible>
 		</control>
+	</include>
+	<include name="GameVideoPreview">
+		<include content="GameVideoPreviewImage">
+			<param name="left" value="$PARAM[left]" />
+			<param name="top" value="$PARAM[top]" />
+			<param name="width" value="$PARAM[width]" />
+			<param name="height" value="$PARAM[height]" />
+		</include>
 		<control type="label">
 			<left>15</left>
 			<top>196</top>
@@ -603,81 +611,307 @@
 		</focusedlayout>
 	</include>
 	<include name="GameFilterCategoryLabel">
+		<control type="image">
+			<top>33</top>
+			<width>306</width>
+			<height>2</height>
+			<texture>VideoInfoLine.png</texture>
+			<colordiffuse>FilesDividerDiffuse</colordiffuse>
+		</control>
 		<control type="label">
-			<left>12</left>
-			<width>276</width>
-			<height>54</height>
-			<font>METF_ContextValue</font>
+			<left>10</left>
+			<width>286</width>
+			<height>33</height>
+			<font>METF_TitleText</font>
 			<textcolor>$PARAM[color]</textcolor>
-			<align>center</align>
+			<align>right</align>
 			<aligny>center</aligny>
 			<label>$INFO[ListItem.Label]</label>
 		</control>
 	</include>
+	<!-- Browsing categories can highlight a different preset without applying it. -->
+	<expression name="GameFilterSelected">String.IsEqual(ListItem.Property(game.videofilter),Container(10811).ListItem.Property(game.videofilter)) + [Control.HasFocus(10811) | Control.HasFocus(10814) | [!String.IsEmpty(RetroPlayer.VideoFilter) + String.IsEqual(ListItem.Property(game.videofilter),RetroPlayer.VideoFilter)]]</expression>
+	<include name="GameFilterTile">
+		<control type="image">
+			<top>2</top>
+			<width>890</width>
+			<height>188</height>
+			<texture>ButtonFO.png</texture>
+			<visible>$EXP[GameFilterSelected]</visible>
+		</control>
+		<control type="group">
+			<left>42</left>
+			<top>24</top>
+			<width>232</width>
+			<height>144</height>
+			<animation effect="zoom" center="auto" start="100" end="125" time="250" tween="cubic" easing="out" condition="$EXP[GameFilterSelected]">Conditional</animation>
+			<control type="image">
+				<left>12</left>
+				<top>14</top>
+				<width>208</width>
+				<height>116</height>
+				<texture>frames/ClassicFrame_Background.png</texture>
+				<colordiffuse>FrameBackgroundDiffuse</colordiffuse>
+			</control>
+			<include content="GameVideoPreviewImage">
+				<param name="left" value="12" />
+				<param name="top" value="14" />
+				<param name="width" value="208" />
+				<param name="height" value="116" />
+			</include>
+			<control type="image">
+				<width>232</width>
+				<height>144</height>
+				<texture>frames/ClassicFrame_FanartSmall.png</texture>
+			</control>
+		</control>
+		<control type="label">
+			<left>320</left>
+			<width>550</width>
+			<height>192</height>
+			<font>METF_MediaDetails</font>
+			<textcolor>TextNF</textcolor>
+			<shadowcolor>ff000000</shadowcolor>
+			<aligny>center</aligny>
+			<label>$INFO[ListItem.Label]</label>
+			<scroll>true</scroll>
+		</control>
+	</include>
+	<!-- RetroPlayer supplies a preset path across categories. Match the catalog names by suffix. -->
+	<variable name="GameFilterDetails">
+		<value condition="!String.IsEmpty(RetroPlayer.VideoFilter) + String.IsEqual(RetroPlayer.VideoFilter,Container(10811).ListItem.Property(game.videofilter))">$INFO[Container(10811).ListItem.Label]</value>
+		<value condition="String.IsEqual(RetroPlayer.VideoFilter,nearest)">$LOCALIZE[16301]</value>
+		<value condition="String.IsEqual(RetroPlayer.VideoFilter,linear)">$LOCALIZE[16302]</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/xbr/super-2xbr-3d-2p.glslp)">2xBR 3D</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/xbr/super-2xbr-3d-3p-smoother.glslp)">2xBR 3D (smoother)</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/scalehq/4xScaleHQ.cgp)">4x ScaleHQ</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/xbr/super-4xbr-3d-4p.glslp)">4xBR 3D</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/xbr/super-4xbr-3d-6p-smoother.glslp)">4xBR 3D (smoother)</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/crt/4xbr-hybrid-crt.cgp)">4xBR Hybrid</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/xbrz/4xbrz-linear.glslp) | String.EndsWith(RetroPlayer.VideoFilter,/hlsl/xbrz/4xbrz-linear.cgp)">4xBRZ Linear</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/anti-aliasing/aa-shader-4.o-level2.cgp)">AA 4.0 Level 2</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/anti-aliasing/advanced-aa.glslp) | String.EndsWith(RetroPlayer.VideoFilter,/hlsl/anti-aliasing/advanced-aa.cgp)">Advanced AA</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/presets/advanced-aa+bigblur.glslp)">Advanced AA + Big blur</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/pal/Amiga_a520.glslp)">Amiga A520</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/handheld/bevel.cgp)">Bevel</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/bicubic/bicubic-sharp.cgp)">Bicubic Sharp</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/borders/bigblur.glslp)">Big blur</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/crt/crt-aperture.cgp)">CRT Aperture</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/crt/crt-cgwg-fast.cgp)">CRT CGWG Fast</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/crt/crt-consumer.glslp)">CRT Consumer</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/crt/crt-easymode.glslp)">CRT EasyMode</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/crt/crt-easymode-halation.glslp)">CRT EasyMode Halation</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/crt/crt-geom.glslp) | String.EndsWith(RetroPlayer.VideoFilter,/hlsl/crt/crt-geom.cgp)">CRT Geom</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/crt/crtglow_lanczos.glslp)">CRT Glow Lanczos</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/crt/crt-hyllian.glslp) | String.EndsWith(RetroPlayer.VideoFilter,/hlsl/crt/crt-hyllian.cgp)">CRT Hyllian</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/crt/crt-hyllian-3d.glslp)">CRT Hyllian 3D</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/crt/crt-hyllian-fast.cgp)">CRT Hyllian Fast</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/crt/crt-lottes-alpha.glslp) | String.EndsWith(RetroPlayer.VideoFilter,/glsl/crt/crt-lottes.glslp) | String.EndsWith(RetroPlayer.VideoFilter,/hlsl/crt/crt-lottes.cgp)">CRT Lottes</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/crt/crt-nes-mini.cgp)">CRT NES Mini</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/crt/crt-pi.glslp)">CRT Pi</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/crt/crt-royale.glslp)">CRT Royale</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/crt/zfast_crt_geo_svideo.glslp)">CRT Zfast</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/borders/color-grid.cgp)">Color Grid</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/borders/color-grid.glslp)">Color grid</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/ddt/ddt-extended.cgp)">DDT Extended</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/handheld/dot.glslp)">Dot</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/crt/dotmask.cgp)">Dotmask</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/anti-aliasing/fx-aa.cgp)">FXAA</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/dithering/gdapt.cgp)">GDAPT</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/cgp/gameboy-screen-grid.cgp)">Game Boy</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/handheld/console-border/gbc-4x.glslp)">Game Boy Color 4x</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/cgp/gameboy-colors.cgp)">Game Boy Colors</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/borders/gameboy-player/gameboy-player.cgp)">Game Boy Player</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/borders/gameboy-player/gameboy-player-gba-color.cgp)">Game Boy Player + GBA Color</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/handheld/console-border/gg-4x.glslp)">Game Gear 4x</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/hqx/single-pass/hq2x.cgp)">HQ2x</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/windowed/jinc2-sharp.cgp)">Jinc2 Sharp</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/handheld/lcd-grid-v2.glslp)">LCD Grid v2</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/handheld/lcd-grid-v2-gba-color.glslp) | String.EndsWith(RetroPlayer.VideoFilter,/hlsl/handheld/lcd-grid-v2-gba-color.cgp)">LCD Grid v2 (GBA)</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/handheld/lcd-grid-v2-gbc-color.glslp)">LCD Grid v2 (GBC)</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/handheld/lcd-grid-v2-nds-color.cgp)">LCD Grid v2 (NDS)</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/handheld/lcd-grid-v2-psp-color.cgp)">LCD Grid v2 (PSP)</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/handheld/lcd3x.glslp) | String.EndsWith(RetroPlayer.VideoFilter,/hlsl/handheld/lcd3x.cgp)">LCD3x</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/ntsc/ntsc-svideo.glslp) | String.EndsWith(RetroPlayer.VideoFilter,/hlsl/ntsc/ntsc.cgp)">NTSC</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/ntsc/ntsc-256px-svideo.cgp)">NTSC S-Video</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/ntsc/ntsc-vcr.cgp)">NTSC VCR</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/pal/pal-singlepass.cgp)">PAL</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/interpolation/pixellate.cgp)">Pixellate</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/handheld/console-border/psp-2x.glslp)">PlayStation Portable 2x</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/cgp/retro-v2+gba-color.cgp)">Retro v2 + GBA Color</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/anti-aliasing/reverse-aa.cgp)">Reverse AA</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/sabr/sabr-v3.0.cgp)">SABR v3.0</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/scalenx/scale2x.glslp) | String.EndsWith(RetroPlayer.VideoFilter,/hlsl/scalenx/scale2x.cgp)">Scale 2x</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/scalenx/scale2xplus.glslp) | String.EndsWith(RetroPlayer.VideoFilter,/hlsl/scalenx/scale2xplus.cgp)">Scale 2x Plus</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/interpolation/sharp-bilinear.glslp) | String.EndsWith(RetroPlayer.VideoFilter,/hlsl/interpolation/sharp-bilinear.cgp)">Sharp Bilinear</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/borders/shiny-iterations.glslp)">Shiny iterations</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/borders/snow.glslp)">Snow</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/eagle/super-eagle.glslp) | String.EndsWith(RetroPlayer.VideoFilter,/hlsl/eagle/super-eagle.cgp)">Super Eagle</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/presets/super-eagle+bigblur.glslp)">Super Eagle + Big blur</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/borders/sgb/sgb.cgp)">Super Game Boy</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/borders/sgba/sgba.cgp)">Super Game Boy Advance</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/borders/sgba/sgba-gba-color.cgp)">Super Game Boy Advance + GBA Color</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/cgp/tvout/tvout.cgp)">TVout</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/cgp/tvout/tvout+ntsc-256px-composite.cgp)">TVout + NTSC Composite</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/cgp/tvout/tvout+ntsc-320px-svideo.cgp)">TVout + NTSC S-Video</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/bezel/uborder/base_presets/uborder-bezel-reflections/uborder-bezel-reflections-crt-nobody.glslp)">Uborder</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/vhs/vhs.glslp)">VHS</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/xbr/xbr-lv2.glslp)">xBR-lv2</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/xbr/xbr-lv2-fast.cgp)">xBR-lv2 (fast)</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/xbr/xbr-lv2-noblend.glslp)">xBR-lv2 (no blend)</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/xbr/xbr-lv3.glslp) | String.EndsWith(RetroPlayer.VideoFilter,/hlsl/xbr/xbr-lv3.cgp)">xBR-lv3</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/hlsl/xbr/xbr-lv3-noblend.cgp)">xBR-lv3 (no blend)</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/xbr/xbr-mlv4-multipass.glslp)">xBR-mlv4</value>
+		<value condition="String.EndsWith(RetroPlayer.VideoFilter,/glsl/xbrz/xbrz-freescale.glslp)">xBRZ Freescale</value>
+	</variable>
+	<variable name="GameFilterCount">
+		<value condition="Control.HasFocus(10813)">$INFO[Container(10813).CurrentItem,$LOCALIZE[31277] ]$INFO[Container(10813).NumItems, $LOCALIZE[20163] ]</value>
+		<value>$INFO[Container(10811).CurrentItem,$LOCALIZE[31277] ]$INFO[Container(10811).NumItems, $LOCALIZE[20163] ]</value>
+	</variable>
 	<include name="GameDialogSelectViewFilter">
 		<control type="group">
 			<include>Animation_CommonFade</include>
-			<include>GameVideoSelectorHeader</include>
+			<control type="group">
+				<left>30</left>
+				<top>10</top>
+				<control type="label">
+					<label>$LOCALIZE[15016]</label>
+					<include>Global_HeadingSectionVars</include>
+				</control>
+				<control type="label">
+					<label>$VAR[GameFilterCount]</label>
+					<include>Global_HeadingDetailVars</include>
+				</control>
+			</control>
 			<!-- Kodi binds the categories before the item count is available. -->
 			<control type="list" id="10813">
-				<left>40</left>
-				<top>75</top>
-				<width>1200</width>
-				<height>54</height>
-				<orientation>horizontal</orientation>
-				<scrolltime tween="sine">200</scrolltime>
-				<onleft>10813</onleft>
-				<onright>10813</onright>
-				<ondown>10811</ondown>
+				<left>30</left>
+				<top>140</top>
+				<width>306</width>
+				<height>385</height>
+				<orientation>vertical</orientation>
+				<scrolltime tween="sine">160</scrolltime>
+				<pagecontrol>60</pagecontrol>
+				<onup>10813</onup>
+				<ondown>10813</ondown>
+				<onleft>noop</onleft>
+				<onright>10811</onright>
 				<visible>Integer.IsGreater(Container(10813).NumItems,1)</visible>
-				<itemlayout width="300" height="54">
+				<itemlayout width="306" height="35">
 					<include content="GameFilterCategoryLabel">
 						<param name="color" value="TextNF" />
 					</include>
 				</itemlayout>
-				<focusedlayout width="300" height="54">
+				<focusedlayout width="306" height="35">
 					<control type="image">
-						<left>4</left>
-						<top>2</top>
-						<width>292</width>
-						<height>50</height>
-						<texture>ButtonFO.png</texture>
+						<width>306</width>
+						<height>33</height>
+						<texture flipx="true">FocusLine.png</texture>
+						<colordiffuse>FocusBar</colordiffuse>
 						<animation effect="fade" start="100" end="50" condition="!Control.HasFocus(10813)">Conditional</animation>
 					</control>
 					<include content="GameFilterCategoryLabel">
-						<param name="color" value="DialogTextFO" />
+						<param name="color" value="FocusBarText" />
 					</include>
 				</focusedlayout>
 			</control>
-			<control type="panel" id="10811">
-				<left>40</left>
-				<top>155</top>
-				<width>1200</width>
-				<height>240</height>
-				<include>GameVideoPreviewPanel</include>
-				<onup condition="Control.IsVisible(10813)">10813</onup>
-				<onup condition="!Control.IsVisible(10813)">10811</onup>
-				<animation type="Conditional" condition="String.IsEqual(Window.Property(categorymove),next)" reversible="false">
-					<effect type="slide" start="40,0" end="0,0" time="200" tween="cubic" easing="out" />
-					<effect type="fade" start="0" end="100" time="200" />
-				</animation>
-				<animation type="Conditional" condition="String.IsEqual(Window.Property(categorymove),previous)" reversible="false">
-					<effect type="slide" start="-40,0" end="0,0" time="200" tween="cubic" easing="out" />
-					<effect type="fade" start="0" end="100" time="200" />
-				</animation>
+			<control type="scrollbar" id="60">
+				<left>338</left>
+				<top>140</top>
+				<width>18</width>
+				<height>385</height>
+				<orientation>vertical</orientation>
+				<texturesliderbackground />
+				<textureslidernib>ScrollbarVnibFO.png</textureslidernib>
+				<textureslidernibfocus>ScrollbarVnibFO.png</textureslidernibfocus>
+				<showonepage>false</showonepage>
+				<onleft>10813</onleft>
+				<onright>10811</onright>
 			</control>
-			<control type="label" id="10812">
-				<left>40</left>
-				<top>415</top>
-				<width>1200</width>
-				<height>38</height>
-				<font>METF_ContextValue</font>
-				<textcolor>SettingsDetail</textcolor>
-				<align>center</align>
-				<aligny>center</aligny>
-				<scroll>true</scroll>
-				<label>$INFO[Container(10811).ListItem.Label2]</label>
-				<visible>!Control.IsVisible(10813) | !String.IsEqual(Container(10811).ListItem.Label2,Container(10813).ListItem.Label)</visible>
+			<control type="group">
+				<left>360</left>
+				<top>95</top>
+				<width>890</width>
+				<height>429</height>
+				<animation effect="slide" end="-165,0" time="0" condition="!Control.IsVisible(10813)">Conditional</animation>
+				<control type="label" id="10810">
+					<left>5</left>
+					<width>230</width>
+					<height>27</height>
+					<font>METF_MediaDetails</font>
+					<textcolor>MediaDetailsYear</textcolor>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+				</control>
+				<control type="label" id="10812">
+					<left>245</left>
+					<width>640</width>
+					<height>27</height>
+					<font>METF_MediaDetails</font>
+					<textcolor>MediaDetailsGenre</textcolor>
+					<align>right</align>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$VAR[GameFilterDetails,$LOCALIZE[31737] ]</label>
+				</control>
+				<control type="image">
+					<top>33</top>
+					<width>890</width>
+					<height>3</height>
+					<texture>VideoInfoLine.png</texture>
+					<colordiffuse>LowListDivider</colordiffuse>
+				</control>
+				<control type="panel" id="10811">
+					<top>45</top>
+					<width>890</width>
+					<height>384</height>
+					<viewtype label="536">icon</viewtype>
+					<orientation>vertical</orientation>
+					<scrolltime>0</scrolltime>
+					<preloaditems>0</preloaditems>
+					<onleft condition="Control.IsVisible(10813)">10813</onleft>
+					<onleft condition="!Control.IsVisible(10813)">noop</onleft>
+					<onright>noop</onright>
+					<onup>10811</onup>
+					<ondown>10811</ondown>
+					<!-- Let Kodi apply the filter on entry before handing off the arrows. -->
+					<animation effect="fade" start="100" end="100" time="0" reversible="false">Focus</animation>
+					<onfocus condition="Integer.IsGreater(Container(10813).NumItems,1)">SetFocus(10814)</onfocus>
+					<itemlayout width="890" height="192">
+						<include>GameFilterTile</include>
+					</itemlayout>
+					<focusedlayout width="890" height="192">
+						<include>GameFilterTile</include>
+					</focusedlayout>
+				</control>
+				<!-- Piers intercepts horizontal arrows at the ends of a focused panel.
+				     Leave the current preset in place when returning to the categories. -->
+				<control type="button" id="10814">
+					<left>-500</left>
+					<width>1</width>
+					<height>1</height>
+					<visible allowhiddenfocus="true">false</visible>
+					<label>$INFO[Container(10811).ListItem.Label]</label>
+					<onleft>10813</onleft>
+					<onright>noop</onright>
+					<onup>Control.Move(10811,-1)</onup>
+					<ondown>Control.Move(10811,1)</ondown>
+					<onclick>SetFocus(10811)</onclick>
+					<onclick>Action(Select,gamevideofilter)</onclick>
+				</control>
+			</control>
+			<control type="gamewindow">
+				<left>33</left>
+				<top>568</top>
+				<width>224</width>
+				<height>126</height>
+			</control>
+			<control type="image">
+				<left>20</left>
+				<top>554</top>
+				<width>250</width>
+				<height>155</height>
+				<texture>frames/ClassicFrame_FanartSmall.png</texture>
 			</control>
 		</control>
 	</include>
