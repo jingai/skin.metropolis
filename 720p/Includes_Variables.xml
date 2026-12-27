@@ -532,6 +532,7 @@
 		<value condition="Control.HasFocus(25)">$LOCALIZE[36045]</value>
 		<value condition="Control.HasFocus(44)">$LOCALIZE[35249]</value>
 		<value condition="Control.HasFocus(45)">$LOCALIZE[35058]</value>
+		<value condition="Control.HasFocus(43)">$LOCALIZE[35172]</value>
 		<value condition="Control.HasFocus(46)">$LOCALIZE[35272]</value>
 		<value condition="Control.HasFocus(48)">$LOCALIZE[35287]</value>
 		<value condition="Control.HasFocus(49) + !RetroPlayer.HasCheats">$LOCALIZE[35320]  •  $LOCALIZE[35323]</value>

@@ -8,7 +8,7 @@
 	</coordinates>
 	<controls>
 		<control type="group">
-			<visible>!Window.IsActive(1101) + !Window.IsActive(GameVideoFilter) + !Window.IsActive(GameStretchMode) + !Window.IsActive(GameVideoRotation) + !Window.IsActive(GameControllers) + !Window.IsActive(GameDiscManager) + !Window.IsActive(InGameSaves) + !Window.IsActive(GameAchievements) + !Window.IsActive(GameCheats)</visible>
+			<visible>!Window.IsActive(1101) + !Window.IsActive(GameVideoFilter) + !Window.IsActive(GameStretchMode) + !Window.IsActive(GameVideoRotation) + !Window.IsActive(GameControllers) + !Window.IsActive(GameAgents) + !Window.IsActive(GameDiscManager) + !Window.IsActive(InGameSaves) + !Window.IsActive(GameAchievements) + !Window.IsActive(GameCheats)</visible>
 			<include>Animation_OpenCloseFade</include>
 			<include>Animation_FadedByOSDSettings</include>
 			<include>OSD_Player_Banner</include>
@@ -18,11 +18,12 @@
 			<control type="grouplist" id="100">
 				<posx>292</posx>
 				<posy>653</posy>
-				<width>775</width>
+				<width>810</width>
 				<itemgap>0</itemgap>
 				<orientation>horizontal</orientation>
-				<!-- Keep the full row clear of the time labels when all three optional buttons appear. -->
-				<animation effect="zoom" start="100" end="93" center="292,680" time="0" condition="RetroPlayer.SupportsSavestates + RetroPlayer.SupportsEject + RetroPlayer.SupportsCheats">Conditional</animation>
+				<!-- Keep up to fifteen buttons clear of the time labels without scrolling the row. -->
+				<animation effect="zoom" start="100" end="93" center="292,680" time="0" condition="Integer.IsEqual(Container(100).NumItems,14)">Conditional</animation>
+				<animation effect="zoom" start="100" end="86" center="292,680" time="0" condition="Integer.IsEqual(Container(100).NumItems,15)">Conditional</animation>
 				<onleft>60</onleft>
 				<onright>10</onright>
 				<onup>Close</onup>
@@ -113,6 +114,30 @@
 					<texturefocus>buttons/button_gameFO.png</texturefocus>
 					<texturenofocus>buttons/button_game.png</texturenofocus>
 					<onclick>ActivateWindow(GameControllers)</onclick>
+				</control>
+				<control type="group" id="42">
+					<width>54</width>
+					<height>54</height>
+					<visible>Player.HasGame + !String.IsEmpty(RetroPlayer.GameClient)</visible>
+					<control type="button" id="43">
+						<description>Players</description>
+						<include>Animation_ButtonFocus</include>
+						<width>54</width>
+						<height>54</height>
+						<texturefocus>buttons/Button_TemplateWhite.png</texturefocus>
+						<texturenofocus>buttons/Button_TemplateBlack.png</texturenofocus>
+						<onleft>45</onleft>
+						<onright>46</onright>
+						<onup>Close</onup>
+						<ondown>Close</ondown>
+						<onclick>ActivateWindow(GameAgents)</onclick>
+					</control>
+					<include content="GamePlayerSymbol">
+						<param name="left" value="9" />
+					</include>
+					<include content="GamePlayerSymbol">
+						<param name="left" value="25" />
+					</include>
 				</control>
 				<control type="button" id="46">
 					<description>Disc menu</description>

@@ -185,6 +185,195 @@
 		</control>
 	</include>
 
+	<variable name="GamePlayerSymbolColor">
+		<value condition="Control.HasFocus(43)">Black</value>
+		<value>TextNF</value>
+	</variable>
+	<include name="GamePlayerSymbol">
+		<control type="group">
+			<left>$PARAM[left]</left>
+			<top>16</top>
+			<width>20</width>
+			<height>25</height>
+			<control type="image">
+				<left>3</left>
+				<width>14</width>
+				<height>14</height>
+				<texture colordiffuse="$VAR[GamePlayerSymbolColor]">Dot.png</texture>
+			</control>
+			<control type="image">
+				<top>12</top>
+				<width>20</width>
+				<height>13</height>
+				<texture colordiffuse="$VAR[GamePlayerSymbolColor]">Dot.png</texture>
+			</control>
+		</control>
+	</include>
+
+	<!-- Align the disabled-input slot and up to twelve active ports across every row. -->
+	<include name="GamePlayerSlots">
+		<left>380</left>
+		<top>4</top>
+		<width>702</width>
+		<height>56</height>
+		<orientation>horizontal</orientation>
+		<align>right</align>
+		<enable>false</enable>
+	</include>
+	<include name="GamePlayerController">
+		<left>1</left>
+		<top>2</top>
+		<width>52</width>
+		<height>52</height>
+		<aspectratio>keep</aspectratio>
+		<texture>$INFO[ListItem.Icon]</texture>
+		<controllerid>$INFO[ListItem.Property(game.controllerid)]</controllerid>
+		<controllerdiffuse>DialogTextFO</controllerdiffuse>
+	</include>
+	<include name="GamePlayerPort">
+		<control type="gamecontroller">
+			<include>GamePlayerController</include>
+			<controlleraddress>$INFO[ListItem.FilenameAndPath]</controlleraddress>
+		</control>
+	</include>
+	<include name="GamePlayerDevice">
+		<control type="gamecontroller">
+			<include>GamePlayerController</include>
+			<peripherallocation>$INFO[ListItem.FilenameAndPath]</peripherallocation>
+		</control>
+	</include>
+	<include name="GamePlayerRow">
+		<control type="label">
+			<left>14</left>
+			<width>352</width>
+			<height>64</height>
+			<font>METF_ContextValue</font>
+			<textcolor>$PARAM[titlecolor]</textcolor>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+		<control type="gamecontrollerlist">
+			<include>GamePlayerSlots</include>
+			<visible>!String.IsEmpty(ListItem.FilenameAndPath)</visible>
+			<itemlayout width="54" height="56">
+				<include>GamePlayerDevice</include>
+			</itemlayout>
+			<focusedlayout width="54" height="56">
+				<include>GamePlayerDevice</include>
+			</focusedlayout>
+		</control>
+	</include>
+	<include name="GameDialogAgents">
+		<control type="group">
+			<visible>!Window.IsActive(GamePorts) + !Window.IsActive(peripheralsettings)</visible>
+			<control type="image">
+				<width>1280</width>
+				<height>720</height>
+				<texture>frames/Menu_Glass2c.png</texture>
+				<colordiffuse>BackgroundColor</colordiffuse>
+			</control>
+			<control type="label" id="2">
+				<left>76</left>
+				<top>62</top>
+				<width>1128</width>
+				<height>46</height>
+				<font>METF_TitleTextMedium</font>
+				<textcolor>GlobalHeading</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+				<label>$LOCALIZE[35172]</label>
+			</control>
+			<control type="group">
+				<left>76</left>
+				<top>116</top>
+				<width>1096</width>
+				<height>64</height>
+				<control type="button" id="3">
+					<width>1096</width>
+					<height>64</height>
+					<font>METF_ContextValue</font>
+					<textcolor>GlobalHeading</textcolor>
+					<focusedcolor>DialogTextFO</focusedcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<textoffsetx>14</textoffsetx>
+					<textwidth>352</textwidth>
+					<texturefocus>ButtonFO.png</texturefocus>
+					<texturenofocus />
+					<label>$LOCALIZE[35110]</label>
+					<enable>Player.HasGame + !String.IsEmpty(RetroPlayer.GameClient)</enable>
+					<onup>18</onup>
+					<ondown>7</ondown>
+					<onclick>ActivateWindow(GamePorts)</onclick>
+				</control>
+				<control type="gamecontrollerlist" id="4">
+					<include>GamePlayerSlots</include>
+					<itemlayout width="54" height="56">
+						<include>GamePlayerPort</include>
+					</itemlayout>
+					<focusedlayout width="54" height="56">
+						<include>GamePlayerPort</include>
+					</focusedlayout>
+				</control>
+			</control>
+			<!-- Kodi populates the device list and opens peripheral settings on selection. -->
+			<control type="list" id="7">
+				<left>76</left>
+				<top>196</top>
+				<width>1096</width>
+				<height>384</height>
+				<orientation>vertical</orientation>
+				<scrolltime tween="sine">200</scrolltime>
+				<pagecontrol>61</pagecontrol>
+				<onup>3</onup>
+				<ondown>18</ondown>
+				<onleft>3</onleft>
+				<onright>61</onright>
+				<itemlayout width="1096" height="64">
+					<include content="GamePlayerRow">
+						<param name="titlecolor" value="TextNF" />
+						<param name="scroll" value="false" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="1096" height="64">
+					<control type="image">
+						<width>1096</width>
+						<height>64</height>
+						<texture>ButtonFO.png</texture>
+						<animation effect="fade" start="100" end="45" condition="!Control.HasFocus(7)">Conditional</animation>
+					</control>
+					<include content="GamePlayerRow">
+						<param name="titlecolor" value="DialogTextFO" />
+						<param name="scroll" value="true" />
+					</include>
+				</focusedlayout>
+			</control>
+			<control type="scrollbar" id="61">
+				<left>1180</left>
+				<top>196</top>
+				<width>24</width>
+				<height>384</height>
+				<orientation>vertical</orientation>
+				<texturesliderbackground />
+				<textureslidernib>ScrollbarVnibFO.png</textureslidernib>
+				<textureslidernibfocus>ScrollbarVnibFO.png</textureslidernibfocus>
+				<showonepage>false</showonepage>
+				<onleft>7</onleft>
+				<onright>18</onright>
+			</control>
+			<control type="button" id="18">
+				<left>479</left>
+				<top>600</top>
+				<include>GamePortButton</include>
+				<label>$LOCALIZE[15067]</label>
+				<onup>7</onup>
+				<ondown>3</ondown>
+			</control>
+		</control>
+	</include>
+
 	<include name="GamePortDefaults">
 		<!-- Kodi focuses the port list after populating it. Fall back to Close for an empty list. -->
 		<defaultcontrol always="true">18</defaultcontrol>
