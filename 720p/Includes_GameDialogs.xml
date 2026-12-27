@@ -6,6 +6,7 @@
 	</include>
 	<include name="GameDialogControllers">
 		<control type="group">
+			<visible>!Window.IsActive(GamePorts)</visible>
 			<width>1280</width>
 			<height>720</height>
 
@@ -61,7 +62,7 @@
 					<left>0</left>
 					<width>300</width>
 					<height>520</height>
-					<onleft>9001</onleft>
+					<onleft condition="Control.IsVisible(9001)">9001</onleft>
 					<onright>5</onright>
 					<onup>3</onup>
 					<ondown>3</ondown>
@@ -87,6 +88,19 @@
 				<top>140</top>
 				<width>480</width>
 				<height>480</height>
+			</control>
+
+			<control type="button" id="9001">
+				<left>479</left>
+				<top>622</top>
+				<include>GamePortButton</include>
+				<label>$LOCALIZE[35111]</label>
+				<visible>Player.HasGame + !String.IsEmpty(RetroPlayer.GameClient)</visible>
+				<onleft>5</onleft>
+				<onright>3</onright>
+				<onup>3</onup>
+				<ondown>5</ondown>
+				<onclick>ActivateWindow(GamePorts)</onclick>
 			</control>
 
 			<!-- button selection column -->
@@ -163,10 +177,158 @@
 				<textureslidernib>ScrollbarVnibFO.png</textureslidernib>
 				<textureslidernibfocus>ScrollbarVnibFO.png</textureslidernibfocus>
 				<onleft>5</onleft>
-				<onright>9001</onright>
+				<onright condition="Control.IsVisible(9001)">9001</onright>
 				<showonepage>true</showonepage>
 				<orientation>vertical</orientation>
 				<animation effect="fade" start="0" end="100" time="400" condition="Control.HasFocus(998) | Container.Scrolling">Conditional</animation>
+			</control>
+		</control>
+	</include>
+
+	<include name="GamePortDefaults">
+		<!-- Kodi focuses the port list after populating it. Fall back to Close for an empty list. -->
+		<defaultcontrol always="true">18</defaultcontrol>
+		<include>Animation_OpenCloseFade</include>
+	</include>
+	<include name="GamePortButton">
+		<width>322</width>
+		<height>44</height>
+		<font>METF_ContextValue</font>
+		<textcolor>TextNF</textcolor>
+		<focusedcolor>DialogTextFO</focusedcolor>
+		<disabledcolor>TextDisabled</disabledcolor>
+		<align>center</align>
+		<aligny>center</aligny>
+		<texturefocus>ButtonFO.png</texturefocus>
+		<texturenofocus />
+	</include>
+	<include name="GamePortRow">
+		<control type="label">
+			<left>14</left>
+			<width>328</width>
+			<height>64</height>
+			<font>METF_ContextValue</font>
+			<textcolor>$PARAM[titlecolor]</textcolor>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+		<control type="label">
+			<left>358</left>
+			<width>312</width>
+			<height>64</height>
+			<font>METF_ContextValue</font>
+			<textcolor>SettingsDetail</textcolor>
+			<align>right</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Label2]</label>
+		</control>
+		<control type="gamecontroller">
+			<left>684</left>
+			<top>4</top>
+			<width>68</width>
+			<height>56</height>
+			<aspectratio>keep</aspectratio>
+			<texture>$INFO[ListItem.Icon]</texture>
+			<portaddress>$INFO[ListItem.FilenameAndPath]</portaddress>
+			<controllerdiffuse>DialogTextFO</controllerdiffuse>
+		</control>
+	</include>
+	<include name="GameDialogPorts">
+		<control type="group">
+			<control type="image">
+				<width>1280</width>
+				<height>720</height>
+				<texture>frames/Menu_Glass2c.png</texture>
+				<colordiffuse>BackgroundColor</colordiffuse>
+			</control>
+			<control type="label" id="2">
+				<left>76</left>
+				<top>62</top>
+				<width>1128</width>
+				<height>46</height>
+				<font>METF_TitleTextMedium</font>
+				<textcolor>GlobalHeading</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+			</control>
+			<control type="list" id="3">
+				<left>76</left>
+				<top>128</top>
+				<width>766</width>
+				<height>512</height>
+				<orientation>vertical</orientation>
+				<scrolltime tween="sine">200</scrolltime>
+				<pagecontrol>62</pagecontrol>
+				<onleft>18</onleft>
+				<onright>62</onright>
+				<onup>3</onup>
+				<ondown>3</ondown>
+				<itemlayout width="766" height="64">
+					<include content="GamePortRow">
+						<param name="titlecolor" value="TextNF" />
+						<param name="scroll" value="false" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="766" height="64">
+					<control type="image">
+						<width>766</width>
+						<height>64</height>
+						<texture>ButtonFO.png</texture>
+						<animation effect="fade" start="100" end="45" condition="!Control.HasFocus(3)">Conditional</animation>
+					</control>
+					<include content="GamePortRow">
+						<param name="titlecolor" value="DialogTextFO" />
+						<param name="scroll" value="true" />
+					</include>
+				</focusedlayout>
+			</control>
+			<control type="label">
+				<left>76</left>
+				<top>128</top>
+				<width>766</width>
+				<height>64</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<label>$LOCALIZE[35173]</label>
+				<visible>Integer.IsEqual(Container(3).NumItems,0)</visible>
+			</control>
+			<control type="scrollbar" id="62">
+				<left>846</left>
+				<top>128</top>
+				<width>24</width>
+				<height>512</height>
+				<orientation>vertical</orientation>
+				<texturesliderbackground />
+				<textureslidernib>ScrollbarVnibFO.png</textureslidernib>
+				<textureslidernibfocus>ScrollbarVnibFO.png</textureslidernibfocus>
+				<showonepage>false</showonepage>
+				<onleft>3</onleft>
+				<onright>18</onright>
+			</control>
+			<!-- Kodi handles Close and Reset. Reset saves the default port assignments immediately. -->
+			<control type="button" id="18">
+				<left>882</left>
+				<top>128</top>
+				<include>GamePortButton</include>
+				<label>$LOCALIZE[15067]</label>
+				<onleft>62</onleft>
+				<onright>3</onright>
+				<onup>19</onup>
+				<ondown>19</ondown>
+			</control>
+			<control type="button" id="19">
+				<left>882</left>
+				<top>180</top>
+				<include>GamePortButton</include>
+				<label>$LOCALIZE[13007]</label>
+				<enable>Integer.IsGreater(Container(3).NumItems,0)</enable>
+				<onleft>62</onleft>
+				<onright>3</onright>
+				<onup>18</onup>
+				<ondown>18</ondown>
 			</control>
 		</control>
 	</include>
