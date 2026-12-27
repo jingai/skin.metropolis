@@ -458,13 +458,7 @@
 			<label>$INFO[ListItem.Label2]</label>
 		</control>
 	</include>
-	<include name="InGameSaveLayout">
-		<control type="label" id="10810">
-			<left>30</left>
-			<top>10</top>
-			<include>Global_HeadingSectionVars</include>
-			<label>$LOCALIZE[35249]</label>
-		</control>
+	<include name="GameSelectorPageCount">
 		<control type="label">
 			<left>940</left>
 			<top>10</top>
@@ -477,6 +471,15 @@
 			<label>$INFO[Container(10811).CurrentPage] / $INFO[Container(10811).NumPages]</label>
 			<visible>Integer.IsGreater(Container(10811).NumPages,1)</visible>
 		</control>
+	</include>
+	<include name="InGameSaveLayout">
+		<control type="label" id="10810">
+			<left>30</left>
+			<top>10</top>
+			<include>Global_HeadingSectionVars</include>
+			<label>$LOCALIZE[35249]</label>
+		</control>
+		<include>GameSelectorPageCount</include>
 		<!-- Kodi focuses this panel and handles selection and context actions by index. -->
 		<control type="panel" id="10811">
 			<left>32</left>
@@ -515,124 +518,112 @@
 		</control>
 	</include>
 
-			<!-- WIP ?x1 selector -->
+	<!-- Kodi sets the heading and focuses panel 10811 when the selector opens. -->
+	<include name="GameVideoSelectorHeader">
+		<control type="label" id="10810">
+			<left>30</left>
+			<top>10</top>
+			<include>Global_HeadingSectionVars</include>
+		</control>
+		<include>GameSelectorPageCount</include>
+	</include>
+	<include name="GameVideoPreview">
+		<control type="gamewindow">
+			<left>$PARAM[left]</left>
+			<top>$PARAM[top]</top>
+			<width>$PARAM[width]</width>
+			<height>$PARAM[height]</height>
+			<videofilter>$INFO[ListItem.Property(game.videofilter)]</videofilter>
+			<stretchmode>$INFO[ListItem.Property(game.stretchmode)]</stretchmode>
+			<rotation>$INFO[ListItem.Property(game.videorotation)]</rotation>
+			<visible>!Window.IsActive(gamevideofilter) | !String.IsEmpty(ListItem.Property(game.videofilter))</visible>
+		</control>
+		<control type="image">
+			<left>$PARAM[left]</left>
+			<top>$PARAM[top]</top>
+			<width>$PARAM[width]</width>
+			<height>$PARAM[height]</height>
+			<aspectratio>keep</aspectratio>
+			<texture fallback="DefaultAddonGame.png">$INFO[ListItem.Icon]</texture>
+			<visible>Window.IsActive(gamevideofilter) + String.IsEmpty(ListItem.Property(game.videofilter))</visible>
+		</control>
+		<control type="label">
+			<left>15</left>
+			<top>196</top>
+			<width>370</width>
+			<height>44</height>
+			<font>$PARAM[font]</font>
+			<textcolor>$PARAM[color]</textcolor>
+			<shadowcolor>ff000000</shadowcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+	</include>
+	<include name="GameVideoPreviewPanel">
+		<viewtype label="536">icon</viewtype>
+		<scrolltime tween="sine">200</scrolltime>
+		<orientation>horizontal</orientation>
+		<onleft>10811</onleft>
+		<onright>10811</onright>
+		<onup>10811</onup>
+		<ondown>10811</ondown>
+		<itemlayout width="400" height="240">
+			<include content="GameVideoPreview">
+				<param name="left" value="42" />
+				<param name="top" value="14" />
+				<param name="width" value="315" />
+				<param name="height" value="170" />
+				<param name="font" value="METF_ContextValue" />
+				<param name="color" value="SettingsDetail" />
+			</include>
+		</itemlayout>
+		<focusedlayout width="400" height="240">
+			<include content="GameVideoPreview">
+				<param name="left" value="27" />
+				<param name="top" value="4" />
+				<param name="width" value="345" />
+				<param name="height" value="190" />
+				<param name="font" value="METF_TitleTextMedium" />
+				<param name="color" value="Temp" />
+			</include>
+		</focusedlayout>
+	</include>
 	<include name="GameDialogSelectViewFilter">
 		<control type="group">
 			<include>Animation_CommonFade</include>
-			<height>400</height>
-			<width>100%</width>
-			<control type="panel" id="11">
-				<left>280</left>
-				<top>70</top>
-				<scrolltime tween="sine">200</scrolltime>
-				<orientation>horizontal</orientation>
-				<itemlayout width="400" height="230">
-					<control type="group">
-						<top>5</top>
-						<control type="gamewindow">
-							<width>315</width>
-							<height>170</height>
-							<videofilter>$INFO[ListItem.Property(game.videofilter)]</videofilter>
-							<stretchmode>$INFO[ListItem.Property(game.stretchmode)]</stretchmode>
-							<rotation>$INFO[ListItem.Property(game.videorotation)]</rotation>
-						</control>
-						<control type="label">
-							<top>180</top>
-							<width>315</width>
-							<height>40</height>
-							<textcolor>SettingsDetail</textcolor>
-							<label>$INFO[ListItem.Label][CR][COLOR SettingsDetail]$INFO[ListItem.Label2][/COLOR]</label>
-							<font>METF_ContextValue</font>
-							<shadowcolor>ff000000</shadowcolor>
-							<align>center</align>
-						</control>
-					</control>
-				</itemlayout>
-				<focusedlayout width="400" height="230">
-					<control type="group">
-						<top>5</top>
-						<control type="gamewindow">
-						<left>-15</left>
-						<top>-15</top>
-							<width>345</width>
-							<height>190</height>
-							<videofilter>$INFO[ListItem.Property(game.videofilter)]</videofilter>
-							<stretchmode>$INFO[ListItem.Property(game.stretchmode)]</stretchmode>
-							<rotation>$INFO[ListItem.Property(game.videorotation)]</rotation>
-						</control>
-						<control type="label">
-							<top>180</top>
-							<width>315</width>
-							<height>40</height>
-							<textcolor>Temp</textcolor>
-							<label>$INFO[ListItem.Label][CR][COLOR Temp]$INFO[ListItem.Label2][/COLOR]</label>
-							<font>METF_TitleTextLarge</font>
-							<shadowcolor>ff000000</shadowcolor>
-							<align>center</align>
-						</control>
-					</control>
-				</focusedlayout>
+			<include>GameVideoSelectorHeader</include>
+			<control type="panel" id="10811">
+				<left>40</left>
+				<top>155</top>
+				<width>1200</width>
+				<height>240</height>
+				<include>GameVideoPreviewPanel</include>
+			</control>
+			<control type="label" id="10812">
+				<left>40</left>
+				<top>415</top>
+				<width>1200</width>
+				<height>38</height>
+				<font>METF_ContextValue</font>
+				<textcolor>SettingsDetail</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+				<label>$INFO[Container(10811).ListItem.Label2]</label>
 			</control>
 		</control>
 	</include>
-
-    <!-- WIP ?x2 selector -->
 	<include name="GameDialogSelectViewLayout">
 		<control type="group">
 			<include>Animation_CommonFade</include>
-			<height>600</height>
-			<width>100%</width>
-			<control type="panel" id="11">
-				<left>280</left>
-				<top>70</top>
-				<scrolltime tween="sine">200</scrolltime>
-				<orientation>horizontal</orientation>
-				<itemlayout width="400" height="230">
-					<control type="group">
-						<top>5</top>
-						<control type="gamewindow">
-							<width>315</width>
-							<height>170</height>
-							<videofilter>$INFO[ListItem.Property(game.videofilter)]</videofilter>
-							<stretchmode>$INFO[ListItem.Property(game.stretchmode)]</stretchmode>
-							<rotation>$INFO[ListItem.Property(game.videorotation)]</rotation>
-						</control>
-						<control type="label">
-							<top>180</top>
-							<width>315</width>
-							<height>40</height>
-							<textcolor>SettingsDetail</textcolor>
-							<label>$INFO[ListItem.Label][CR][COLOR grey]$INFO[ListItem.Label2][/COLOR]</label>
-							<font>METF_ContextValue</font>
-							<shadowcolor>ff000000</shadowcolor>
-							<align>center</align>
-						</control>
-					</control>
-				</itemlayout>
-				<focusedlayout width="400" height="230">
-					<control type="group">
-						<top>5</top>
-						<control type="gamewindow">
-						<left>-15</left>
-						<top>-15</top>
-							<width>345</width>
-							<height>190</height>
-							<videofilter>$INFO[ListItem.Property(game.videofilter)]</videofilter>
-							<stretchmode>$INFO[ListItem.Property(game.stretchmode)]</stretchmode>
-							<rotation>$INFO[ListItem.Property(game.videorotation)]</rotation>
-						</control>
-						<control type="label">
-							<top>180</top>
-							<width>315</width>
-							<height>40</height>
-							<textcolor>Temp</textcolor>
-							<label>$INFO[ListItem.Label][CR][COLOR grey]$INFO[ListItem.Label2][/COLOR]</label>
-							<font>METF_TitleTextLarge</font>
-							<shadowcolor>ff000000</shadowcolor>
-							<align>center</align>
-						</control>
-					</control>
-				</focusedlayout>
+			<include>GameVideoSelectorHeader</include>
+			<control type="panel" id="10811">
+				<left>240</left>
+				<top>64</top>
+				<width>800</width>
+				<height>480</height>
+				<include>GameVideoPreviewPanel</include>
 			</control>
 		</control>
 	</include>

@@ -26,8 +26,8 @@
 			<include>Global_ContextFilter</include>
 			<include>Global_Weather</include>
 			<include>Global_Time</include>
-			<include condition="![Window.IsActive(12300) | Window.IsActive(12301) | Window.IsActive(12302) | Window.IsActive(InGameSaves)]">Global_MediaOverlay</include>
-			<include condition="![Window.IsActive(12300) | Window.IsActive(12301) | Window.IsActive(12302) | Window.IsActive(InGameSaves)]">Setting_Heading</include>
+			<include condition="![Window.IsActive(12300) | Window.IsActive(12301) | Window.IsActive(12302) | Window.IsActive(gamestretchmode) | Window.IsActive(gamevideofilter) | Window.IsActive(gamevideorotation) | Window.IsActive(InGameSaves)]">Global_MediaOverlay</include>
+			<include condition="![Window.IsActive(12300) | Window.IsActive(12301) | Window.IsActive(12302) | Window.IsActive(gamestretchmode) | Window.IsActive(gamevideofilter) | Window.IsActive(gamevideorotation) | Window.IsActive(InGameSaves)]">Setting_Heading</include>
 			<include condition="Skin.HasSetting(DebugGrid)">Object_DebugGrid</include>
 	</controls>
 </window>
