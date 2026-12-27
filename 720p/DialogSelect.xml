@@ -5,18 +5,7 @@
 	<controls>
 		<include>Animation_OpenCloseFade</include>
 		<include>Global_Background</include>
-			<control type="label" id="1">
-				<description>Heading</description>
-				<posx>1255</posx>
-				<posy>10</posy>
-				<width>340</width>
-				<height>38</height>
-				<font>METF_Heading</font>
-				<textcolor>GlobalHeading</textcolor>
-				<align>right</align>
-				<aligny>center</aligny>
-				<label></label>
-			</control>
+			<include condition="[Window.IsActive(12300) | Window.IsActive(12301) | Window.IsActive(12302) | Window.IsActive(gamestretchmode) | Window.IsActive(gamevideofilter) | Window.IsActive(gamevideorotation) | Window.IsActive(InGameSaves)]">SpecialSelectHeading</include>
 			<!-- Use numeric IDs for the video, audio and subtitle selectors for Omega compatibility. -->
 			<include condition="![Window.IsActive(12300) | Window.IsActive(12301) | Window.IsActive(12302) | Window.IsActive(gamestretchmode) | Window.IsActive(gamevideofilter) | Window.IsActive(gamevideorotation) | Window.IsActive(InGameSaves)]">DefaultDialogSelectLayout</include>
 			<include condition="Window.IsActive(12300) | Window.IsActive(12301) | Window.IsActive(12302)">StreamSelectLayout</include>

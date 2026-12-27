@@ -1,12 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
+	<include name="SpecialSelectHeading">
+		<control type="label" id="1">
+			<description>Heading</description>
+			<posx>1255</posx>
+			<posy>10</posy>
+			<width>340</width>
+			<height>38</height>
+			<font>METF_Heading</font>
+			<textcolor>GlobalHeading</textcolor>
+			<align>right</align>
+			<aligny>center</aligny>
+			<label></label>
+		</control>
+	</include>
 	<include name="DefaultDialogSelectLayout">
 		<control type="group">
 			<include>Animation_CommonFade</include>
 			<posx>0</posx>
 			<posy>-65</posy>
 			<control type="label" id="2">
-				<description>Heading</description>
+				<description>Item count</description>
 				<posx>360</posx>
 				<posy>158</posy>
 				<width>340</width>
@@ -26,16 +40,16 @@
 				<animation effect="fade" start="100" end="70" condition="True">Conditional</animation>
 			</control>
 			<control type="label" id="1">
-				<description>Line 1</description>
+				<description>Heading</description>
 				<posx>460</posx>
 				<posy>158</posy>
-				<width>380</width>
+				<width>790</width>
 				<height>38</height>
 				<font>METF_ContextValue</font>
 				<textcolor>ButtonText</textcolor>
 				<align>left</align>
 				<aligny>center</aligny>
-				<label>13406</label>
+				<label></label>
 			</control>
 			<control type="list" id="3">
 				<posx>440</posx>

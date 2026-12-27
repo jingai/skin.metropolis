@@ -24,7 +24,7 @@
 				<textcolor>SettingsTitle</textcolor>
 				<align>left</align>
 				<aligny>center</aligny>
-				<label>13406</label>
+				<label></label>
 			</control>
 			<control type="label">
 				<description>Path</description>
