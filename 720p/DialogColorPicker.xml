@@ -4,144 +4,188 @@
 	<include>Animation_OpenCloseFade</include>
 	<depth>DepthOSD</depth>
 	<controls>
+		<include>Global_Background</include>
+		<control type="image">
+			<include>Dimensions_Fullscreen</include>
+			<texture>frames/Dialog_Glass2PanelLarge.png</texture>
+			<colordiffuse>DialogBackgroundColor</colordiffuse>
+		</control>
+		<control type="label" id="1">
+			<description>Setting name supplied by Kodi</description>
+			<left>80</left>
+			<top>88</top>
+			<width>800</width>
+			<height>48</height>
+			<font>METF_TitleTextLarge</font>
+			<textcolor>GlobalHeading</textcolor>
+			<aligny>center</aligny>
+		</control>
+		<control type="label" id="2">
+			<description>Palette count supplied by Kodi</description>
+			<left>900</left>
+			<top>88</top>
+			<width>300</width>
+			<height>48</height>
+			<font>METF_Heading</font>
+			<textcolor>GlobalHeading</textcolor>
+			<align>right</align>
+			<aligny>center</aligny>
+		</control>
+		<!-- The base dialog can clear label 2 when updating its message lines. -->
+		<control type="label">
+			<left>900</left>
+			<top>88</top>
+			<width>300</width>
+			<height>48</height>
+			<font>METF_Heading</font>
+			<textcolor>GlobalHeading</textcolor>
+			<align>right</align>
+			<aligny>center</aligny>
+			<label>$INFO[Container(6).NumItems] $LOCALIZE[127]</label>
+			<visible>String.IsEmpty(Control.GetLabel(2))</visible>
+		</control>
+
+		<!-- 18 columns by 9 rows fit the Piers palette on one page. -->
+		<control type="image">
+			<left>72</left>
+			<top>148</top>
+			<width>816</width>
+			<height>474</height>
+			<texture border="20">BookmarkBG.png</texture>
+			<colordiffuse>FrameBackgroundDiffuse</colordiffuse>
+		</control>
+		<control type="panel" id="6">
+			<left>84</left>
+			<top>160</top>
+			<width>792</width>
+			<height>450</height>
+			<onup>6</onup>
+			<ondown>6</ondown>
+			<onleft>7</onleft>
+			<onright condition="Control.IsVisible(61)">61</onright>
+			<onright condition="!Control.IsVisible(61)">7</onright>
+			<orientation>vertical</orientation>
+			<pagecontrol>61</pagecontrol>
+			<viewtype label="100">icon</viewtype>
+			<itemlayout width="44" height="50">
+				<control type="image">
+					<left>4</left>
+					<top>7</top>
+					<width>36</width>
+					<height>36</height>
+					<texture>frames/square_matte.png</texture>
+					<colordiffuse>$INFO[ListItem.Label2]</colordiffuse>
+				</control>
+			</itemlayout>
+			<focusedlayout width="44" height="50">
+				<control type="image">
+					<top>3</top>
+					<width>44</width>
+					<height>44</height>
+					<texture>frames/square_matte.png</texture>
+					<visible>Control.HasFocus(6)</visible>
+				</control>
+				<control type="image">
+					<left>2</left>
+					<top>5</top>
+					<width>40</width>
+					<height>40</height>
+					<texture>frames/square_matte.png</texture>
+					<colordiffuse>Black</colordiffuse>
+				</control>
+				<control type="image">
+					<left>4</left>
+					<top>7</top>
+					<width>36</width>
+					<height>36</height>
+					<texture>frames/square_matte.png</texture>
+					<colordiffuse>$INFO[ListItem.Label2]</colordiffuse>
+				</control>
+			</focusedlayout>
+		</control>
+		<control type="scrollbar" id="61">
+			<left>892</left>
+			<top>160</top>
+			<width>16</width>
+			<height>450</height>
+			<onleft>6</onleft>
+			<onright>7</onright>
+			<showonepage>false</showonepage>
+			<texturesliderbar>ScrollbarV.png</texturesliderbar>
+			<textureslidernib>ScrollbarVnibFO.png</textureslidernib>
+			<textureslidernibfocus>ScrollbarVnibFO.png</textureslidernibfocus>
+			<orientation>vertical</orientation>
+		</control>
+
+		<!-- Split light and dark backing makes transparency visible. -->
 		<control type="group">
-			<include>Animation_FadedByMenu</include>
-			<include>Global_Background</include>
-			<control type="image" id="999">
-				<description>background image</description>
-				<posx>0</posx>
-				<posy>0</posy>
-				<texture>frames/Dialog_Glass2PanelLarge.png</texture>
-				<colordiffuse>GlobalContextColour</colordiffuse>
+			<left>914</left>
+			<top>160</top>
+			<width>300</width>
+			<height>450</height>
+			<visible>!String.IsEmpty(Container(6).ListItem.Label2)</visible>
+			<control type="image">
+				<left>48</left>
+				<top>8</top>
+				<width>204</width>
+				<height>204</height>
+				<texture>frames/square_matte.png</texture>
 			</control>
 			<control type="image">
-				<left>60</left>
-				<top>80</top>
-				<width>850</width>
-				<height>570</height>
-				<texture border="40">BookmarkBG.png</texture>
+				<left>50</left>
+				<top>10</top>
+				<width>100</width>
+				<height>200</height>
+				<texture>frames/square_matte.png</texture>
+				<colordiffuse>Black</colordiffuse>
 			</control>
-			<!-- Color picker panel -->
-			<control type="panel" id="6">
-				<left>75</left>
-				<top>100</top>
-				<width>820</width>
-				<height>560</height>
-				<onup>6</onup>
-				<ondown>6</ondown>
-				<onleft>9001</onleft>
-				<onright>61</onright>
-				<orientation>vertical</orientation>
-				<pagecontrol>61</pagecontrol>
-				<viewtype label="100">icon</viewtype>
-				<itemlayout height="45" width="45">
-					<control type="group">
-						<control type="image">
-							<top>3</top>
-							<left>8</left>
-							<width>40</width>
-							<height>40</height>
-							<texture>Blank.png</texture>
-						</control>
-						<control type="image">
-							<top>3</top>
-							<left>8</left>
-							<width>40</width>
-							<height>40</height>
-							<texture border="0">ButtonFO.png</texture>
-							<colordiffuse>$INFO[ListItem.Label2]</colordiffuse>
-							<aspectratio>stretch</aspectratio>
-						</control>
-					</control>
-				</itemlayout>
-				<focusedlayout height="45" width="45">
-					<control type="group">
-						<animation effect="zoom" time="200" tween="sine" easing="inout" start="100" end="124" center="auto">Focus</animation>
-						<control type="image">
-							<top>3</top>
-							<left>8</left>
-							<width>40</width>
-							<height>40</height>
-							<texture>Blank.png</texture>
-						</control>
-						<control type="image">
-							<top>3</top>
-							<left>8</left>
-							<width>40</width>
-							<height>40</height>
-							<texture border="0">ButtonFO.png</texture>
-							<colordiffuse>$INFO[ListItem.Label2]</colordiffuse>
-							<aspectratio>stretch</aspectratio>
-						</control>
-					</control>
-				</focusedlayout>
-			</control>
-			<control type="scrollbar" id="61">
-				<left>915</left>
-				<top>100</top>
-				<width>20</width>
-				<height>570</height>
-				<onleft condition="Control.IsVisible(6)">6</onleft>
-				<onright>9001</onright>
-				<texturesliderbackground></texturesliderbackground>
-				<textureslidernib>ScrollbarV.png</textureslidernib>
-				<textureslidernibfocus>ScrollbarVnibFO.png</textureslidernibfocus>
-				<orientation>vertical</orientation>
-			</control>
-			<control type="label">
-				<left>0</left>
-				<top>40</top>
-				<width>880</width>
-				<font>METF_Heading</font>
-				<textcolor>GlobalHeading</textcolor>
-				<height>35</height>
-				<align>left</align>
-				<label>[COLOR button_focus]$LOCALIZE[737]: [/COLOR]$INFO[Container(6).ListItem.Label,, - ]$INFO[Container(6).ListItem.Label2,#,]</label>
-			</control>
-			<control type="label">
-				<left>950</left>
-				<top>40</top>
+			<control type="image">
+				<left>50</left>
+				<top>10</top>
 				<width>200</width>
-				<height>35</height>
-				<font>METF_Heading</font>
-				<align>right</align>
+				<height>200</height>
+				<texture>frames/square_matte.png</texture>
+				<colordiffuse>$INFO[Container(6).ListItem.Label2]</colordiffuse>
+			</control>
+			<control type="label">
+				<top>234</top>
+				<width>300</width>
+				<height>44</height>
+				<font>METF_TitleTextLarge</font>
 				<textcolor>GlobalHeading</textcolor>
-				<label>Color Picker</label>
+				<align>center</align>
+				<aligny>center</aligny>
+				<label>$INFO[Container(6).ListItem.Label2,#,]</label>
 			</control>
-			<control type="grouplist" id="9001">
-				<left>930</left>
-				<top>80</top>
-				<onleft>61</onleft>
-				<itemgap>dialogbuttons_itemgap</itemgap>
-				<onright>6</onright>
-				<control type="button" id="7">
-					<width>290</width>
-					<height>40</height>
-					<align>left</align>
-					<aligny>center</aligny>
-					<font>METF_DialogLarge</font>
-					<label>$LOCALIZE[222]</label>
-					<textoffsetx>20</textoffsetx>
-					<textcolor>TextNF</textcolor>
-					<focusedcolor>DialogTextFO</focusedcolor>
-					<disabledcolor>TextDisabled</disabledcolor>
-					<texturefocus>ButtonFO2Wide.png</texturefocus>
-					<texturenofocus></texturenofocus>
-					<pulseonselect>false</pulseonselect>
-					<onclick></onclick>
-					<visible>true</visible>
-					<enable>true</enable>
-				</control>
+			<control type="textbox">
+				<left>6</left>
+				<top>286</top>
+				<width>288</width>
+				<height>82</height>
+				<font>METF_DialogLarge</font>
+				<textcolor>TextNF</textcolor>
+				<align>center</align>
+				<label>$INFO[Container(6).ListItem.Label]</label>
 			</control>
+		</control>
+		<control type="button" id="7">
+			<left>924</left>
+			<top>554</top>
+			<width>280</width>
+			<height>50</height>
+			<onleft condition="Control.IsVisible(61)">61</onleft>
+			<onleft condition="!Control.IsVisible(61)">6</onleft>
+			<onright>6</onright>
+			<onup>6</onup>
+			<ondown>6</ondown>
+			<align>center</align>
+			<aligny>center</aligny>
+			<font>METF_DialogLarge</font>
+			<label>$LOCALIZE[222]</label>
+			<textcolor>TextNF</textcolor>
+			<focusedcolor>DialogTextFO</focusedcolor>
+			<texturefocus>ButtonFO2Wide.png</texturefocus>
+			<texturenofocus />
 		</control>
 	</controls>
 </window>
-
-<!-- How to use
-<control type="colorbutton" id="321">
-	<label>Background colour</label>
-	<include>DefaultSettingButton</include>
-	<colorbox>$INFO[Skin.String(bgcolor)]</colorbox>
-	<onclick>Skin.SetColor(bgcolor, Please select a colour)</onclick>
-</control>
--->

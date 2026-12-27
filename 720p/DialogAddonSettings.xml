@@ -73,6 +73,10 @@
 				<textureslidernib>osd/osdslidernib_2.png</textureslidernib>
 				<textureslidernibfocus>osd/osdslidernib.png</textureslidernibfocus>
 			</control>
+			<control type="colorbutton" id="15">
+				<description>Default color button</description>
+				<include>SettingsLabel</include>
+			</control>
 			<control type="grouplist" id="3">
 				<description>Button Area</description>
 				<posx>0</posx>

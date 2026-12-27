@@ -81,6 +81,10 @@
 				<textureslidernib>osd/osdslidernib_2.png</textureslidernib>
 				<textureslidernibfocus>osd/osdslidernib.png</textureslidernibfocus>
 			</control>
+			<control type="colorbutton" id="15">
+				<description>Default color button</description>
+				<include>SettingsLabel</include>
+			</control>
 			<control type="textbox" id="6">
 				<include>Animation_FadedByMenu</include>
 				<include>Animation_OpenCloseFade</include>

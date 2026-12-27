@@ -61,6 +61,14 @@
 		<texturedowndisabled colordiffuse="40FFFFFF">subtitles/scroll-down.png</texturedowndisabled>
 	</default>
 
+	<default type="colorbutton">
+		<colorposx>776</colorposx>
+		<colorwidth>44</colorwidth>
+		<colorheight>24</colorheight>
+		<texturecolormask>frames/landscapematteNF.png</texturecolormask>
+		<texturecolordisabledmask colordiffuse="40FFFFFF">frames/landscapematteNF.png</texturecolordisabledmask>
+	</default>
+
 	<default type="slider">
 		<orientation>horizontal</orientation>
 	</default>
