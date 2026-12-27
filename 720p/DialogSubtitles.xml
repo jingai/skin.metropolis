@@ -138,7 +138,7 @@
 							<top>5</top>
 							<width>26</width>
 							<height>26</height>
-							<texture>resource://resource.images.languageflags.colour/$INFO[ListItem.Thumb].png</texture>
+							<texture>resource://resource.images.languageflags.colour/$INFO[ListItem.Art(thumb)].png</texture>
 						</control>
 						<control type="label">
 							<left>40</left>
@@ -211,7 +211,7 @@
 							<top>5</top>
 							<width>26</width>
 							<height>26</height>
-							<texture>resource://resource.images.languageflags.colour/$INFO[ListItem.Thumb].png</texture>
+							<texture>resource://resource.images.languageflags.colour/$INFO[ListItem.Art(thumb)].png</texture>
 						</control>
 						<control type="label">
 							<left>40</left>

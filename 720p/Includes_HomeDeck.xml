@@ -331,7 +331,7 @@
 					<ondown>Control.Move(8000,1)</ondown>
 					<onleft>9000</onleft>
 					<onright>9000</onright>
-					<onclick condition="String.IsEmpty(Container(8000).ListItem.PicturePath)">ShowPicture($INFO[Container(8000).ListItem.Thumb])</onclick>
+					<onclick condition="String.IsEmpty(Container(8000).ListItem.PicturePath)">ShowPicture($INFO[Container(8000).ListItem.Art(thumb)])</onclick>
 					<visible>String.IsEqual(Container(9000).ListItem.Property(widgetType),pictures)</visible>
 				</control>
 

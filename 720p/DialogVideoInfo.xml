@@ -821,7 +821,7 @@
 					<posy>80</posy>
 					<width>320</width>
 					<height>180</height>
-					<texture>$INFO[ListItem.Thumb]</texture>
+					<texture>$INFO[ListItem.Art(thumb)]</texture>
 					<aspectratio aligny="center" scalediffuse="false">scale</aspectratio>
 					<visible>String.IsEqual(ListItem.DBType,episode)</visible>
 				</control>
