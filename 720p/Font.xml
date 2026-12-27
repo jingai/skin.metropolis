@@ -235,6 +235,11 @@
 			<size>14</size>
 		</font>
 		<font>
+			<name>METF_MediaFlagSmall</name>
+			<filename>MET_UbuntuBold.ttf</filename>
+			<size>13</size>
+		</font>
+		<font>
 			<name>METF_Menu</name>
 			<filename>MET_FontinSansSmallCaps.ttf</filename>
 			<!--
@@ -601,6 +606,11 @@
 			<name>METF_DialogVerySmallBold</name>
 			<filename>MET_UbuntuBold.ttf</filename>
 			<size>18</size>
+		</font>
+		<font>
+			<name>METF_MediaFlagSmall</name>
+			<filename>MET_UbuntuBold.ttf</filename>
+			<size>13</size>
 		</font>
 		<font>
 			<name>METF_Menu</name>

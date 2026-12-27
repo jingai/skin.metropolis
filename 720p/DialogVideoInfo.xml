@@ -27,11 +27,11 @@
 			<include>Animation_FadedByMenu</include>
 			<include>Animation_CommonFade</include>
 			<include>Animation_OpenCloseFade</include>
-			<!-- Title -->
+			<!-- Keep long titles and edition names clear of the country, year and runtime at x=625. -->
 			<control type="fadelabel">
 				<posx>-325</posx>
 				<posy>20</posy>
-				<width>970</width>
+				<width>575</width>
 				<height>30</height>
 				<aligny>center</aligny>
 				<scrollout>false</scrollout>
@@ -558,8 +558,8 @@
 			<control type="button" id="15">
 				<description>Manage Extras</description>
 				<include>VideoInfoButton</include>
-				<texturenofocus>osd/osd_button_video_nf.png</texturenofocus>
-				<texturefocus>osd/osd_button_video_fo.png</texturefocus>
+				<texturenofocus>buttons/button_extras.png</texturenofocus>
+				<texturefocus>buttons/button_extrasFO.png</texturefocus>
 				<include>Animation_ButtonFocus</include>
 				<visible>String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.DBID) + !ListItem.IsVideoExtra + Control.IsEnabled(10) + Control.IsEnabled(7)</visible>
 			</control>

@@ -1289,3 +1289,8 @@ msgstr ""
 msgctxt "#31737"
 msgid "Currently Active:"
 msgstr ""
+
+#. Movie list suffix for a film with more than one version
+msgctxt "#31738"
+msgid "Multiple Versions"
+msgstr ""

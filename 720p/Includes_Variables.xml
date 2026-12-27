@@ -35,17 +35,18 @@
 	</variable>
 	<expression name="VideoInfoPathHasSpaces">[!String.IsEmpty(ListItem.DecodedFileNameAndPath) + String.Contains(ListItem.DecodedFileNameAndPath," ")] | [String.IsEmpty(ListItem.DecodedFileNameAndPath) + String.Contains(ListItem.FilenameAndPath," ")]</expression>
 	<variable name="MovieVersionTitle">
-		<!-- A grouped movie represents all versions. Asset lists already use Kodi's version labels. -->
-		<value condition="!String.IsEqual(ListItem.DBType,movie) | ListItem.IsFolder | ListItem.IsParentFolder | ListItem.IsVideoExtra">$INFO[ListItem.Label]</value>
+		<!-- Show the named edition in Movie Information even when the library groups versions. -->
+		<value condition="!String.IsEqual(ListItem.DBType,movie) | [ListItem.IsFolder + !Window.IsActive(movieinformation)] | ListItem.IsParentFolder | ListItem.IsVideoExtra">$INFO[ListItem.Label]</value>
 		<value condition="!String.IsEmpty(ListItem.VideoVersionName) + !String.IsEmpty(ListItem.Title) + !String.IsEqual(ListItem.Title,ListItem.Label) + String.IsEqual(ListItem.Label,ListItem.VideoVersionName)">$INFO[ListItem.Title]$INFO[ListItem.VideoVersionName, (,)]</value>
 		<value condition="String.IsEmpty(ListItem.VideoVersionName) | ListItem.IsDefaultVideoVersionName">$INFO[ListItem.Label]</value>
-		<value condition="ListItem.HasVideoVersions + !System.GetBool(videolibrary.flattenversions) + !Window.IsActive(videoplaylist) + !$EXP[VideoAssetList]">$INFO[ListItem.Label]</value>
+		<value condition="ListItem.HasVideoVersions + !System.GetBool(videolibrary.flattenversions) + !Window.IsActive(videoplaylist) + !Window.IsActive(movieinformation) + !$EXP[VideoAssetList]">$INFO[ListItem.Label]</value>
 		<value condition="String.IsEmpty(ListItem.Label)">$INFO[ListItem.Title]$INFO[ListItem.VideoVersionName, (,)]</value>
 		<value condition="!String.IsEqual(ListItem.Label,ListItem.Title) + String.Contains(ListItem.Label,ListItem.VideoVersionName)">$INFO[ListItem.Label]</value>
 		<value>$INFO[ListItem.Label]$INFO[ListItem.VideoVersionName, (,)]</value>
 	</variable>
 	<variable name="VideoListTitle">
 		<value condition="$EXP[VideoAssetList]">$VAR[ListItemTitle]</value>
+		<value condition="Container.Content(movies) + String.IsEqual(ListItem.DBType,movie) + ListItem.HasVideoVersions + !ListItem.IsVideoExtra + !ListItem.IsParentFolder + !String.Contains(Container.FolderPath,plugin)">$VAR[MovieVersionTitle] ($LOCALIZE[31738])</value>
 		<value condition="String.IsEqual(ListItem.DBType,movie) + !String.Contains(Container.FolderPath,plugin)">$VAR[MovieVersionTitle]</value>
 		<value>$VAR[ListItemTitle]</value>
 	</variable>
