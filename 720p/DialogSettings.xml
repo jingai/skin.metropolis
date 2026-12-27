@@ -137,7 +137,9 @@
 				<texturefocus>ButtonFO2Wide.png</texturefocus>
 				<texturenofocus></texturenofocus>
 				<texturesliderbar>osd/slider_bg.png</texturesliderbar>
+				<texturesliderbardisabled colordiffuse="40FFFFFF">osd/slider_bg.png</texturesliderbardisabled>
 				<textureslidernib border="2">osd/slider_nib_nf.png</textureslidernib>
+				<textureslidernibdisabled border="2" colordiffuse="40FFFFFF">osd/slider_nib_nf.png</textureslidernibdisabled>
 				<textureslidernibfocus border="2">osd/slider_nib_fo.png</textureslidernibfocus>
 			</control>
 			<control type="label" id="14">

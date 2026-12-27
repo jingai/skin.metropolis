@@ -1109,6 +1109,37 @@
 		<textcolor>LowerText</textcolor>
 		<wrapmultiline>true</wrapmultiline>
 	</include>
+	<include name="VideoManagerAction">
+		<width>306</width>
+		<height>35</height>
+		<align>right</align>
+		<aligny>center</aligny>
+		<textoffsetx>10</textoffsetx>
+		<texturefocus flipx="true" colordiffuse="FocusBar">FocusLine.png</texturefocus>
+		<texturenofocus />
+		<font>METF_TitleText</font>
+		<textcolor>TextNF</textcolor>
+		<focusedcolor>FocusBarText</focusedcolor>
+		<disabledcolor>TextDisabled</disabledcolor>
+		<pulseonselect>false</pulseonselect>
+	</include>
+	<include name="VideoManagerRow">
+		<control type="image">
+			<top>33</top>
+			<width>610</width>
+			<height>2</height>
+			<texture>VideoInfoLine.png</texture>
+			<colordiffuse>FilesDividerDiffuse</colordiffuse>
+		</control>
+		<control type="image">
+			<left>5</left>
+			<width>33</width>
+			<height>33</height>
+			<aspectratio>keep</aspectratio>
+			<texture>buttons/button_radio_on.png</texture>
+			<visible>Window.IsVisible(managevideoversions) + ListItem.IsSelected</visible>
+		</control>
+	</include>
 	<include name="SettingsLabelLeft">
 		<width>380</width>
 		<height>38</height>
