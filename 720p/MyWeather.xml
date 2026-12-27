@@ -79,7 +79,7 @@
 				<control type="label">
 					<top>295</top>
 					<align>center</align>
-					<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Current.FeelsLike)]</label>>
+					<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Current.FeelsLike)]</label>
 					<font>METF_InfoTextLarger</font>
 					<textcolor>WeatherDetails</textcolor>
 					<wrapmultiline>true</wrapmultiline>
@@ -1162,7 +1162,7 @@
 					<control type="label">
 						<top>190</top>
 						<align>center</align>
-						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.1.FeelsLike)]</label>>
+						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.1.FeelsLike)]</label>
 						<font>METF_InfoText</font>
 						<textcolor>WeatherDetails</textcolor>
 						<wrapmultiline>true</wrapmultiline>
@@ -1237,7 +1237,7 @@
 					<control type="label">
 						<top>190</top>
 						<align>center</align>
-						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.2.FeelsLike)]</label>>
+						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.2.FeelsLike)]</label>
 						<font>METF_InfoText</font>
 						<textcolor>WeatherDetails</textcolor>
 						<wrapmultiline>true</wrapmultiline>
@@ -1312,7 +1312,7 @@
 					<control type="label">
 						<top>190</top>
 						<align>center</align>
-						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.3.FeelsLike)]</label>>
+						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.3.FeelsLike)]</label>
 						<font>METF_InfoText</font>
 						<textcolor>WeatherDetails</textcolor>
 						<wrapmultiline>true</wrapmultiline>
@@ -1387,7 +1387,7 @@
 					<control type="label">
 						<top>190</top>
 						<align>center</align>
-						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.4.FeelsLike)]</label>>
+						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.4.FeelsLike)]</label>
 						<font>METF_InfoText</font>
 						<textcolor>WeatherDetails</textcolor>
 						<wrapmultiline>true</wrapmultiline>
@@ -1462,7 +1462,7 @@
 					<control type="label">
 						<top>190</top>
 						<align>center</align>
-						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.5.FeelsLike)]</label>>
+						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.5.FeelsLike)]</label>
 						<font>METF_InfoText</font>
 						<textcolor>WeatherDetails</textcolor>
 						<wrapmultiline>true</wrapmultiline>
@@ -1537,7 +1537,7 @@
 					<control type="label">
 						<top>190</top>
 						<align>center</align>
-						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.6.FeelsLike)]</label>>
+						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.6.FeelsLike)]</label>
 						<font>METF_InfoText</font>
 						<textcolor>WeatherDetails</textcolor>
 						<wrapmultiline>true</wrapmultiline>
@@ -1622,7 +1622,7 @@
 					<control type="label">
 						<top>190</top>
 						<align>center</align>
-						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.7.FeelsLike)]</label>>
+						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.7.FeelsLike)]</label>
 						<font>METF_InfoText</font>
 						<textcolor>WeatherDetails</textcolor>
 						<wrapmultiline>true</wrapmultiline>
@@ -1697,7 +1697,7 @@
 					<control type="label">
 						<top>190</top>
 						<align>center</align>
-						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.8.FeelsLike)]</label>>
+						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.8.FeelsLike)]</label>
 						<font>METF_InfoText</font>
 						<textcolor>WeatherDetails</textcolor>
 						<wrapmultiline>true</wrapmultiline>
@@ -1772,7 +1772,7 @@
 					<control type="label">
 						<top>190</top>
 						<align>center</align>
-						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.9.FeelsLike)]</label>>
+						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.9.FeelsLike)]</label>
 						<font>METF_InfoText</font>
 						<textcolor>WeatherDetails</textcolor>
 						<wrapmultiline>true</wrapmultiline>
@@ -1847,7 +1847,7 @@
 					<control type="label">
 						<top>190</top>
 						<align>center</align>
-						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.10.FeelsLike)]</label>>
+						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.10.FeelsLike)]</label>
 						<font>METF_InfoText</font>
 						<textcolor>WeatherDetails</textcolor>
 						<wrapmultiline>true</wrapmultiline>
@@ -1922,7 +1922,7 @@
 					<control type="label">
 						<top>190</top>
 						<align>center</align>
-						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.11.FeelsLike)]</label>>
+						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.11.FeelsLike)]</label>
 						<font>METF_InfoText</font>
 						<textcolor>WeatherDetails</textcolor>
 						<wrapmultiline>true</wrapmultiline>
@@ -1997,7 +1997,7 @@
 					<control type="label">
 						<top>190</top>
 						<align>center</align>
-						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.12.FeelsLike)]</label>>
+						<label>[COLOR WeatherHeading]$LOCALIZE[402]: [/COLOR] $INFO[Weather.Data(Hourly.12.FeelsLike)]</label>
 						<font>METF_InfoText</font>
 						<textcolor>WeatherDetails</textcolor>
 						<wrapmultiline>true</wrapmultiline>
