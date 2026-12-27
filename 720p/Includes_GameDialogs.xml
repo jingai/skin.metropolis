@@ -1225,4 +1225,152 @@
 			</control>
 		</control>
 	</include>
+
+	<variable name="GameCheatFileColor">
+		<value condition="String.IsEqual(Window.Property(GameCheats.HasMatch),true)">TextNF</value>
+		<value>TextDisabled</value>
+	</variable>
+	<include name="GameCheatButton">
+		<width>$PARAM[width]</width>
+		<height>54</height>
+		<font>METF_ContextValue</font>
+		<textcolor>TextNF</textcolor>
+		<focusedcolor>DialogTextFO</focusedcolor>
+		<align>$PARAM[align]</align>
+		<aligny>center</aligny>
+		<textoffsetx>14</textoffsetx>
+		<texturefocus>ButtonFO.png</texturefocus>
+		<texturenofocus />
+	</include>
+	<include name="GameDialogCheats">
+		<control type="group">
+			<control type="image">
+				<width>1280</width>
+				<height>720</height>
+				<texture>frames/Menu_Glass2c.png</texture>
+				<colordiffuse>BackgroundColor</colordiffuse>
+			</control>
+			<control type="label" id="1083900">
+				<left>76</left>
+				<top>62</top>
+				<width>1128</width>
+				<height>46</height>
+				<font>METF_TitleTextMedium</font>
+				<textcolor>GlobalHeading</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+			</control>
+			<control type="label" id="1083898">
+				<left>76</left>
+				<top>108</top>
+				<width>1128</width>
+				<height>40</height>
+				<font>METF_ContextValue</font>
+				<textcolor>$VAR[GameCheatFileColor]</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+			</control>
+			<control type="label" id="1083902">
+				<left>76</left>
+				<top>148</top>
+				<width>1128</width>
+				<height>40</height>
+				<font>METF_ContextValue</font>
+				<textcolor>SettingsTitle</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+			</control>
+			<control type="grouplist" id="1083901">
+				<left>76</left>
+				<top>206</top>
+				<width>766</width>
+				<height>432</height>
+				<orientation>vertical</orientation>
+				<scrolltime tween="sine">200</scrolltime>
+				<pagecontrol>1083906</pagecontrol>
+				<onup>1083901</onup>
+				<ondown>1083901</ondown>
+				<onleft>1083908</onleft>
+				<onright>1083906</onright>
+			</control>
+			<!-- Kodi hides these templates and inserts copies into 1083901 starting at 1083909. -->
+			<control type="button" id="1083903">
+				<include content="GameCheatButton">
+					<param name="width" value="766" />
+					<param name="align" value="left" />
+				</include>
+			</control>
+			<control type="radiobutton" id="1083904">
+				<include content="GameCheatButton">
+					<param name="width" value="766" />
+					<param name="align" value="left" />
+				</include>
+				<textwidth>706</textwidth>
+				<radiowidth>34</radiowidth>
+				<radioheight>34</radioheight>
+			</control>
+			<control type="scrollbar" id="1083906">
+				<left>846</left>
+				<top>206</top>
+				<width>24</width>
+				<height>432</height>
+				<orientation>vertical</orientation>
+				<texturesliderbackground />
+				<textureslidernib>ScrollbarVnibFO.png</textureslidernib>
+				<textureslidernibfocus>ScrollbarVnibFO.png</textureslidernibfocus>
+				<showonepage>false</showonepage>
+				<onleft>1083901</onleft>
+				<onright>1083908</onright>
+			</control>
+			<control type="grouplist" id="1083908">
+				<left>882</left>
+				<top>206</top>
+				<width>322</width>
+				<height>116</height>
+				<orientation>vertical</orientation>
+				<itemgap>8</itemgap>
+				<onup>1083908</onup>
+				<ondown>1083908</ondown>
+				<onleft>1083906</onleft>
+				<onright>1083901</onright>
+				<control type="button" id="1083907">
+					<include content="GameCheatButton">
+						<param name="width" value="322" />
+						<param name="align" value="center" />
+					</include>
+				</control>
+				<control type="button" id="1083905">
+					<include content="GameCheatButton">
+						<param name="width" value="322" />
+						<param name="align" value="center" />
+					</include>
+				</control>
+			</control>
+			<control type="textbox" id="1083899">
+				<left>896</left>
+				<top>338</top>
+				<width>294</width>
+				<height>300</height>
+				<font>METF_DialogSmall</font>
+				<textcolor>SettingsDetail</textcolor>
+				<visible>Control.IsVisible(1083907)</visible>
+				<autoscroll time="2500" delay="4000" repeat="5000">true</autoscroll>
+			</control>
+			<!-- Without a match Kodi can still supply a Get more button in the first row. -->
+			<control type="textbox">
+				<left>90</left>
+				<top>280</top>
+				<width>738</width>
+				<height>292</height>
+				<font>METF_ContextValue</font>
+				<textcolor>SettingsDetail</textcolor>
+				<label>$LOCALIZE[35322]</label>
+				<visible>!String.IsEqual(Window.Property(GameCheats.HasMatch),true)</visible>
+				<autoscroll time="2500" delay="4000" repeat="5000">true</autoscroll>
+			</control>
+		</control>
+	</include>
 </includes>

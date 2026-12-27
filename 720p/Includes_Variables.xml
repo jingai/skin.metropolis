@@ -552,8 +552,10 @@
 		<value condition="String.IsEmpty(VideoPlayer.Year) + !VideoPlayer.Content(MusicVideos) + !Window.IsActive(GameOSD)">$INFO[VideoPlayer.Season,,x]$INFO[VideoPlayer.Episode,,. ]$INFO[VideoPlayer.TVShowTitle,, - ]$INFO[VideoPlayer.Title]</value>
 		<value>$INFO[VideoPlayer.Title]</value>
 	</variable>
-	<expression name="GameOSDHasDetails">!String.IsEmpty(RetroPlayer.Platform) | !String.IsEmpty(RetroPlayer.GameClientName) | !String.IsEmpty(RetroPlayer.Genres) | !String.IsEmpty(RetroPlayer.Developer) | !String.IsEmpty(RetroPlayer.Publisher) | !String.IsEmpty(RetroPlayer.Overview)</expression>
+	<expression name="GameOSDHasDetails">Control.HasFocus(49) | !String.IsEmpty(RetroPlayer.Platform) | !String.IsEmpty(RetroPlayer.GameClientName) | !String.IsEmpty(RetroPlayer.Genres) | !String.IsEmpty(RetroPlayer.Developer) | !String.IsEmpty(RetroPlayer.Publisher) | !String.IsEmpty(RetroPlayer.Overview)</expression>
 	<variable name="GameOSDDetails">
+		<value condition="Control.HasFocus(49) + !RetroPlayer.HasCheats">$LOCALIZE[35320]  •  $LOCALIZE[35323]</value>
+		<value condition="Control.HasFocus(49)">$LOCALIZE[35320]</value>
 		<value condition="!String.IsEmpty(RetroPlayer.Platform)">$INFO[RetroPlayer.Platform]$INFO[RetroPlayer.GameClientName, - ]$INFO[RetroPlayer.Genres, - ]</value>
 		<value condition="!String.IsEmpty(RetroPlayer.GameClientName)">$INFO[RetroPlayer.GameClientName]$INFO[RetroPlayer.Genres, - ]</value>
 		<value condition="!String.IsEmpty(RetroPlayer.Genres)">$INFO[RetroPlayer.Genres]</value>

@@ -4,10 +4,11 @@
 	<controls>
 		<!-- The modeless overlay must never load a dialog's control 3. -->
 		<include condition="Window.IsDialogTopMost(GameIndicators)">GameDialogIndicators</include>
-		<include condition="![Window.IsDialogTopMost(GameDiscManager) | Window.IsDialogTopMost(GameIndicators) | Window.IsDialogTopMost(GameAchievements) | Window.IsDialogTopMost(GameLeaderboards) | Window.IsDialogTopMost(GameLeaderboardEntries)]">GameDialogControllers</include>
+		<include condition="![Window.IsDialogTopMost(GameDiscManager) | Window.IsDialogTopMost(GameIndicators) | Window.IsDialogTopMost(GameAchievements) | Window.IsDialogTopMost(GameLeaderboards) | Window.IsDialogTopMost(GameLeaderboardEntries) | Window.IsDialogTopMost(GameCheats)]">GameDialogControllers</include>
 		<include condition="Window.IsDialogTopMost(GameDiscManager)">GameDialogDiscManager</include>
 		<include condition="Window.IsDialogTopMost(GameAchievements)">GameDialogAchievements</include>
 		<include condition="Window.IsDialogTopMost(GameLeaderboards)">GameDialogLeaderboards</include>
 		<include condition="Window.IsDialogTopMost(GameLeaderboardEntries)">GameDialogLeaderboardEntries</include>
+		<include condition="Window.IsDialogTopMost(GameCheats)">GameDialogCheats</include>
 	</controls>
 </window>

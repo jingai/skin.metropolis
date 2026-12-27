@@ -8,7 +8,7 @@
 	</coordinates>
 	<controls>
 		<control type="group">
-			<visible>!Window.IsActive(1101) + !Window.IsActive(GameVideoFilter) + !Window.IsActive(GameStretchMode) + !Window.IsActive(GameVideoRotation) + !Window.IsActive(GameControllers) + !Window.IsActive(GameDiscManager) + !Window.IsActive(InGameSaves) + !Window.IsActive(GameAchievements)</visible>
+			<visible>!Window.IsActive(1101) + !Window.IsActive(GameVideoFilter) + !Window.IsActive(GameStretchMode) + !Window.IsActive(GameVideoRotation) + !Window.IsActive(GameControllers) + !Window.IsActive(GameDiscManager) + !Window.IsActive(InGameSaves) + !Window.IsActive(GameAchievements) + !Window.IsActive(GameCheats)</visible>
 			<include>Animation_OpenCloseFade</include>
 			<include>Animation_FadedByOSDSettings</include>
 			<include>OSD_Player_Banner</include>
@@ -21,6 +21,8 @@
 				<width>775</width>
 				<itemgap>0</itemgap>
 				<orientation>horizontal</orientation>
+				<!-- Keep the full row clear of the time labels when all three optional buttons appear. -->
+				<animation effect="zoom" start="100" end="93" center="292,680" time="0" condition="RetroPlayer.SupportsSavestates + RetroPlayer.SupportsEject + RetroPlayer.SupportsCheats">Conditional</animation>
 				<onleft>60</onleft>
 				<onright>10</onright>
 				<onup>Close</onup>
@@ -133,7 +135,7 @@
 						<texturefocus>buttons/Button_TemplateWhite.png</texturefocus>
 						<texturenofocus>buttons/Button_TemplateBlack.png</texturenofocus>
 						<onleft>46</onleft>
-						<onright>50</onright>
+						<onright>49</onright>
 						<onup>Close</onup>
 						<ondown>Close</ondown>
 						<onclick>ActivateWindow(GameAchievements)</onclick>
@@ -145,6 +147,16 @@
 						<height>28</height>
 						<texture colordiffuse="$VAR[GameAchievementStarColor]">Star.png</texture>
 					</control>
+				</control>
+				<control type="button" id="49">
+					<description>Cheats</description>
+					<include>Animation_ButtonFocus</include>
+					<height>54</height>
+					<width>54</width>
+					<texturefocus>osd/osd_button_love_fo.png</texturefocus>
+					<texturenofocus>osd/osd_button_love_nf.png</texturenofocus>
+					<visible>RetroPlayer.SupportsCheats</visible>
+					<onclick>ActivateWindow(GameCheats)</onclick>
 				</control>
 				<control type="button" id="50">
 					<description>View stretch button</description>
