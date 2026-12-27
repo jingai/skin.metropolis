@@ -566,7 +566,6 @@
 		<orientation>horizontal</orientation>
 		<onleft>10811</onleft>
 		<onright>10811</onright>
-		<onup>10811</onup>
 		<ondown>10811</ondown>
 		<itemlayout width="400" height="240">
 			<include content="GameVideoPreview">
@@ -589,16 +588,69 @@
 			</include>
 		</focusedlayout>
 	</include>
+	<include name="GameFilterCategoryLabel">
+		<control type="label">
+			<left>12</left>
+			<width>276</width>
+			<height>54</height>
+			<font>METF_ContextValue</font>
+			<textcolor>$PARAM[color]</textcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+	</include>
 	<include name="GameDialogSelectViewFilter">
 		<control type="group">
 			<include>Animation_CommonFade</include>
 			<include>GameVideoSelectorHeader</include>
+			<!-- Kodi binds the categories before the item count is available. -->
+			<control type="list" id="10813">
+				<left>40</left>
+				<top>75</top>
+				<width>1200</width>
+				<height>54</height>
+				<orientation>horizontal</orientation>
+				<scrolltime tween="sine">200</scrolltime>
+				<onleft>10813</onleft>
+				<onright>10813</onright>
+				<ondown>10811</ondown>
+				<visible>Integer.IsGreater(Container(10813).NumItems,1)</visible>
+				<itemlayout width="300" height="54">
+					<include content="GameFilterCategoryLabel">
+						<param name="color" value="TextNF" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="300" height="54">
+					<control type="image">
+						<left>4</left>
+						<top>2</top>
+						<width>292</width>
+						<height>50</height>
+						<texture>ButtonFO.png</texture>
+						<animation effect="fade" start="100" end="50" condition="!Control.HasFocus(10813)">Conditional</animation>
+					</control>
+					<include content="GameFilterCategoryLabel">
+						<param name="color" value="DialogTextFO" />
+					</include>
+				</focusedlayout>
+			</control>
 			<control type="panel" id="10811">
 				<left>40</left>
 				<top>155</top>
 				<width>1200</width>
 				<height>240</height>
 				<include>GameVideoPreviewPanel</include>
+				<onup condition="Control.IsVisible(10813)">10813</onup>
+				<onup condition="!Control.IsVisible(10813)">10811</onup>
+				<animation type="Conditional" condition="String.IsEqual(Window.Property(categorymove),next)" reversible="false">
+					<effect type="slide" start="40,0" end="0,0" time="200" tween="cubic" easing="out" />
+					<effect type="fade" start="0" end="100" time="200" />
+				</animation>
+				<animation type="Conditional" condition="String.IsEqual(Window.Property(categorymove),previous)" reversible="false">
+					<effect type="slide" start="-40,0" end="0,0" time="200" tween="cubic" easing="out" />
+					<effect type="fade" start="0" end="100" time="200" />
+				</animation>
 			</control>
 			<control type="label" id="10812">
 				<left>40</left>
@@ -611,6 +663,7 @@
 				<aligny>center</aligny>
 				<scroll>true</scroll>
 				<label>$INFO[Container(10811).ListItem.Label2]</label>
+				<visible>!Control.IsVisible(10813) | !String.IsEqual(Container(10811).ListItem.Label2,Container(10813).ListItem.Label)</visible>
 			</control>
 		</control>
 	</include>
@@ -624,6 +677,7 @@
 				<width>800</width>
 				<height>480</height>
 				<include>GameVideoPreviewPanel</include>
+				<onup>10811</onup>
 			</control>
 		</control>
 	</include>
