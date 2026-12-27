@@ -413,6 +413,108 @@
 		<value condition="ListItem.Property(stream.isexternal) + !String.EndsWith(ListItem.Property(stream.description),$LOCALIZE[21602])">$LOCALIZE[21602]</value>
 	</variable>
 
+	<!-- Kodi supplies the new-save icon and adds screenshots as saves finish writing. -->
+	<variable name="InGameSavePreview">
+		<value condition="!String.IsEmpty(ListItem.Art(screenshot))">$INFO[ListItem.Art(screenshot)]</value>
+		<value>$INFO[ListItem.Art(icon)]</value>
+	</variable>
+	<include name="InGameSaveItem">
+		<control type="image">
+			<left>4</left>
+			<top>4</top>
+			<width>296</width>
+			<height>224</height>
+			<texture border="3">BookmarkBG.png</texture>
+			<colordiffuse>$PARAM[background]</colordiffuse>
+		</control>
+		<control type="image">
+			<left>16</left>
+			<top>11</top>
+			<width>272</width>
+			<height>153</height>
+			<aspectratio>keep</aspectratio>
+			<texture background="true" fallback="DefaultAddonGame.png">$VAR[InGameSavePreview]</texture>
+		</control>
+		<control type="label">
+			<left>12</left>
+			<top>167</top>
+			<width>280</width>
+			<height>31</height>
+			<font>METF_DialogMediumBold</font>
+			<textcolor>$PARAM[titlecolor]</textcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+		<control type="label">
+			<left>12</left>
+			<top>198</top>
+			<width>280</width>
+			<height>26</height>
+			<font>METF_DialogSmall</font>
+			<textcolor>SettingsDetail</textcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<label>$INFO[ListItem.Label2]</label>
+		</control>
+	</include>
+	<include name="InGameSaveLayout">
+		<control type="label" id="10810">
+			<left>30</left>
+			<top>10</top>
+			<include>Global_HeadingSectionVars</include>
+			<label>$LOCALIZE[35249]</label>
+		</control>
+		<control type="label">
+			<left>940</left>
+			<top>10</top>
+			<width>310</width>
+			<height>38</height>
+			<font>METF_Heading</font>
+			<textcolor>GlobalHeading</textcolor>
+			<align>right</align>
+			<aligny>center</aligny>
+			<label>$INFO[Container(10811).CurrentPage] / $INFO[Container(10811).NumPages]</label>
+			<visible>Integer.IsGreater(Container(10811).NumPages,1)</visible>
+		</control>
+		<!-- Kodi focuses this panel and handles selection and context actions by index. -->
+		<control type="panel" id="10811">
+			<left>32</left>
+			<top>64</top>
+			<width>1216</width>
+			<height>464</height>
+			<viewtype label="536">icon</viewtype>
+			<orientation>vertical</orientation>
+			<scrolltime tween="sine">200</scrolltime>
+			<onleft>10811</onleft>
+			<onright>10811</onright>
+			<onup>10811</onup>
+			<ondown>10811</ondown>
+			<itemlayout width="304" height="232">
+				<include content="InGameSaveItem">
+					<param name="background" value="OSDBookmarkNF" />
+					<param name="titlecolor" value="TextNF" />
+				</include>
+			</itemlayout>
+			<focusedlayout width="304" height="232">
+				<include content="InGameSaveItem">
+					<param name="background" value="OSDBookmarkFO" />
+					<param name="titlecolor" value="DialogTextFO" />
+				</include>
+			</focusedlayout>
+		</control>
+		<control type="textbox" id="10812">
+			<left>40</left>
+			<top>560</top>
+			<width>980</width>
+			<height>120</height>
+			<font>METF_ContextValue</font>
+			<textcolor>SettingsDetail</textcolor>
+			<label>$INFO[Container(10811).ListItem.Property(savestate.caption)]</label>
+			<autoscroll time="3000" delay="5000" repeat="5000">true</autoscroll>
+		</control>
+	</include>
+
 			<!-- WIP ?x1 selector -->
 	<include name="GameDialogSelectViewFilter">
 		<control type="group">

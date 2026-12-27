@@ -8,7 +8,7 @@
 	</coordinates>
 	<controls>
 		<control type="group">
-			<visible>!Window.IsActive(1101) + !Window.IsActive(GameVideoFilter) + !Window.IsActive(GameViewMode) + !Window.IsActive(GameControllers) + !Window.IsActive(GameDiscManager)</visible>
+			<visible>!Window.IsActive(1101) + !Window.IsActive(GameVideoFilter) + !Window.IsActive(GameViewMode) + !Window.IsActive(GameControllers) + !Window.IsActive(GameDiscManager) + !Window.IsActive(InGameSaves)</visible>
 			<include>Animation_OpenCloseFade</include>
 			<include>Animation_FadedByOSDSettings</include>
 			<include>OSD_Player_Banner</include>
@@ -25,16 +25,7 @@
 				<onright>10</onright>
 				<onup>Close</onup>
 				<ondown>Close</ondown>
-	<!--			<control type="button" id="5">
-					<description>Game Saves</description>
-					<include>Animation_ButtonFocus</include>
-					<height>60</height>
-					<width>60</width>
-					<texturefocus>osd/osd_button_book_fo.png</texturefocus>
-					<texturenofocus>osd/osd_button_book_nf.png</texturenofocus>
-					<onclick>ActivateWindow(videobookmarks)</onclick>
-				</control>
-	-->			<control type="button" id="10">
+				<control type="button" id="10">
 					<description>Reset</description>
 					<include>Animation_ButtonFocus</include>
 					<height>60</height>
@@ -102,7 +93,17 @@
 					<texturenofocus>osd/osd_button_settings_nf.png</texturenofocus>
 					<onclick>ActivateWindow(osdvideosettings)</onclick>
 				</control>
-	-->			<control type="button" id="45">
+	-->			<control type="button" id="44">
+					<description>Save / Load</description>
+					<include>Animation_ButtonFocus</include>
+					<height>60</height>
+					<width>60</width>
+					<texturefocus>osd/osd_button_book_fo.png</texturefocus>
+					<texturenofocus>osd/osd_button_book_nf.png</texturenofocus>
+					<visible>RetroPlayer.SupportsSavestates</visible>
+					<onclick>ActivateWindow(InGameSaves)</onclick>
+				</control>
+				<control type="button" id="45">
 					<description>Controller Settings</description>
 					<include>Animation_ButtonFocus</include>
 					<height>60</height>
