@@ -1,3 +1,10 @@
+5.0.0 - 20261227
+- Require Kodi 22 (Piers) and Skin Shortcuts 3.0.6 or later.
+- Show movie versions, extras and exact video dimensions in the library.
+- Expand audio codec flags, HDR details and playback diagnostics.
+- Update TV and radio guides, weather forecasts and subtitle settings.
+- Add game filter previews, save selection, achievements and leaderboards.
+
 4.2.0 - 20240824
 - Add Director to DialogVideoInfo.
 - Update media flags.

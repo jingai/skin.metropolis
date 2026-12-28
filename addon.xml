@@ -37,7 +37,7 @@
 			<screenshot>resources/screenshot08.jpg</screenshot>
 			<screenshot>resources/screenshot09.jpg</screenshot>
 		</assets>
-		<news>[I]4.2.0[/I][CR]- Add Director to DialogVideoInfo.[CR]- Update media flags.[CR]- Update for Kodi 21.</news>
+		<news>[I]5.0.0[/I][CR]- Require Kodi 22 (Piers) and Skin Shortcuts 3.0.6 or later.[CR]- Show movie versions, extras and exact video dimensions in the library.[CR]- Expand audio codec flags, HDR details and playback diagnostics.[CR]- Update TV and radio guides, weather forecasts and subtitle settings.[CR]- Add game filter previews, save selection, achievements and leaderboards.</news>
 		<summary lang="cs_CZ">Mix retro a moderního.</summary>
 		<summary lang="da_DK">En blanding af retro og moderne.</summary>
 		<summary lang="de_DE">Ein Mix aus Retro und Moderne.</summary>
