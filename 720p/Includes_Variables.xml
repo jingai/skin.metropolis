@@ -131,11 +131,16 @@
 		<value>resource://resource.images.studios.coloured/$INFO[ListItem.Studio].png</value>
 	</variable>
 
+	<variable name="WeatherFanartFolder">
+		<value condition="String.EndsWith(Skin.String(WeatherFanart.path),/)">$INFO[Skin.String(WeatherFanart.path)]</value>
+		<value>$INFO[Skin.String(WeatherFanart.path),,/]</value>
+	</variable>
 	<variable name="Weather_Fanart">
-		<value condition="!String.IsEmpty(Container(9000).ListItem.Property(background)) + !String.StartsWith(Container(9000).ListItem.Property(background),home\)">$INFO[Container(9000).ListItem.Property(background)]</value>
-		<value condition="!String.IsEmpty(Skin.String(WeatherFanart.name)) + !Skin.HasSetting(WeatherFanart.multi)">$INFO[Skin.String(WeatherFanart.path)]/$INFO[Weather.Data(Current.FanartCode)]$INFO[Skin.String(WeatherFanart.ext)]</value>
-		<value condition="!String.IsEmpty(Skin.String(WeatherFanart.name)) + Skin.HasSetting(WeatherFanart.multi)">$INFO[Skin.String(WeatherFanart.path)]/$INFO[Weather.Data(Current.FanartCode)]</value>
-		<value>resource://resource.images.weatherfanart.prairie/$INFO[Weather.Data(Current.FanartCode)].jpg</value>
+		<!-- Skin Shortcuts uses weather to request condition artwork. -->
+		<value condition="!String.IsEmpty(Container(9000).ListItem.Property(background)) + !String.IsEqual(Container(9000).ListItem.Property(background),weather) + !String.StartsWith(Container(9000).ListItem.Property(background),home\)">$INFO[Container(9000).ListItem.Property(background)]</value>
+		<value condition="String.IsEmpty(Skin.String(WeatherFanart.name)) | String.IsEmpty(Skin.String(WeatherFanart.path))">resource://resource.images.weatherfanart.prairie/$INFO[Weather.Data(Current.FanartCode)].jpg</value>
+		<value condition="Skin.HasSetting(WeatherFanart.multi)">$VAR[WeatherFanartFolder]$INFO[Weather.Data(Current.FanartCode)]</value>
+		<value>$VAR[WeatherFanartFolder]$INFO[Weather.Data(Current.FanartCode)]$INFO[Skin.String(WeatherFanart.ext)]</value>
 	</variable>
 	<variable name="WeatherIconsPath">
 		<value condition="!String.IsEmpty(Skin.String(WeatherIcons.name))">$INFO[Skin.String(WeatherIcons.path)]</value>
