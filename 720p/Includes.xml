@@ -1223,15 +1223,6 @@
 		<disabledcolor>TextDisabled</disabledcolor>
 		<pulseonselect>false</pulseonselect>
 	</include>
-	<include name="SettingsHeaderLabel">
-		<width>840</width>
-		<height>38</height>
-		<textoffsetx>0</textoffsetx>
-		<align>left</align>
-		<aligny>center</aligny>
-		<font>METF_TitleTextMedium</font>
-		<textcolor>SettingsDetail</textcolor>
-	</include>
 	<include name="Settings_Line">
 		<height>8</height>
 		<width>840</width>

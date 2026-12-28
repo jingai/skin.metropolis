@@ -70,14 +70,6 @@
 		<value condition="Control.HasFocus(206)">$INFO[Container(206).ListItem.Property(Fanart)]</value>
 	</variable>
 
-	<variable name="GlobalDialogIcon">
-		<value condition="!String.IsEmpty(Container(8000).ListItem.Art(poster))">$INFO[Container(8000).ListItem.Art(poster)]</value>
-		<value condition="!String.IsEmpty(Container(8000).ListItem.Art(actor))">$INFO[Container(8000).ListItem.Art(actor)]</value>
-		<value condition="!String.IsEmpty(Container(8000).ListItem.Art(discart))">$INFO[Container(8000).ListItem.Art(discart)]</value>
-		<value condition="!String.IsEmpty(Container(8000).ListItem.Art(Fanart))">$INFO[Container(8000).ListItem.Art(fanart)]</value>
-		<value condition="![String.IsEmpty(Container(8000).ListItem.Icon) | String.StartsWith(Container(8000).ListItem.Icon, default)]">$INFO[Container(8000).ListItem.Icon]</value>
-		<value>DefaultThumb.png</value>
-	</variable>
 
 	<variable name="GlobalFanart">
 		<value condition="Window.IsActive(pictures) + String.IsEmpty(ListItem.Art(fanart)) + [String.IsEqual(ListItem.FileExtension,png) | String.IsEqual(ListItem.FileExtension,jpg) | String.IsEqual(ListItem.FileExtension,jpeg) | String.IsEqual(ListItem.FileExtension,bmp) | String.IsEqual(ListItem.FileExtension,gif) | String.IsEqual(ListItem.FileExtension,ico) | String.IsEqual(ListItem.FileExtension,tif) | String.IsEqual(ListItem.FileExtension,tiff) | String.IsEqual(ListItem.FileExtension,tga) | String.IsEqual(ListItem.FileExtension,pcx) | String.IsEqual(ListItem.FileExtension,cbz) | String.IsEqual(ListItem.FileExtension,zip) | String.IsEqual(ListItem.FileExtension,cbr) | String.IsEqual(ListItem.FileExtension,rar) | String.IsEqual(ListItem.FileExtension,m3u)]">$INFO[listitem.filenameandpath]</value>
@@ -499,9 +491,6 @@
 	</variable>
 	<variable name="PosterThumb">
 		<value condition="!String.Contains(Container.FolderPath,plugin) + !String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
-		<value>$INFO[ListItem.Icon]</value>
-	</variable>
-	<variable name="SquarePosterThumb">
 		<value>$INFO[ListItem.Icon]</value>
 	</variable>
 	<variable name="LandscapeFanart">
