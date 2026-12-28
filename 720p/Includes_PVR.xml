@@ -88,6 +88,7 @@
 			<onclick condition="String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(TVSearch)</onclick>
 			<onclick condition="!String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(RadioSearch)</onclick>
 		</control>
+		<include condition="Integer.IsGreater(System.BuildVersionShort,21)">PVR_ProvidersButton</include>
 		<control type="label" id="202">
 			<description>space</description>
 			<width>340</width>
@@ -112,6 +113,7 @@
 		</control>
 		<control type="button" id="28">
 			<description>Channel Groups</description>
+			<visible>!Window.IsActive(MyPVRProviders.xml)</visible>
 			<width>340</width>
 			<height>38</height>
 			<align>left</align>
@@ -255,6 +257,46 @@
 		</control>
 	</include>		
 
+	<include name="PVR_ProvidersButton">
+		<control type="button" id="105">
+			<description>Providers</description>
+			<width>340</width>
+			<height>38</height>
+			<align>left</align>
+			<aligny>center</aligny>
+			<font>METF_DialogLarge</font>
+			<textoffsetx>20</textoffsetx>
+			<textcolor>TextNF</textcolor>
+			<focusedcolor>DialogTextFO</focusedcolor>
+			<disabledcolor>TextDisabled</disabledcolor>
+			<texturefocus>ButtonFO2Wide.png</texturefocus>
+			<texturenofocus></texturenofocus>
+			<label>$LOCALIZE[19334]</label>
+			<onclick condition="String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(TVProviders)</onclick>
+			<onclick condition="!String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(RadioProviders)</onclick>
+		</control>
+	</include>
+
+	<include name="PVR_ProviderItem">
+		<control type="image">
+			<posx>10</posx>
+			<posy>5</posy>
+			<width>50</width>
+			<height>50</height>
+			<aspectratio>keep</aspectratio>
+			<texture fallback="DefaultFolder.png">$INFO[ListItem.Icon]</texture>
+		</control>
+		<control type="label">
+			<posx>70</posx>
+			<width>378</width>
+			<height>60</height>
+			<align>left</align>
+			<aligny>center</aligny>
+			<font>METF_PVRChannelList</font>
+			<label>$INFO[ListItem.Label]$INFO[ListItem.Property(totalcount), (,)]</label>
+		</control>
+	</include>
+
 	<include name="PVR_Headers">
 		<!-- Heading Labels at very top of screen -->
 		<control type="group">
@@ -284,6 +326,11 @@
 				<include>Global_HeadingSectionVars</include>
 				<label>$LOCALIZE[137]</label>
 				<visible>Window.IsActive(TVSearch) | Window.IsActive(RadioSearch)</visible>
+			</control>
+			<control type="label">
+				<include>Global_HeadingSectionVars</include>
+				<label>$LOCALIZE[19334]</label>
+				<visible>Window.IsActive(MyPVRProviders.xml)</visible>
 			</control>
 <!--			<control type="label">
 				<label>$LOCALIZE[31601]</label>

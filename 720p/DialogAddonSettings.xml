@@ -70,8 +70,14 @@
 				<sliderwidth>300</sliderwidth>
 				<sliderheight>16</sliderheight>
 				<texturesliderbar>osd/osdsliderback.png</texturesliderbar>
+				<texturesliderbardisabled colordiffuse="40FFFFFF">osd/osdsliderback.png</texturesliderbardisabled>
 				<textureslidernib>osd/osdslidernib_2.png</textureslidernib>
+				<textureslidernibdisabled colordiffuse="40FFFFFF">osd/osdslidernib_2.png</textureslidernibdisabled>
 				<textureslidernibfocus>osd/osdslidernib.png</textureslidernibfocus>
+			</control>
+			<control type="colorbutton" id="15">
+				<description>Default color button</description>
+				<include>SettingsLabel</include>
 			</control>
 			<control type="grouplist" id="3">
 				<description>Button Area</description>

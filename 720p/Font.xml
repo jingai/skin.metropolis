@@ -235,6 +235,11 @@
 			<size>14</size>
 		</font>
 		<font>
+			<name>METF_MediaFlagSmall</name>
+			<filename>MET_UbuntuBold.ttf</filename>
+			<size>13</size>
+		</font>
+		<font>
 			<name>METF_Menu</name>
 			<filename>MET_FontinSansSmallCaps.ttf</filename>
 			<!--
@@ -256,6 +261,16 @@
 			<name>METF_WeatherLow</name>
 			<filename>MET_UbuntuRegular.ttf</filename>
 			<size>50</size>
+		</font>
+		<font>
+			<name>METF_WeatherHigh7Day</name>
+			<filename>MET_UbuntuRegular.ttf</filename>
+			<size>40</size>
+		</font>
+		<font>
+			<name>METF_WeatherLow7Day</name>
+			<filename>MET_UbuntuRegular.ttf</filename>
+			<size>32</size>
 		</font>
 		<font>
 			<name>METF_WeatherDetails7Day</name>
@@ -593,6 +608,11 @@
 			<size>18</size>
 		</font>
 		<font>
+			<name>METF_MediaFlagSmall</name>
+			<filename>MET_UbuntuBold.ttf</filename>
+			<size>13</size>
+		</font>
+		<font>
 			<name>METF_Menu</name>
 			<filename>MET_FontinSansSmallCaps.ttf</filename>
 			<!--
@@ -614,6 +634,16 @@
 			<name>METF_WeatherLow</name>
 			<filename>MET_UbuntuRegular.ttf</filename>
 			<size>62</size>
+		</font>
+		<font>
+			<name>METF_WeatherHigh7Day</name>
+			<filename>MET_UbuntuRegular.ttf</filename>
+			<size>43</size>
+		</font>
+		<font>
+			<name>METF_WeatherLow7Day</name>
+			<filename>MET_UbuntuRegular.ttf</filename>
+			<size>35</size>
 		</font>
 		<font>
 			<name>METF_WeatherDetails7Day</name>

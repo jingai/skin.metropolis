@@ -22,6 +22,7 @@
 				<top>-40</top>
 				<width>900</width>
 				<height>480</height>
+				<animation effect="zoom" center="432,-40" end="100,110" time="0" condition="Control.IsVisible(310)">Conditional</animation>
 				<texture border="40">frames/Dialog_Glass2PanelLarge.png</texture>
 				<colordiffuse>DialogBackgroundColor</colordiffuse>
 			</control>
@@ -106,9 +107,28 @@
 				<texturefocus></texturefocus>
 				<texturenofocus></texturenofocus>
 			</control>
+			<!-- Kodi supplies the password action, visibility and localized label. -->
+			<control type="button" id="310">
+				<description>Show or hide password</description>
+				<left>260</left>
+				<top>119</top>
+				<width>340</width>
+				<height>44</height>
+				<texturenofocus border="3">keyboard/KeyboardKeyNF.png</texturenofocus>
+				<texturefocus border="5">keyboard/KeyboardKey.png</texturefocus>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>font13</font>
+				<focusedcolor>black</focusedcolor>
+				<onup>300</onup>
+				<ondown>309</ondown>
+				<onleft>300</onleft>
+				<onright>309</onright>
+			</control>
 			<control type="group">
 				<left>30</left>
 				<top>140</top>
+				<animation effect="slide" end="0,48" time="0" condition="Control.IsVisible(310)">Conditional</animation>
 
 				<!-- 1st row -->
 				<control type="grouplist">
@@ -119,7 +139,8 @@
 						<width>200</width>
 						<height>50</height>
 						<label>20177</label>
-						<onup>300</onup>
+						<onup condition="Control.IsVisible(310)">310</onup>
+						<onup condition="!Control.IsVisible(310)">300</onup>
 						<ondown>302</ondown>
 						<texturenofocus border="25,25,5,5">keyboard/KeyboardCornerTopNF.png</texturenofocus>
 						<texturefocus border="25,25,5,5">keyboard/KeyboardCornerTop.png</texturefocus>
@@ -522,7 +543,8 @@
 						<align>center</align>
 						<aligny>center</aligny>
 						<onup>304</onup>
-						<ondown>309</ondown>
+						<ondown condition="Control.IsVisible(310)">310</ondown>
+						<ondown condition="!Control.IsVisible(310)">309</ondown>
 						<focusedcolor>black</focusedcolor>
 					</control>
 					<control type="button" id="32">

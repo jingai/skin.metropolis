@@ -232,7 +232,15 @@ msgctxt "#31143"
 msgid "Memory used"
 msgstr ""
 
-#empty strings from id 31144 to 31158
+msgctxt "#31144"
+msgid "Queue level"
+msgstr ""
+
+msgctxt "#31145"
+msgid "Queue data level"
+msgstr ""
+
+#empty strings from id 31146 to 31158
 
 msgctxt "#31159"
 msgid "ffx2"
@@ -1260,4 +1268,29 @@ msgstr ""
 
 msgctxt "#31733"
 msgid "Enable or Disable the shortcut.  This will leave the menu item in this settings menu but hide it on the real main menu if disabled."
+msgstr ""
+
+#. Audio stream flag for tracks mixed for listeners with hearing loss
+msgctxt "#31734"
+msgid "for the hearing impaired"
+msgstr ""
+
+#. Credits in the Games list
+msgctxt "#31735"
+msgid "Developer"
+msgstr ""
+
+#. Credits in the Games list
+msgctxt "#31736"
+msgid "Publisher"
+msgstr ""
+
+#. Active game video filter heading
+msgctxt "#31737"
+msgid "Currently Active:"
+msgstr ""
+
+#. Movie list suffix for a film with more than one version
+msgctxt "#31738"
+msgid "Multiple Versions"
 msgstr ""

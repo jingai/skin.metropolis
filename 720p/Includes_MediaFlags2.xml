@@ -1,17 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
+	<expression name="MediaFlagHasHDR">!String.IsEmpty(ListItem.HdrType) | !String.IsEmpty(VideoPlayer.HdrType)</expression>
+	<expression name="MovieHasExtras">Container.Content(movies) + String.IsEqual(ListItem.DBType,movie) + ListItem.HasVideoExtras + !ListItem.IsVideoExtra + !ListItem.IsParentFolder</expression>
 	<include name="MediaInfo2">
 		<!-- Additional Media Flags -->
 		<control type="grouplist" id="9902">
 			<posx>293</posx>
 			<posy>651</posy>
-			<width>765</width>
+			<width>824</width>
 			<height>62</height>
 			<align>left</align>
 			<itemgap>8</itemgap>
 			<orientation>horizontal</orientation>
 			<include>Animation_FadedByMenu</include>
 			<include>Animation_CommonFade</include>
+			<!-- Leave room for the scroll letter at x=990, even with HDR and extras together. -->
+			<animation effect="slide" start="0,0" end="-34,0" time="0" condition="$EXP[MovieHasExtras] + !$EXP[MediaFlagHasHDR]">Conditional</animation>
+			<animation effect="slide" start="0,0" end="-68,0" time="0" condition="Container.Content(movies) + $EXP[MediaFlagHasHDR]">Conditional</animation>
+			<animation effect="zoom" center="293,678" start="100" end="92" time="0" condition="$EXP[MovieHasExtras] + $EXP[MediaFlagHasHDR]">Conditional</animation>
 			<visible>!String.Contains(Container.FolderPath,plugin)</visible>
 			<visible>Container.Content(movies) | Container.Content(episodes) | Container.Content(MusicVideos) | Window.IsActive(fullscreeninfo) | Window.IsActive(115)</visible>
 			<include>VisibleIfNotMovieSet</include>
@@ -106,6 +112,7 @@
 				<height>62</height>
 				<control type="image">
 					<include>MediaFlagsVarsWide</include>
+					<animation effect="zoom" center="52,5" start="100" end="62" time="0" condition="$EXP[MediaFlagHasHDRDetail]">Conditional</animation>
 					<texture fallback="flags/VideoHDR/sdr.png">$VAR[MediaFlag_HDRVideo]</texture>
 					<colordiffuse>MediaFlagDiffuse</colordiffuse>
 				</control>
@@ -115,7 +122,19 @@
 					<texture>flags/flag_frame.png</texture>
 					<colordiffuse>MediaFlagBoxDiffuse</colordiffuse>
 				</control>
-			<visible>!String.IsEmpty(ListItem.HdrType) | !String.IsEmpty(VideoPlayer.HdrType)</visible>
+				<control type="label">
+					<posx>7</posx>
+					<posy>32</posy>
+					<width>90</width>
+					<height>21</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>METF_DialogVerySmallBold</font>
+					<textcolor>MediaFlagDiffuse</textcolor>
+					<label>$VAR[MediaFlag_HDRDetail]</label>
+					<visible>$EXP[MediaFlagHasHDRDetail]</visible>
+				</control>
+				<visible>$EXP[MediaFlagHasHDR]</visible>
 			</control>
 
 			<!-- Video Aspect -->
@@ -224,6 +243,32 @@
 					<texture background="true">flags/cc.png</texture>
 					<visible>[[!String.IsEmpty(ListItem.SubtitleLanguage) + String.IsEmpty(VideoPlayer.SubtitleLanguage)] | [String.IsEmpty(ListItem.SubtitleLanguage) + !String.IsEmpty(VideoPlayer.SubtitleLanguage)]] + [String.IsEmpty(ListItem.AudioLanguage) | [String.Contains(ListItem.AudioLanguage,und) | String.Contains(ListItem.AudioLanguage,unk)]]</visible>
 					<aspectratio aligny="center" scalediffuse="true">stretch</aspectratio>
+				</control>
+			</control>
+
+			<!-- Kodi library extras for the selected movie -->
+			<control type="group">
+				<width>58</width>
+				<height>62</height>
+				<visible>$EXP[MovieHasExtras]</visible>
+				<control type="image">
+					<posx>2</posx>
+					<width>66</width>
+					<height>54</height>
+					<texture>flags/flag_framesquare.png</texture>
+					<colordiffuse>MediaFlagBoxDiffuse</colordiffuse>
+				</control>
+				<control type="label">
+					<posx>9</posx>
+					<width>52</width>
+					<height>54</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>METF_MediaFlagSmall</font>
+					<textcolor>MediaFlagDiffuse</textcolor>
+					<shadowcolor>Black</shadowcolor>
+					<label>+$LOCALIZE[40211]</label>
+					<scroll>true</scroll>
 				</control>
 			</control>
 		</control>

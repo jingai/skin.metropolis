@@ -27,11 +27,11 @@
 			<include>Animation_FadedByMenu</include>
 			<include>Animation_CommonFade</include>
 			<include>Animation_OpenCloseFade</include>
-			<!-- Title -->
+			<!-- Keep long titles and edition names clear of the country, year and runtime at x=625. -->
 			<control type="fadelabel">
 				<posx>-325</posx>
 				<posy>20</posy>
-				<width>970</width>
+				<width>575</width>
 				<height>30</height>
 				<aligny>center</aligny>
 				<scrollout>false</scrollout>
@@ -39,7 +39,7 @@
 				<scrollspeed>20</scrollspeed>
 				<font>METF_TitleTextLarge</font>
 				<textcolor>TextNF</textcolor>
-				<info>ListItem.Label</info>
+				<label>$VAR[MovieVersionTitle]</label>
 				<!-- Title was overlapping progress dialog.  this is probably not the best way to fix this, but it works. -->
 				<visible>!String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(extendedprogressdialog)</visible>
 			</control>
@@ -127,6 +127,7 @@
 			<control type="image">
 				<posx>-8</posx>
 				<posy>495</posy>
+				<animation effect="slide" end="0,-9" time="0" condition="$EXP[VideoInfoHasDimensions]">Conditional</animation>
 				<width>515</width>
 				<height>30</height>
 				<aligny>center</aligny>
@@ -138,6 +139,7 @@
 			<control type="image">
 				<posx>-8</posx>
 				<posy>495</posy>
+				<animation effect="slide" end="0,-9" time="0" condition="$EXP[VideoInfoHasDimensions]">Conditional</animation>
 				<width>515</width>
 				<height>30</height>
 				<aligny>center</aligny>
@@ -148,29 +150,42 @@
 			</control>
 			<!-- Video Path -->
 			<control type="fadelabel">
-				<posx>-8</posx>
+				<posx>-19</posx>
 				<posy>489</posy>
-				<width>515</width>
-				<height>47</height>
-				<align>left</align>
+				<width>537</width>
+				<height>28</height>
+				<align>center</align>
 				<scroll>true</scroll>
 				<scrollout>false</scrollout>
 				<pauseatend>1000</pauseatend>
 				<font>METF_MPAA</font>
 				<textcolor>MPAADescription</textcolor>
-				<label>$INFO[ListItem.FilenameAndPath]</label>
-				<visible>!String.Contains(ListItem.FilenameAndPath," ") + Skin.HasSetting(ShowVideoPath)</visible>
+				<label>$VAR[VideoInfoDisplayPath]</label>
+				<visible>[!$EXP[VideoInfoPathHasSpaces] | $EXP[VideoInfoHasDimensions]] + Skin.HasSetting(ShowVideoPath)</visible>
 			</control>
 			<control type="textbox">
-				<posx>-8</posx>
+				<posx>-19</posx>
 				<posy>489</posy>
-				<width>515</width>
+				<width>537</width>
 				<height>47</height>
-				<align>left</align>
+				<align>center</align>
 				<font>METF_MPAA</font>
 				<textcolor>MPAADescription</textcolor>
-				<label>$INFO[ListItem.FilenameAndPath]</label>
-				<visible>String.Contains(ListItem.FilenameAndPath," ") + Skin.HasSetting(ShowVideoPath)</visible>
+				<label>$VAR[VideoInfoDisplayPath]</label>
+				<visible>!$EXP[VideoInfoHasDimensions] + $EXP[VideoInfoPathHasSpaces] + Skin.HasSetting(ShowVideoPath)</visible>
+			</control>
+			<!-- Native video dimensions below the path or user rating -->
+			<control type="label">
+				<posx>-19</posx>
+				<posy>515</posy>
+				<width>537</width>
+				<height>21</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>METF_DialogVerySmall</font>
+				<textcolor>MediaFlagDiffuse</textcolor>
+				<label>$INFO[ListItem.VideoWidth] × $INFO[ListItem.VideoHeight]</label>
+				<visible>$EXP[VideoInfoHasDimensions]</visible>
 			</control>
 			<!-- TV Show Next Aired info -->
 			<control type="label">
@@ -231,7 +246,7 @@
 					<align>center</align>
 					<font>METF_PlotText</font>
 					<textcolor>TextNF</textcolor>
-					<label>$INFO[ListItem.Cast]</label>
+					<label>$INFO[ListItem.Cast(comma)]</label>
 					<visible>!Control.IsVisible(50)</visible>
 				</control>
 				<control type="label">
@@ -546,6 +561,24 @@
 				<include>Animation_ButtonFocus</include>
 			</control>
 
+			<!-- Kodi enables Choose Art (10) for writable profiles and rating (7) for non-plugin movies. -->
+			<control type="button" id="14">
+				<description>Manage Versions</description>
+				<include>VideoInfoButton</include>
+				<texturenofocus>buttons/button_layers.png</texturenofocus>
+				<texturefocus>buttons/button_layersFO.png</texturefocus>
+				<include>Animation_ButtonFocus</include>
+				<visible>String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.DBID) + !ListItem.IsVideoExtra + Control.IsEnabled(10) + Control.IsEnabled(7)</visible>
+			</control>
+			<control type="button" id="15">
+				<description>Manage Extras</description>
+				<include>VideoInfoButton</include>
+				<texturenofocus>buttons/button_extras.png</texturenofocus>
+				<texturefocus>buttons/button_extrasFO.png</texturefocus>
+				<include>Animation_ButtonFocus</include>
+				<visible>String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.DBID) + !ListItem.IsVideoExtra + Control.IsEnabled(10) + Control.IsEnabled(7)</visible>
+			</control>
+
 			<!-- Artwork Downloading Button, artwork.beef -->
 			<control type="button" id="20">
 				<include>VideoInfoButton</include>
@@ -647,6 +680,18 @@
 				<include>VideoInfoButtonLabel</include>
 				<label>$LOCALIZE[20339]</label>
 				<visible>ControlGroup(7003).HasFocus(13)</visible>
+			</control>
+			<control type="label">
+				<description>Manage Versions</description>
+				<include>VideoInfoButtonLabel</include>
+				<label>$LOCALIZE[40000]</label>
+				<visible>ControlGroup(7003).HasFocus(14)</visible>
+			</control>
+			<control type="label">
+				<description>Manage Extras</description>
+				<include>VideoInfoButtonLabel</include>
+				<label>$LOCALIZE[40211]</label>
+				<visible>ControlGroup(7003).HasFocus(15)</visible>
 			</control>
 		</control>
 
@@ -776,7 +821,7 @@
 					<posy>80</posy>
 					<width>320</width>
 					<height>180</height>
-					<texture>$INFO[ListItem.Thumb]</texture>
+					<texture>$INFO[ListItem.Art(thumb)]</texture>
 					<aspectratio aligny="center" scalediffuse="false">scale</aspectratio>
 					<visible>String.IsEqual(ListItem.DBType,episode)</visible>
 				</control>

@@ -314,7 +314,7 @@
 					<posy>435</posy>
 					<width>293</width>
 					<height>165</height>
-					<texture background="true">$INFO[ListItem.Thumb]</texture>
+					<texture background="true">$INFO[ListItem.Art(thumb)]</texture>
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<fadetime>300</fadetime>
 					<visible>Container.Content(episodes)</visible>
@@ -481,7 +481,7 @@
 					<textcolor>TextNF</textcolor>
 					<label>$INFO[ListItem.Tagline]</label>
 					<autoscroll time="4000" delay="4000" repeat="5000">Skin.HasSetting(autoscroll)</autoscroll>
-					<visible>Container.Content(movies) + !String.IsEmpty(ListItem.Tagline) + !Skin.HasSetting(Hide_MovieTagline)</visible>
+					<visible>[Container.Content(movies) | Container.Content(tvshows)] + !String.IsEmpty(ListItem.Tagline) + !Skin.HasSetting(Hide_MovieTagline)</visible>
 					<include>Animation_HiddenByInfo</include>
 				</control>
 				<!-- Year/Duration/Number of Episodes -->

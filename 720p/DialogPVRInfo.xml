@@ -82,7 +82,8 @@
 				<align>left</align>
 				<aligny>center</aligny>
 				<include>SettingsLabel</include>
-				<info>ListItem.ChannelName</info>
+				<scroll>true</scroll>
+				<label>$INFO[ListItem.ChannelName]$VAR[PVRClient,  •  ]$INFO[ListItem.MediaProviders,  •  $LOCALIZE[19334]: ]</label>
 			</control>
 			<control type="label">
 				<description>Duration Header Label</description>
@@ -128,8 +129,41 @@
 				<include>SettingsLabel</include>
 				<label>$INFO[ListItem.Genre]</label>
 			</control>
+			<control type="group" id="401">
+				<description>Programme parental rating</description>
+				<posy>225</posy>
+				<visible>!String.IsEmpty(ListItem.ParentalRatingCode) | !String.IsEmpty(ListItem.ParentalRatingIcon)</visible>
+				<control type="label">
+					<width>120</width>
+					<height>25</height>
+					<align>left</align>
+					<aligny>center</aligny>
+					<include>SettingsLabel</include>
+					<label>$LOCALIZE[563] :</label>
+				</control>
+				<control type="label">
+					<posx>130</posx>
+					<width>470</width>
+					<height>25</height>
+					<align>left</align>
+					<aligny>center</aligny>
+					<include>SettingsLabel</include>
+					<animation effect="slide" start="0,0" end="70,0" time="0" condition="!String.IsEmpty(ListItem.ParentalRatingIcon)">Conditional</animation>
+					<scroll>true</scroll>
+					<label>$INFO[ListItem.ParentalRatingCode,,    ]$INFO[ListItem.ParentalRatingSource]</label>
+				</control>
+				<control type="image">
+					<posx>130</posx>
+					<width>60</width>
+					<height>30</height>
+					<aspectratio>keep</aspectratio>
+					<texture>$INFO[ListItem.ParentalRatingIcon]</texture>
+					<visible>!String.IsEmpty(ListItem.ParentalRatingIcon)</visible>
+				</control>
+			</control>
 			<control type="textbox" id="400">
 				<description>TV Channel Plot</description>
+				<animation effect="slide" start="0,0" end="0,35" time="0" condition="Control.IsVisible(401)">Conditional</animation>
 				<posx>20</posx>
 				<posy>240</posy>
 				<width>730</width>

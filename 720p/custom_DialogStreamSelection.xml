@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog" id="1115">
+	<defaultcontrol always="true">10</defaultcontrol>
+	<controls>
+		<control type="group">
+			<posx>410</posx>
+			<posy>230</posy>
+			<include>Animation_OpenCloseFade</include>
+			<control type="image">
+				<width>460</width>
+				<height>260</height>
+				<texture>frames/Menu_Glass2b.png</texture>
+				<colordiffuse>DialogBackgroundColor</colordiffuse>
+			</control>
+			<control type="label">
+				<posx>30</posx>
+				<posy>20</posy>
+				<width>400</width>
+				<include>OSD_StreamHeading</include>
+				<textcolor>TextFO</textcolor>
+			</control>
+			<control type="grouplist" id="10">
+				<posx>30</posx>
+				<posy>65</posy>
+				<width>400</width>
+				<height>166</height>
+				<itemgap>2</itemgap>
+				<orientation>vertical</orientation>
+				<control type="button" id="11">
+					<include>OSD_StreamMenuButton</include>
+					<label>38031</label>
+					<enable>Integer.IsGreater(VideoPlayer.VideoStreamCount,1)</enable>
+					<onclick>DialogSelectVideo</onclick>
+				</control>
+				<control type="button" id="12">
+					<include>OSD_StreamMenuButton</include>
+					<label>460</label>
+					<enable>Integer.IsGreater(VideoPlayer.AudioStreamCount,1)</enable>
+					<onclick>DialogSelectAudio</onclick>
+				</control>
+				<control type="button" id="13">
+					<include>OSD_StreamMenuButton</include>
+					<label>462</label>
+					<enable>VideoPlayer.HasSubtitles</enable>
+					<onclick>DialogSelectSubtitle</onclick>
+				</control>
+				<control type="button" id="14">
+					<include>OSD_StreamMenuButton</include>
+					<label>15067</label>
+					<onclick>Dialog.Close(1115)</onclick>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

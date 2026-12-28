@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<backgrounds>
+	<background name="dvd" label="$ADDON[script.skinshortcuts 32032]">
+		<path>home_art/playdisc.jpg</path>
+		<icon>home_art/playdisc.jpg</icon>
+	</background>
+	<background name="movies" label="$LOCALIZE[342]">
+		<path>home_art/movies.jpg</path>
+		<icon>home_art/movies.jpg</icon>
+	</background>
+	<background name="tvshows" label="$LOCALIZE[20343]">
+		<path>home_art/tvshows.jpg</path>
+		<icon>home_art/tvshows.jpg</icon>
+	</background>
+	<background name="videos" label="$LOCALIZE[10006]">
+		<path>home_art/videos.jpg</path>
+		<icon>home_art/videos.jpg</icon>
+	</background>
+	<background name="games" label="$LOCALIZE[15016]">
+		<path>home_art/games.jpg</path>
+		<icon>home_art/games.jpg</icon>
+	</background>
+	<background name="trailers" label="$LOCALIZE[31334]">
+		<path>home_art/trailers.jpg</path>
+		<icon>home_art/trailers.jpg</icon>
+	</background>
+	<background name="livetv" label="$ADDON[script.skinshortcuts 32022]">
+		<path>home_art/livetv.jpg</path>
+		<icon>home_art/livetv.jpg</icon>
+	</background>
+	<background name="music" label="$LOCALIZE[10005]">
+		<path>home_art/music.jpg</path>
+		<icon>home_art/music.jpg</icon>
+	</background>
+	<background name="musicvideos" label="$LOCALIZE[20389]">
+		<path>home_art/musicvideos.jpg</path>
+		<icon>home_art/musicvideos.jpg</icon>
+	</background>
+	<background name="radio" label="$ADDON[script.skinshortcuts 32087]">
+		<path>home_art/radio.jpg</path>
+		<icon>home_art/radio.jpg</icon>
+	</background>
+	<background name="pictures" label="$LOCALIZE[10002]">
+		<path>home_art/pictures.jpg</path>
+		<icon>home_art/pictures.jpg</icon>
+	</background>
+	<background name="programs" label="$LOCALIZE[10001]">
+		<path>home_art/programs.jpg</path>
+		<icon>home_art/programs.jpg</icon>
+	</background>
+	<background name="weather" label="$LOCALIZE[12600]">
+		<path>home_art/weather.jpg</path>
+		<icon>home_art/weather.jpg</icon>
+	</background>
+	<background name="favourites" label="$LOCALIZE[1036]">
+		<path>home_art/favourites.jpg</path>
+		<icon>home_art/favourites.jpg</icon>
+	</background>
+	<background name="search" label="$LOCALIZE[137]">
+		<path>home_art/search.jpg</path>
+		<icon>home_art/search.jpg</icon>
+	</background>
+	<background name="settings" label="$LOCALIZE[10004]">
+		<path>home_art/settings.jpg</path>
+		<icon>home_art/settings.jpg</icon>
+	</background>
+	<background name="shutdown" label="$LOCALIZE[13005]">
+		<path>home_art/shutdown.jpg</path>
+		<icon>home_art/shutdown.jpg</icon>
+	</background>
+	<background name="image" type="browse" label="$ADDON[script.skinshortcuts 32051]" />
+	<background name="folder" type="multi" label="$ADDON[script.skinshortcuts 32052]" />
+</backgrounds>

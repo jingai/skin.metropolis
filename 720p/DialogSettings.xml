@@ -17,6 +17,15 @@
 				<texture>frames/Menu_Glass2c.png</texture>
 				<colordiffuse>OSDDialogBackgroundColor</colordiffuse>
 			</control>
+			<control type="gamecontroller" id="100">
+				<description>Peripheral controller preview</description>
+				<posx>-280</posx>
+				<posy>188</posy>
+				<width>220</width>
+				<height>220</height>
+				<aspectratio>keep</aspectratio>
+				<visible>Window.IsActive(peripheralsettings)</visible>
+			</control>
 			<!-- Menu -->
 			<control type="label" id="2">
 				<description>Settings Heading</description>
@@ -128,7 +137,9 @@
 				<texturefocus>ButtonFO2Wide.png</texturefocus>
 				<texturenofocus></texturenofocus>
 				<texturesliderbar>osd/slider_bg.png</texturesliderbar>
+				<texturesliderbardisabled colordiffuse="40FFFFFF">osd/slider_bg.png</texturesliderbardisabled>
 				<textureslidernib border="2">osd/slider_nib_nf.png</textureslidernib>
+				<textureslidernibdisabled border="2" colordiffuse="40FFFFFF">osd/slider_nib_nf.png</textureslidernibdisabled>
 				<textureslidernibfocus border="2">osd/slider_nib_fo.png</textureslidernibfocus>
 			</control>
 			<control type="label" id="14">

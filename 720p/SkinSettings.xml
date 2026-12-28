@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
 	<defaultcontrol>9000</defaultcontrol>
-	<onunload>RunScript(script.skinshortcuts,type=buildxml&amp;mainmenuID=9000&amp;levels=0)</onunload>
+	<onunload>RunScript(script.skinshortcuts,type=buildxml)</onunload>
 	<controls>
 		<include>Global_Background</include>
 		<control type="group">
@@ -56,7 +56,7 @@
 						<label>$INFO[ListItem.Label]</label>
 						<font>METF_TitleTextMedium</font>
 						<textcolor>DialogTextFO</textcolor>
-						<focusedcolor>BDialogTextFO</focusedcolor>
+						<focusedcolor>DialogTextFO</focusedcolor>
 					</control>
 				</focusedlayout>
 				<content>
@@ -295,12 +295,12 @@
 					<control type="button" id="209">
 						<include>SettingsLabel</include>
 						<label>$LOCALIZE[31718]</label>
-						<onclick>RunScript(script.skinshortcuts,type=manage&amp;group=mainmenu)</onclick>
+						<onclick>RunScript(script.skinshortcuts,type=manage&amp;menu=mainmenu)</onclick>
 					</control>
 					<control type="button" id="210">
 						<include>SettingsLabel</include>
 						<label>$LOCALIZE[31719]</label>
-						<onclick>RunScript(script.skinshortcuts,type=resetall)</onclick>
+						<onclick>RunScript(script.skinshortcuts,type=resetmenus)</onclick>
 					</control>
 				</control>
 
@@ -373,7 +373,7 @@
 					</control>
 					<control type="radiobutton" id="510">
 						<include>SettingsLabel</include>
-						<label>$LOCALIZE[31405]</label>
+						<label>$LOCALIZE[31441] $LOCALIZE[202] ($LOCALIZE[342] / $LOCALIZE[20343])</label>
 						<onclick>Skin.ToggleSetting(Hide_MovieTagline)</onclick>
 						<selected>Skin.HasSetting(Hide_MovieTagline)</selected>
 					</control>

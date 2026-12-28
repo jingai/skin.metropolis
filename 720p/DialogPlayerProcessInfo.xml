@@ -7,14 +7,14 @@
 			<include>Animation_OpenCloseFade</include>
 			<include>Animation_FadedByOSDSettings</include>
 			<left>630</left>
-			<top>110</top>
+			<top>70</top>
 			<visible>Window.IsActive(FullScreenVideo) + !VideoPlayer.Content(LiveTV)</visible>
 			<control type="image">
 				<description>media info background image</description>
 				<left>0</left>
-				<top>-50</top>
+				<top>-70</top>
 				<width>650</width>
-				<height>500</height>
+				<height>720</height>
 				<texture>frames/Dialog_Glass2Panel.png</texture>
 			</control>
 			<control type="label">
@@ -194,10 +194,37 @@
 				<font>METF_HomeStatsText</font>
 				<textcolor>HomeStatsNumber</textcolor>
 			</control>
+			<control type="group">
+				<description>Active audio track</description>
+				<left>50</left>
+				<top>245</top>
+				<visible>Integer.IsGreater(VideoPlayer.AudioStreamCount,0) + [$EXP[HasAudioTrackLanguage] | !String.IsEmpty(VideoPlayer.AudioName)]</visible>
+				<control type="label">
+					<width>205</width>
+					<height>25</height>
+					<label>$LOCALIZE[554]:</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsCategory</textcolor>
+				</control>
+				<control type="fadelabel">
+					<left>210</left>
+					<width>345</width>
+					<height>25</height>
+					<label>$VAR[AudioTrackDescription]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsNumber</textcolor>
+					<scroll>true</scroll>
+					<scrollout>false</scrollout>
+				</control>
+			</control>
 			<control type="label">
 				<description>Header</description>
 				<left>50</left>
-				<top>250</top>
+				<top>275</top>
 				<width>565</width>
 				<height>25</height>
 				<label>$LOCALIZE[31138]</label>
@@ -209,7 +236,7 @@
 			<control type="label">
 				<description>CPU</description>
 				<left>50</left>
-				<top>280</top>
+				<top>305</top>
 				<width>205</width>
 				<height>25</height>
 				<label>$LOCALIZE[31142]:</label>
@@ -218,58 +245,21 @@
 				<font>METF_HomeStatsText</font>
 				<textcolor>HomeStatsCategory</textcolor>
 			</control>
-			<control type="label">
+			<control type="fadelabel">
 				<description>CPU value</description>
 				<left>260</left>
-				<top>280</top>
-				<width>340</width>
-				<height>25</height>
-				<info>System.CpuUsage</info>
-				<align>left</align>
-				<aligny>center</aligny>
-				<font>METF_HomeStatsText</font>
-				<textcolor>HomeStatsNumber</textcolor>
-				<visible>String.StartsWith(System.CpuUsage,CPU)</visible>
-			</control>
-			<control type="progress">
-				<description>Progress Bar</description>
-				<left>260</left>
-				<top>287</top>
-				<width>275</width>
-				<height>14</height>
-				<reveal>true</reveal>
-				<texturebg>osd/osd_progress_back2.png</texturebg>
-				<lefttexture>osd/osd_progress_left2.png</lefttexture>
-				<midtexture>osd/osd_progress_mid2.png</midtexture>
-				<righttexture>osd/osd_progress_right2.png</righttexture>
-				<colordiffuse>DialogProgressBar</colordiffuse>
-				<info>System.CpuUsage</info>
-				<visible>!String.StartsWith(System.CpuUsage,CPU)</visible>
-			</control>
-			<control type="label">
-				<description>CPU value</description>
-				<left>545</left>
-				<top>280</top>
-				<width>180</width>
-				<height>25</height>
-				<info>System.CpuUsage</info>
-				<align>left</align>
-				<aligny>center</aligny>
-				<font>METF_HomeStatsText</font>
-				<textcolor>HomeStatsNumber</textcolor>
-				<visible>!String.StartsWith(System.CpuUsage,CPU)</visible>
-			</control>
-			<control type="label">
-				<description>Memory</description>
-				<left>50</left>
 				<top>305</top>
-				<width>205</width>
+				<width>345</width>
 				<height>25</height>
-				<label>$LOCALIZE[31143]:</label>
+				<label>$INFO[System.CpuUsage]</label>
+				<scroll>true</scroll>
+				<scrollout>false</scrollout>
+				<resetonlabelchange>false</resetonlabelchange>
 				<align>left</align>
 				<aligny>center</aligny>
 				<font>METF_HomeStatsText</font>
-				<textcolor>HomeStatsCategory</textcolor>
+				<textcolor>HomeStatsNumber</textcolor>
+				<visible>[String.StartsWith(System.CpuUsage,#) | String.StartsWith(System.CpuUsage,CPU)]</visible>
 			</control>
 			<control type="progress">
 				<description>Progress Bar</description>
@@ -283,13 +273,53 @@
 				<midtexture>osd/osd_progress_mid2.png</midtexture>
 				<righttexture>osd/osd_progress_right2.png</righttexture>
 				<colordiffuse>DialogProgressBar</colordiffuse>
+				<info>System.CpuUsage</info>
+				<visible>![String.StartsWith(System.CpuUsage,#) | String.StartsWith(System.CpuUsage,CPU)]</visible>
+			</control>
+			<control type="label">
+				<description>CPU value</description>
+				<left>545</left>
+				<top>305</top>
+				<width>75</width>
+				<height>25</height>
+				<info>System.CpuUsage</info>
+				<align>left</align>
+				<aligny>center</aligny>
+				<font>METF_HomeStatsText</font>
+				<textcolor>HomeStatsNumber</textcolor>
+				<visible>![String.StartsWith(System.CpuUsage,#) | String.StartsWith(System.CpuUsage,CPU)]</visible>
+			</control>
+			<control type="label">
+				<description>Memory</description>
+				<left>50</left>
+				<top>330</top>
+				<width>205</width>
+				<height>25</height>
+				<label>$LOCALIZE[31143]:</label>
+				<align>left</align>
+				<aligny>center</aligny>
+				<font>METF_HomeStatsText</font>
+				<textcolor>HomeStatsCategory</textcolor>
+			</control>
+			<control type="progress">
+				<description>Progress Bar</description>
+				<left>260</left>
+				<top>337</top>
+				<width>275</width>
+				<height>14</height>
+				<reveal>true</reveal>
+				<texturebg>osd/osd_progress_back2.png</texturebg>
+				<lefttexture>osd/osd_progress_left2.png</lefttexture>
+				<midtexture>osd/osd_progress_mid2.png</midtexture>
+				<righttexture>osd/osd_progress_right2.png</righttexture>
+				<colordiffuse>DialogProgressBar</colordiffuse>
 				<info>System.Memory(used)</info>
 			</control>
 			<control type="label">
 				<description>Memory value</description>
 				<left>545</left>
-				<top>305</top>
-				<width>180</width>
+				<top>330</top>
+				<width>75</width>
 				<height>25</height>
 				<label>$INFO[System.Memory(used.percent)]</label>
 				<align>left</align>
@@ -297,10 +327,211 @@
 				<font>METF_HomeStatsText</font>
 				<textcolor>HomeStatsNumber</textcolor>
 			</control>
+			<!-- Subtitle codec and decoder -->
+			<control type="group">
+				<left>50</left>
+				<top>360</top>
+				<visible>VideoPlayer.SubtitlesEnabled + [!String.IsEmpty(VideoPlayer.SubtitleCodec) | !String.IsEmpty(Player.Process(SubtitleDecoder))]</visible>
+				<control type="label">
+					<width>205</width>
+					<height>25</height>
+					<label>$LOCALIZE[287]:</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsCategory</textcolor>
+				</control>
+				<control type="label">
+					<left>210</left>
+					<width>345</width>
+					<height>25</height>
+					<label>$INFO[VideoPlayer.SubtitleCodec]$INFO[Player.Process(SubtitleDecoder), (,)]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsNumber</textcolor>
+					<visible>!String.IsEmpty(VideoPlayer.SubtitleCodec)</visible>
+				</control>
+				<control type="label">
+					<left>210</left>
+					<width>345</width>
+					<height>25</height>
+					<label>$INFO[Player.Process(SubtitleDecoder)]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsNumber</textcolor>
+					<visible>String.IsEmpty(VideoPlayer.SubtitleCodec)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<description>Active subtitle track</description>
+				<left>50</left>
+				<top>385</top>
+				<visible>VideoPlayer.SubtitlesEnabled + [$EXP[HasSubtitleTrackLanguage] | !String.IsEmpty(VideoPlayer.SubtitleName)]</visible>
+				<control type="label">
+					<width>205</width>
+					<height>25</height>
+					<label>$LOCALIZE[462]:</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsCategory</textcolor>
+				</control>
+				<control type="fadelabel">
+					<left>210</left>
+					<width>345</width>
+					<height>25</height>
+					<label>$VAR[SubtitleTrackDescription]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsNumber</textcolor>
+					<scroll>true</scroll>
+					<scrollout>false</scrollout>
+				</control>
+			</control>
+			<control type="group">
+				<description>Live bitrate and queue levels</description>
+				<left>50</left>
+				<top>410</top>
+				<control type="label">
+					<left>210</left>
+					<top>0</top>
+					<width>165</width>
+					<height>25</height>
+					<label>$LOCALIZE[291]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsCategory</textcolor>
+					<visible>Player.HasVideo</visible>
+				</control>
+				<control type="label">
+					<left>210</left>
+					<top>25</top>
+					<width>165</width>
+					<height>25</height>
+					<label>$INFO[Player.Process(VideoLiveBitrate)]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsNumber</textcolor>
+					<visible>Player.HasVideo</visible>
+				</control>
+				<control type="label">
+					<left>210</left>
+					<top>50</top>
+					<width>165</width>
+					<height>25</height>
+					<label>$INFO[Player.Process(VideoQueueLevel),,%]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsNumber</textcolor>
+					<visible>Player.HasVideo</visible>
+				</control>
+				<control type="label">
+					<left>210</left>
+					<top>75</top>
+					<width>165</width>
+					<height>25</height>
+					<label>$INFO[Player.Process(VideoQueueDataLevel),,%]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsNumber</textcolor>
+					<visible>Player.HasVideo</visible>
+				</control>
+				<control type="label">
+					<left>390</left>
+					<top>0</top>
+					<width>165</width>
+					<height>25</height>
+					<label>$LOCALIZE[292]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsCategory</textcolor>
+					<visible>Integer.IsGreater(VideoPlayer.AudioStreamCount,0)</visible>
+				</control>
+				<control type="label">
+					<left>390</left>
+					<top>25</top>
+					<width>165</width>
+					<height>25</height>
+					<label>$INFO[Player.Process(AudioLiveBitrate)]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsNumber</textcolor>
+					<visible>Integer.IsGreater(VideoPlayer.AudioStreamCount,0)</visible>
+				</control>
+				<control type="label">
+					<left>390</left>
+					<top>50</top>
+					<width>165</width>
+					<height>25</height>
+					<label>$INFO[Player.Process(AudioQueueLevel),,%]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsNumber</textcolor>
+					<visible>Integer.IsGreater(VideoPlayer.AudioStreamCount,0)</visible>
+				</control>
+				<control type="label">
+					<left>390</left>
+					<top>75</top>
+					<width>165</width>
+					<height>25</height>
+					<label>$INFO[Player.Process(AudioQueueDataLevel),,%]</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsNumber</textcolor>
+					<visible>Integer.IsGreater(VideoPlayer.AudioStreamCount,0)</visible>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>25</top>
+					<width>205</width>
+					<height>25</height>
+					<label>$LOCALIZE[623]:</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsCategory</textcolor>
+					<visible>[Player.HasVideo + !String.IsEmpty(Player.Process(VideoLiveBitrate))] | [Integer.IsGreater(VideoPlayer.AudioStreamCount,0) + !String.IsEmpty(Player.Process(AudioLiveBitrate))]</visible>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>50</top>
+					<width>205</width>
+					<height>25</height>
+					<label>$LOCALIZE[31144]:</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsCategory</textcolor>
+					<visible>[Player.HasVideo + !String.IsEmpty(Player.Process(VideoQueueLevel))] | [Integer.IsGreater(VideoPlayer.AudioStreamCount,0) + !String.IsEmpty(Player.Process(AudioQueueLevel))]</visible>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>75</top>
+					<width>205</width>
+					<height>25</height>
+					<label>$LOCALIZE[31145]:</label>
+					<align>left</align>
+					<aligny>center</aligny>
+					<font>METF_HomeStatsText</font>
+					<textcolor>HomeStatsCategory</textcolor>
+					<visible>[Player.HasVideo + !String.IsEmpty(Player.Process(VideoQueueDataLevel))] | [Integer.IsGreater(VideoPlayer.AudioStreamCount,0) + !String.IsEmpty(Player.Process(AudioQueueDataLevel))]</visible>
+				</control>
+			</control>
 			<control type="grouplist" id="9000">
 				<orientation>horizontal</orientation>
 				<left>50</left>
-				<top>340</top>
+				<top>515</top>
 				<width>560</width>
 				<align>center</align>
 				<control type="button">

@@ -37,7 +37,7 @@
 						<align>left</align>
 						<aligny>center</aligny>
 						<include>LiveTVLabel</include>
-						<info>ListItem.Label</info>
+						<label>$INFO[ListItem.Label]$VAR[PVRClient,  •  ]</label>
 					</control>
 					<control type="label">
 						<description>Recording date label</description>
@@ -75,7 +75,8 @@
 						<align>left</align>
 						<aligny>center</aligny>
 						<include>LiveTVLabel</include>
-						<info>ListItem.Label</info>
+						<scroll>true</scroll>
+						<label>$INFO[ListItem.Label]$VAR[PVRClient,  •  ]</label>
 					</control>
 					<control type="label">
 						<description>Recording date label</description>

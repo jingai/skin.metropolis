@@ -17,7 +17,7 @@
 				<label>$LOCALIZE[19074]</label>
 				<onleft>60</onleft>
 				<onright>4</onright>
-				<onup>33</onup>
+				<onup>31</onup>
 				<ondown>8</ondown>
 			</control>
 			<control type="edit" id="8">
@@ -42,7 +42,7 @@
 				<onleft>60</onleft>
 				<onright>4</onright>
 				<onup>8</onup>
-				<ondown>11</ondown>
+				<ondown>12</ondown>
 			</control>
 			<control type="image" id="10">
 				<description>Channel Logo (Icon)</description>
@@ -53,95 +53,83 @@
 				<aspectratio>keep</aspectratio>
 				<info>ListItem.Property(Icon)</info>
 			</control>
-			<control type="spincontrolex" id ="11">
-				<description>Group Selection</description>
-				<posx>0</posx>
-				<posy>105</posy>
-				<width>380</width>
-				<include>SettingsLabel</include>
-				<label>$LOCALIZE[19207]</label>
-				<onright>4</onright>
-				<onleft>60</onleft>
-				<onup>9</onup>
-				<ondown>12</ondown>
-			</control>
 			<control type="radiobutton" id ="12">
 				<description>EPG Activated</description>
 				<posx>0</posx>
-				<posy>140</posy>
+				<posy>105</posy>
 				<width>380</width>
 				<include>SettingsLabel</include>
 				<label>$LOCALIZE[19206]</label>
 				<onleft>60</onleft>
 				<onright>4</onright>
-				<onup>11</onup>
+				<onup>9</onup>
 				<ondown>13</ondown>
 			</control>
 			<control type="spincontrolex" id ="13">
 				<description>EPG Source</description>
 				<posx>0</posx>
-				<posy>175</posy>
+				<posy>140</posy>
 				<width>380</width>
 				<include>SettingsLabel</include>
 				<label>$LOCALIZE[19200]</label>
 				<onright>4</onright>
 				<onleft>60</onleft>
 				<onup>12</onup>
+				<ondown>14</ondown>
+			</control>
+			<control type="radiobutton" id="14">
+				<left>0</left>
+				<top>175</top>
+				<width>380</width>
+				<height>38</height>
+				<include>SettingsLabel</include>
+				<label>$LOCALIZE[19267]</label>
+				<onleft>60</onleft>
+				<onright>4</onright>
+				<onup>13</onup>
 				<ondown>30</ondown>
 			</control>
-		</control>
-
-		<!-- Action Buttons group -->
-		<control type="group">
-			<posx>870</posx>
-			<posy>340</posy>
-			<control type="button" id ="30">
-				<description>Group Manager Button</description>
-				<posx>0</posx>
-				<posy>0</posy>
+			<control type="button" id="30">
+				<left>0</left>
+				<top>215</top>
 				<width>380</width>
-				<height>35</height>
+				<height>38</height>
 				<include>SettingsLabel</include>
 				<label>$LOCALIZE[19205]</label>
 				<onleft>60</onleft>
 				<onright>4</onright>
-				<onup>13</onup>
+				<onup>14</onup>
+				<ondown>35</ondown>
+			</control>
+			<control type="button" id="35">
+				<left>0</left>
+				<top>255</top>
+				<width>380</width>
+				<height>38</height>
+				<include>SettingsLabel</include>
+				<label>$LOCALIZE[19041]</label>
+				<onleft>60</onleft>
+				<onright>4</onright>
+				<onup>30</onup>
 				<ondown>34</ondown>
 			</control>
-			<control type="button" id ="34">
-				<description>Radio Switch Button</description>
-				<posx>0</posx>
-				<posy>35</posy>
+			<control type="button" id="34">
+				<left>0</left>
+				<top>295</top>
 				<width>380</width>
-				<height>35</height>
+				<height>38</height>
 				<include>SettingsLabel</include>
-				<label>$LOCALIZE[19024]</label>
-				<visible>String.IsEmpty(Window.Property(IsRadio))</visible>
+				<label>$VAR[PVRChannelSwitchLabel]</label>
 				<onleft>60</onleft>
 				<onright>4</onright>
-				<onup>30</onup>
+				<onup>35</onup>
 				<ondown>31</ondown>
 			</control>
-			<control type="button" id ="34">
-				<description>TV Channel Switch Button</description>
-				<posx>0</posx>
-				<posy>35</posy>
+			<control type="button" id="31">
+				<left>0</left>
+				<top>335</top>
 				<width>380</width>
-				<height>35</height>
-				<include>SettingsLabel</include>
-				<label>$LOCALIZE[19023]</label>
-				<visible>!String.IsEmpty(Window.Property(IsRadio))</visible>
-				<onleft>60</onleft>
-				<onright>4</onright>
-				<onup>30</onup>
-				<ondown>19204</ondown>
-			</control>
-			<control type="button" id ="19204">
-				<description>New Channel Button</description>
-				<posx>0</posx>
-				<posy>140</posy>
-				<width>380</width>
-				<height>35</height>
+				<height>38</height>
 				<include>SettingsLabel</include>
 				<label>$LOCALIZE[19204]</label>
 				<onleft>60</onleft>

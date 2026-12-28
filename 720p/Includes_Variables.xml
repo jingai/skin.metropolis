@@ -10,44 +10,12 @@
 		<value condition="Control.HasFocus(8000) + !String.IsEmpty(Container(8000).ListItem.Art(landscape)) + String.IsEqual(Skin.String(WidgetBackgroundOrder),landscape)">$INFO[Container(8000).ListItem.Art(landscape)]</value>
 		<value condition="Control.HasFocus(8000) + !String.IsEmpty(Container(8000).ListItem.Art(fanart)) + String.IsEqual(Skin.String(WidgetBackgroundOrder),landscape)">$INFO[Container(8000).ListItem.Art(fanart)]</value>
 		<value condition="Control.HasFocus(8000) + !String.IsEmpty(Container(8000).ListItem.Art(thumb)) + String.IsEqual(Skin.String(WidgetBackgroundOrder),landscape)">$INFO[Container(8000).ListItem.Art(thumb)]</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\dvd\)">home_art/playdisc.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\movies\)">home_art/movies.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\tvshows\)">home_art/tvshows.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\videos\)">home_art/videos.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\games\)">home_art/games.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\trailers\)">home_art/trailers.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\livetv\)">home_art/livetv.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\music\)">home_art/music.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\musicvideos\)">home_art/musicvideos.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\radio\)">home_art/radio.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\pictures\)">home_art/pictures.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\programs\)">home_art/programs.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\weather\)">home_art/weather.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\favourites\)">home_art/favourites.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\search\)">home_art/search.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\settings\)">home_art/settings.jpg</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),home\shutdown\)">home_art/shutdown.jpg</value>
-		<value condition="!String.IsEmpty(Container(9000).ListItem.Property(background)) + !String.StartsWith(Container(9000).ListItem.Property(background),home\)">$INFO[Container(9000).ListItem.Property(background)]</value>
+		<value>$INFO[Container(9000).ListItem.Property(backgroundPath)]</value>
 	</variable>
-	<variable name="HomeBackgroundSkinShortcuts">
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\dvd\)">home_art/playdisc.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\movies\)">home_art/movies.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\tvshows\)">home_art/tvshows.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\videos\)">home_art/videos.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\games\)">home_art/games.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\trailers\)">home_art/trailers.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\livetv\)">home_art/livetv.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\music\)">home_art/music.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\musicvideos\)">home_art/musicvideos.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\radio\)">home_art/radio.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\pictures\)">home_art/pictures.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\programs\)">home_art/programs.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\weather\)">home_art/weather.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\favourites\)">home_art/favourites.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\search\)">home_art/search.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\settings\)">home_art/settings.jpg</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(background),home\shutdown\)">home_art/shutdown.jpg</value>
-		<value>$INFO[Container(211).ListItem.Property(background)] + !String.StartsWith(Container(9000).ListItem.Property(background),home\)</value>
+
+	<variable name="ShortcutEditorHeading">
+		<value condition="String.IsEqual(Window.Property(menuname),mainmenu)">$ADDON[script.skinshortcuts 32071]</value>
+		<value>$ADDON[script.skinshortcuts 32072]</value>
 	</variable>
 
 	<variable name="MusicDiscArt">
@@ -61,7 +29,32 @@
 		<value condition="String.IsEqual(Skin.String(WidgetBackgroundOrder),fanart)">Fanart-Landscape-Thumbnail</value>
 		<value condition="String.IsEqual(Skin.String(WidgetBackgroundOrder),landscape)">Landscape-Fanart-Thumbnail</value>
 	</variable>
+	<variable name="VideoInfoDisplayPath">
+		<value condition="!String.IsEmpty(ListItem.DecodedFileNameAndPath)">$INFO[ListItem.DecodedFileNameAndPath]</value>
+		<value>$INFO[ListItem.FilenameAndPath]</value>
+	</variable>
+	<expression name="VideoInfoHasDimensions">Integer.IsGreater(ListItem.VideoWidth,0) + Integer.IsGreater(ListItem.VideoHeight,0)</expression>
+	<expression name="VideoInfoPathHasSpaces">[!String.IsEmpty(ListItem.DecodedFileNameAndPath) + String.Contains(ListItem.DecodedFileNameAndPath," ")] | [String.IsEmpty(ListItem.DecodedFileNameAndPath) + String.Contains(ListItem.FilenameAndPath," ")]</expression>
+	<variable name="MovieVersionTitle">
+		<!-- Show the named edition in Movie Information even when the library groups versions. -->
+		<value condition="!String.IsEqual(ListItem.DBType,movie) | [ListItem.IsFolder + !Window.IsActive(movieinformation)] | ListItem.IsParentFolder | ListItem.IsVideoExtra">$INFO[ListItem.Label]</value>
+		<value condition="!String.IsEmpty(ListItem.VideoVersionName) + !String.IsEmpty(ListItem.Title) + !String.IsEqual(ListItem.Title,ListItem.Label) + String.IsEqual(ListItem.Label,ListItem.VideoVersionName)">$INFO[ListItem.Title]$INFO[ListItem.VideoVersionName, (,)]</value>
+		<value condition="String.IsEmpty(ListItem.VideoVersionName) | ListItem.IsDefaultVideoVersionName">$INFO[ListItem.Label]</value>
+		<value condition="ListItem.HasVideoVersions + !System.GetBool(videolibrary.flattenversions) + !Window.IsActive(videoplaylist) + !Window.IsActive(movieinformation) + !$EXP[VideoAssetList]">$INFO[ListItem.Label]</value>
+		<value condition="String.IsEmpty(ListItem.Label)">$INFO[ListItem.Title]$INFO[ListItem.VideoVersionName, (,)]</value>
+		<value condition="!String.IsEqual(ListItem.Label,ListItem.Title) + String.Contains(ListItem.Label,ListItem.VideoVersionName)">$INFO[ListItem.Label]</value>
+		<value>$INFO[ListItem.Label]$INFO[ListItem.VideoVersionName, (,)]</value>
+	</variable>
+	<variable name="VideoListTitle">
+		<value condition="$EXP[VideoAssetList]">$VAR[ListItemTitle]</value>
+		<value condition="Container.Content(movies) + String.IsEqual(ListItem.DBType,movie) + ListItem.HasVideoVersions + !ListItem.IsVideoExtra + !ListItem.IsParentFolder + !String.Contains(Container.FolderPath,plugin)">$VAR[MovieVersionTitle] ($LOCALIZE[31738])</value>
+		<value condition="String.IsEqual(ListItem.DBType,movie) + !String.Contains(Container.FolderPath,plugin)">$VAR[MovieVersionTitle]</value>
+		<value>$VAR[ListItemTitle]</value>
+	</variable>
 	<variable name="ListItemTitle">
+		<value condition="Container.Content(videoassets) + $EXP[VideoAssetFile] + ListItem.IsVideoExtra">$LOCALIZE[40211] · $INFO[ListItem.Label]</value>
+		<value condition="Container.Content(videoassets) + $EXP[VideoAssetFile] + !String.IsEmpty(ListItem.VideoVersionName)">$LOCALIZE[40210] · $INFO[ListItem.Label]</value>
+		<value condition="$EXP[VideoAssetList]">$INFO[ListItem.Label]</value>
 		<value condition="Container.Content(albums) | Container.Content(songs)">$INFO[ListItem.Label]$INFO[ListItem.Label2, - ]</value>
 		<value condition="String.Contains(Container.FolderPath,plugin)">$INFO[ListItem.Season,,x]$INFO[ListItem.Episode,,. ]$INFO[ListItem.Label]</value>
 		<value>$INFO[ListItem.Label]</value>
@@ -77,14 +70,6 @@
 		<value condition="Control.HasFocus(206)">$INFO[Container(206).ListItem.Property(Fanart)]</value>
 	</variable>
 
-	<variable name="GlobalDialogIcon">
-		<value condition="!String.IsEmpty(Container(8000).ListItem.Art(poster))">$INFO[Container(8000).ListItem.Art(poster)]</value>
-		<value condition="!String.IsEmpty(Container(8000).ListItem.Art(actor))">$INFO[Container(8000).ListItem.Art(actor)]</value>
-		<value condition="!String.IsEmpty(Container(8000).ListItem.Art(discart))">$INFO[Container(8000).ListItem.Art(discart)]</value>
-		<value condition="!String.IsEmpty(Container(8000).ListItem.Art(Fanart))">$INFO[Container(8000).ListItem.Art(fanart)]</value>
-		<value condition="![String.IsEmpty(Container(8000).ListItem.Icon) | String.StartsWith(Container(8000).ListItem.Icon, default)]">$INFO[Container(8000).ListItem.Icon]</value>
-		<value>DefaultThumb.png</value>
-	</variable>
 
 	<variable name="GlobalFanart">
 		<value condition="Window.IsActive(pictures) + String.IsEmpty(ListItem.Art(fanart)) + [String.IsEqual(ListItem.FileExtension,png) | String.IsEqual(ListItem.FileExtension,jpg) | String.IsEqual(ListItem.FileExtension,jpeg) | String.IsEqual(ListItem.FileExtension,bmp) | String.IsEqual(ListItem.FileExtension,gif) | String.IsEqual(ListItem.FileExtension,ico) | String.IsEqual(ListItem.FileExtension,tif) | String.IsEqual(ListItem.FileExtension,tiff) | String.IsEqual(ListItem.FileExtension,tga) | String.IsEqual(ListItem.FileExtension,pcx) | String.IsEqual(ListItem.FileExtension,cbz) | String.IsEqual(ListItem.FileExtension,zip) | String.IsEqual(ListItem.FileExtension,cbr) | String.IsEqual(ListItem.FileExtension,rar) | String.IsEqual(ListItem.FileExtension,m3u)]">$INFO[listitem.filenameandpath]</value>
@@ -146,11 +131,16 @@
 		<value>resource://resource.images.studios.coloured/$INFO[ListItem.Studio].png</value>
 	</variable>
 
+	<variable name="WeatherFanartFolder">
+		<value condition="String.EndsWith(Skin.String(WeatherFanart.path),/)">$INFO[Skin.String(WeatherFanart.path)]</value>
+		<value>$INFO[Skin.String(WeatherFanart.path),,/]</value>
+	</variable>
 	<variable name="Weather_Fanart">
-		<value condition="!String.IsEmpty(Container(9000).ListItem.Property(background)) + !String.StartsWith(Container(9000).ListItem.Property(background),home\)">$INFO[Container(9000).ListItem.Property(background)]</value>
-		<value condition="!String.IsEmpty(Skin.String(WeatherFanart.name)) + !Skin.HasSetting(WeatherFanart.multi)">$INFO[Skin.String(WeatherFanart.path)]/$INFO[Window(Weather).Property(Current.FanartCode)]$INFO[Skin.String(WeatherFanart.ext)]</value>
-		<value condition="!String.IsEmpty(Skin.String(WeatherFanart.name)) + Skin.HasSetting(WeatherFanart.multi)">$INFO[Skin.String(WeatherFanart.path)]/$INFO[Window(Weather).Property(Current.FanartCode)]</value>
-		<value>resource://resource.images.weatherfanart.prairie/$INFO[Window(Weather).Property(Current.FanartCode)].jpg</value>
+		<!-- Skin Shortcuts uses weather to request condition artwork. -->
+		<value condition="!String.IsEmpty(Container(9000).ListItem.Property(background)) + !String.IsEqual(Container(9000).ListItem.Property(background),weather) + !String.StartsWith(Container(9000).ListItem.Property(background),home\)">$INFO[Container(9000).ListItem.Property(background)]</value>
+		<value condition="String.IsEmpty(Skin.String(WeatherFanart.name)) | String.IsEmpty(Skin.String(WeatherFanart.path))">resource://resource.images.weatherfanart.prairie/$INFO[Weather.Data(Current.FanartCode)].jpg</value>
+		<value condition="Skin.HasSetting(WeatherFanart.multi)">$VAR[WeatherFanartFolder]$INFO[Weather.Data(Current.FanartCode)]</value>
+		<value>$VAR[WeatherFanartFolder]$INFO[Weather.Data(Current.FanartCode)]$INFO[Skin.String(WeatherFanart.ext)]</value>
 	</variable>
 	<variable name="WeatherIconsPath">
 		<value condition="!String.IsEmpty(Skin.String(WeatherIcons.name))">$INFO[Skin.String(WeatherIcons.path)]</value>
@@ -162,151 +152,151 @@
 		<value>.png</value>
 	</variable>
 	<variable name="Weather_Icons_Current">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Current.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Current.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Day0">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Day0.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Day0.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Day1">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Day1.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Day1.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Day2">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Day2.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Day2.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Day3">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Day3.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Day3.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Day4">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Day4.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Day4.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Day5">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Day5.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Day5.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Day6">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Day6.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Day6.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour1">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.1.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.1.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour2">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.2.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.2.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour3">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.3.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.3.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour4">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.4.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.4.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour5">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.5.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.5.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour6">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.6.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.6.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour7">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.7.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.7.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour8">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.8.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.8.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour9">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.9.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.9.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour10">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.10.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.10.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour11">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.11.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.11.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour12">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.12.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.12.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour13">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.13.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.13.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour14">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.14.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.14.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour15">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.15.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.15.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour16">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.16.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.16.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour17">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.17.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.17.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour18">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.18.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.18.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour19">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.19.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.19.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour20">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.20.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.20.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour21">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.21.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.21.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour22">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.22.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.22.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour23">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.23.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.23.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour24">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.24.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.24.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour25">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.25.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.25.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour26">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.26.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.26.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour27">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.27.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.27.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour28">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.28.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.28.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour29">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.29.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.29.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour30">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.30.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.30.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour31">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.31.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.31.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour32">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.32.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.32.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour33">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.33.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.33.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour34">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.34.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.34.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour35">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.35.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.35.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Hour36">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Hourly.36.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Hourly.36.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_36Hr1">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(36Hour.1.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(36Hour.1.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_36Hr2">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(36Hour.2.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(36Hour.2.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_36Hr3">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(36Hour.3.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(36Hour.3.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Weekend1">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Weekend.1.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Weekend.1.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<variable name="Weather_Icons_Weekend2">
-		<value>$VAR[WeatherIconsPath]/$INFO[Window(Weather).Property(Weekend.2.FanartCode)]$VAR[WeatherIconsExt]</value>
+		<value>$VAR[WeatherIconsPath]/$INFO[Weather.Data(Weekend.2.FanartCode)]$VAR[WeatherIconsExt]</value>
 	</variable>
 	<constant name="WeatherHomeLeft">275</constant>
 	<constant name="WeatherHomeTop">555</constant>
@@ -331,17 +321,20 @@
 		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(303)">$LOCALIZE[31721]</value>
 		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(304)">$LOCALIZE[31722]</value>
 		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(401)">$LOCALIZE[31723]</value>
-		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(306)">$LOCALIZE[31724]</value>
+		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(310)">$LOCALIZE[31724]</value>
 		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(305)">$LOCALIZE[31725]</value>
 		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(309)">$LOCALIZE[31726]</value>
 		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(307)">$LOCALIZE[31727]</value>
 		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(405)">$LOCALIZE[31728]</value>
 		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(10)">$LOCALIZE[31729]</value>
 		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(301)">$LOCALIZE[31730]</value>
-		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(308)">$LOCALIZE[31731]</value>
+		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(306)">$ADDON[script.skinshortcuts 32173]</value>
+		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(311)">$ADDON[script.skinshortcuts 32137]</value>
+		<value condition="Window.IsActive(script-skinshortcuts.xml) + Control.HasFocus(312)">$ADDON[script.skinshortcuts 32138]</value>
 		<!-- Videos -->
-		<value condition="[Container.Content(Movies) + [!Skin.HasSetting(Show_PlotOutline) | String.IsEmpty(ListItem.PlotOutline)]] | Container.Content(TVShows) | Container.Content(Episodes) | Container.Content(MusicVideos) | String.Contains(Container.FolderPath,plugin)">$INFO[ListItem.Plot]</value>
-		<value condition="Container.Content(Movies) + Skin.HasSetting(Show_PlotOutline) + !String.IsEmpty(ListItem.PlotOutline)">$INFO[ListItem.PlotOutline]</value>
+		<value condition="[[Container.Content(Movies) | $EXP[VideoAssetFile]] + [!Skin.HasSetting(Show_PlotOutline) | String.IsEmpty(ListItem.PlotOutline)]] | Container.Content(TVShows) | Container.Content(Episodes) | Container.Content(MusicVideos) | String.Contains(Container.FolderPath,plugin)">$INFO[ListItem.Plot]</value>
+		<value condition="[Container.Content(Movies) | $EXP[VideoAssetFile]] + Skin.HasSetting(Show_PlotOutline) + !String.IsEmpty(ListItem.PlotOutline)">$INFO[ListItem.PlotOutline]</value>
+		<value condition="Container.Content(Seasons) + !String.IsEmpty(ListItem.Plot)">$INFO[ListItem.Plot]</value>
 		<value condition="Container.Content(Seasons)">$INFO[Container.ShowPlot]</value>
 		<!-- Music -->
 		<value condition="!String.IsEmpty(ListItem.Property(Artist_Description)) + String.IsEmpty(ListItem.Property(Album_Description))">$INFO[ListItem.Property(Artist_Description)]</value>
@@ -412,6 +405,11 @@
 		<value condition="String.IsEmpty(ListItem.HdrType)">$INFO[VideoPlayer.HdrType,flags/VideoHDR/,.png]</value>
 		<value>$INFO[ListItem.HdrType,flags/VideoHDR/,.png]</value>
 	</variable>
+	<expression name="MediaFlagHasHDRDetail">[String.IsEqual(ListItem.HdrType,dolbyvision) + !String.IsEmpty(ListItem.HdrDetail)] | [String.IsEmpty(ListItem.HdrType) + String.IsEqual(VideoPlayer.HdrType,dolbyvision) + !String.IsEmpty(VideoPlayer.HdrDetail)]</expression>
+	<variable name="MediaFlag_HDRDetail">
+		<value condition="String.IsEmpty(ListItem.HdrType)">$INFO[VideoPlayer.HdrDetail]</value>
+		<value>$INFO[ListItem.HdrDetail]</value>
+	</variable>
 	<variable name="MediaFlag_VideoAspect">
 		<value condition="String.IsEmpty(ListItem.VideoAspect)">$INFO[VideoPlayer.VideoAspect,flags/VideoAspect/,.png]</value>
 		<value>$INFO[ListItem.VideoAspect,flags/VideoAspect/,.png]</value>
@@ -471,24 +469,24 @@
 		<value condition="[!String.IsEmpty(ListItem.mpaa) + String.Contains(ListItem.mpaa,UK:18)] | [String.IsEmpty(ListItem.mpaa) + String.Contains(VideoPlayer.mpaa,UK:18)]">flags/MPAA/bbfc_18.png</value>
 		<value condition="[!String.IsEmpty(ListItem.mpaa) + String.Contains(ListItem.mpaa,UK:X)] | [String.IsEmpty(ListItem.mpaa) + String.Contains(VideoPlayer.mpaa,UK:X)]">flags/MPAA/bbfc_r18.png</value>
 		<!-- France -->
-		<value condition="[String.IsEmpty(ListItem.mpaa) + [String.Contains(VideoPlayer.mpaa,France:U) | String.Contains(VideoPlayer.mpaa,partir de 3 ans) | String.Contains(VideoPlayer.mpaa,partir de 6 ans)]] | [!String.IsEmpty(ListItem.mpaa) + [String.Contains(ListItem.mpaa,France:U) | String.Contains(ListItem.mpaa,partir de 3 ans) | String.Contains(ListItem.mpaa,partir de 6 ans)]]">flags/MPAA/csaU.png</value>
+		<value condition="[String.IsEmpty(ListItem.mpaa) + [String.Contains(VideoPlayer.mpaa,France:U) | String.Contains(VideoPlayer.mpaa,partir de 3 ans) | String.Contains(VideoPlayer.mpaa,partir de 6 ans)]] | [!String.IsEmpty(ListItem.mpaa) + [String.Contains(ListItem.mpaa,France:U) | String.Contains(ListItem.mpaa,partir de 3 ans) | String.Contains(ListItem.mpaa,partir de 6 ans)]]">flags/MPAA/csau.png</value>
 		<value condition="[String.IsEmpty(ListItem.mpaa) + [String.Contains(VideoPlayer.mpaa,France:-10) | String.Contains(VideoPlayer.mpaa,Interdit aux moins de 10 ans) | String.Contains(VideoPlayer.mpaa,des propos ou des images peuvent heurter)]] | [!String.IsEmpty(ListItem.mpaa) + [String.Contains(ListItem.mpaa,France:-10) | String.Contains(ListItem.mpaa,Interdit aux moins de 10 ans) | String.Contains(ListItem.mpaa,des propos ou des images peuvent heurter)]]">flags/MPAA/csa10.png</value>
 		<value condition="[String.IsEmpty(ListItem.mpaa) + [String.Contains(VideoPlayer.mpaa,France:-12) | String.Contains(VideoPlayer.mpaa,Interdit aux moins de 12 ans)]] | [!String.IsEmpty(ListItem.mpaa) + [String.Contains(ListItem.mpaa,France:-12) | String.Contains(ListItem.mpaa,Interdit aux moins de 12 ans)]]">flags/MPAA/csa12.png</value>
 		<value condition="[String.IsEmpty(ListItem.mpaa) + [String.Contains(VideoPlayer.mpaa,France:-16) | String.Contains(VideoPlayer.mpaa,Interdit aux moins de 16 ans)]] | [!String.IsEmpty(ListItem.mpaa) + [String.Contains(ListItem.mpaa,France:-16) | String.Contains(ListItem.mpaa,Interdit aux moins de 16 ans)]]">flags/MPAA/csa16.png</value>
 		<value condition="[String.IsEmpty(ListItem.mpaa) + [String.Contains(VideoPlayer.mpaa,France:-18) | String.Contains(VideoPlayer.mpaa,Interdit aux moins de 18 ans)]] | [!String.IsEmpty(ListItem.mpaa) + [String.Contains(ListItem.mpaa,France:-18) | String.Contains(ListItem.mpaa,Interdit aux moins de 18 ans)]]">flags/MPAA/csa18.png</value>
 		<!-- Korean -->
-		<value condition="[String.IsEmpty(ListItem.mpaa) + String.Contains(VideoPlayer.mpaa,전체)] | [!String.IsEmpty(ListItem.mpaa) + String.Contains(ListItem.mpaa,전체)]">flags/MPAA/KR_Certificate_All.png</value>
-		<value condition="[String.IsEmpty(ListItem.mpaa) + String.Contains(VideoPlayer.mpaa,12세)] | [!String.IsEmpty(ListItem.mpaa) + String.Contains(ListItem.mpaa,12세)]">flags/MPAA/KR_Certificate_12.png</value>
-		<value condition="[String.IsEmpty(ListItem.mpaa) + String.Contains(VideoPlayer.mpaa,15세)] | [!String.IsEmpty(ListItem.mpaa) + String.Contains(ListItem.mpaa,15세)]">flags/MPAA/KR_Certificate_15.png</value>
-		<value condition="[String.IsEmpty(ListItem.mpaa) + String.Contains(VideoPlayer.mpaa,불가)] | [!String.IsEmpty(ListItem.mpaa) + String.Contains(ListItem.mpaa,불가)]">flags/MPAA/KR_Certificate_18.png</value>
-		<value condition="[String.IsEmpty(ListItem.mpaa) + String.Contains(VideoPlayer.mpaa,제한)] | [!String.IsEmpty(ListItem.mpaa) + String.Contains(ListItem.mpaa,제한)]">flags/MPAA/KR_Certificate_R.png</value>
+		<value condition="[String.IsEmpty(ListItem.mpaa) + String.Contains(VideoPlayer.mpaa,전체)] | [!String.IsEmpty(ListItem.mpaa) + String.Contains(ListItem.mpaa,전체)]">flags/MPAA/kr_certificate_all.png</value>
+		<value condition="[String.IsEmpty(ListItem.mpaa) + String.Contains(VideoPlayer.mpaa,12세)] | [!String.IsEmpty(ListItem.mpaa) + String.Contains(ListItem.mpaa,12세)]">flags/MPAA/kr_certificate_12.png</value>
+		<value condition="[String.IsEmpty(ListItem.mpaa) + String.Contains(VideoPlayer.mpaa,15세)] | [!String.IsEmpty(ListItem.mpaa) + String.Contains(ListItem.mpaa,15세)]">flags/MPAA/kr_certificate_15.png</value>
+		<value condition="[String.IsEmpty(ListItem.mpaa) + String.Contains(VideoPlayer.mpaa,불가)] | [!String.IsEmpty(ListItem.mpaa) + String.Contains(ListItem.mpaa,불가)]">flags/MPAA/kr_certificate_18.png</value>
+		<value condition="[String.IsEmpty(ListItem.mpaa) + String.Contains(VideoPlayer.mpaa,제한)] | [!String.IsEmpty(ListItem.mpaa) + String.Contains(ListItem.mpaa,제한)]">flags/MPAA/kr_certificate_r.png</value>
 		<!-- Brazil -->
-		<value condition="[!String.IsEmpty(ListItem.mpaa) + [String.Contains(ListItem.mpaa,Brazil:Livre) | String.Contains(ListItem.mpaa,Livre)]] | [String.IsEmpty(ListItem.mpaa) + [String.Contains(VideoPlayer.mpaa,Brazil:Livre) | String.Contains(VideoPlayer.mpaa,Livre)]]">flags/MPAA/MPAA_Brazil_Livre.png</value>
-		<value condition="[!String.IsEmpty(ListItem.mpaa) + [String.Contains(ListItem.mpaa,Brazil:10) | String.Contains(ListItem.mpaa,10 anos)]] | [String.IsEmpty(ListItem.mpaa) + [String.Contains(VideoPlayer.mpaa,Brazil:10) | String.Contains(VideoPlayer.mpaa,10 anos)]]">flags/MPAA/MPAA_Brazil_10.png</value>
-		<value condition="[!String.IsEmpty(ListItem.mpaa) + [String.Contains(ListItem.mpaa,Brazil:12) | String.Contains(ListItem.mpaa,12 anos)]] | [String.IsEmpty(ListItem.mpaa) + [String.Contains(VideoPlayer.mpaa,Brazil:12) | String.Contains(VideoPlayer.mpaa,12 anos)]]">flags/MPAA/MPAA_Brazil_12.png</value>
-		<value condition="[!String.IsEmpty(ListItem.mpaa) + [String.Contains(ListItem.mpaa,Brazil:14) | String.Contains(ListItem.mpaa,14 anos)]] | [String.IsEmpty(ListItem.mpaa) + [String.Contains(VideoPlayer.mpaa,Brazil:14) | String.Contains(VideoPlayer.mpaa,14 anos)]]">flags/MPAA/MPAA_Brazil_14.png</value>
-		<value condition="[!String.IsEmpty(ListItem.mpaa) + [String.Contains(ListItem.mpaa,Brazil:16) | String.Contains(ListItem.mpaa,16 anos)]] | [String.IsEmpty(ListItem.mpaa) + [String.Contains(VideoPlayer.mpaa,Brazil:16) | String.Contains(VideoPlayer.mpaa,16 anos)]]">flags/MPAA/MPAA_Brazil_16.png</value>
-		<value condition="[!String.IsEmpty(ListItem.mpaa) + [String.Contains(ListItem.mpaa,Brazil:18) | String.Contains(ListItem.mpaa,18 anos)]] | [String.IsEmpty(ListItem.mpaa) + [String.Contains(VideoPlayer.mpaa,Brazil:18) | String.Contains(VideoPlayer.mpaa,18 anos)]]">flags/MPAA/MPAA_Brazil_18.png</value>
+		<value condition="[!String.IsEmpty(ListItem.mpaa) + [String.Contains(ListItem.mpaa,Brazil:Livre) | String.Contains(ListItem.mpaa,Livre)]] | [String.IsEmpty(ListItem.mpaa) + [String.Contains(VideoPlayer.mpaa,Brazil:Livre) | String.Contains(VideoPlayer.mpaa,Livre)]]">flags/MPAA/mpaa_brazil_livre.png</value>
+		<value condition="[!String.IsEmpty(ListItem.mpaa) + [String.Contains(ListItem.mpaa,Brazil:10) | String.Contains(ListItem.mpaa,10 anos)]] | [String.IsEmpty(ListItem.mpaa) + [String.Contains(VideoPlayer.mpaa,Brazil:10) | String.Contains(VideoPlayer.mpaa,10 anos)]]">flags/MPAA/mpaa_brazil_10.png</value>
+		<value condition="[!String.IsEmpty(ListItem.mpaa) + [String.Contains(ListItem.mpaa,Brazil:12) | String.Contains(ListItem.mpaa,12 anos)]] | [String.IsEmpty(ListItem.mpaa) + [String.Contains(VideoPlayer.mpaa,Brazil:12) | String.Contains(VideoPlayer.mpaa,12 anos)]]">flags/MPAA/mpaa_brazil_12.png</value>
+		<value condition="[!String.IsEmpty(ListItem.mpaa) + [String.Contains(ListItem.mpaa,Brazil:14) | String.Contains(ListItem.mpaa,14 anos)]] | [String.IsEmpty(ListItem.mpaa) + [String.Contains(VideoPlayer.mpaa,Brazil:14) | String.Contains(VideoPlayer.mpaa,14 anos)]]">flags/MPAA/mpaa_brazil_14.png</value>
+		<value condition="[!String.IsEmpty(ListItem.mpaa) + [String.Contains(ListItem.mpaa,Brazil:16) | String.Contains(ListItem.mpaa,16 anos)]] | [String.IsEmpty(ListItem.mpaa) + [String.Contains(VideoPlayer.mpaa,Brazil:16) | String.Contains(VideoPlayer.mpaa,16 anos)]]">flags/MPAA/mpaa_brazil_16.png</value>
+		<value condition="[!String.IsEmpty(ListItem.mpaa) + [String.Contains(ListItem.mpaa,Brazil:18) | String.Contains(ListItem.mpaa,18 anos)]] | [String.IsEmpty(ListItem.mpaa) + [String.Contains(VideoPlayer.mpaa,Brazil:18) | String.Contains(VideoPlayer.mpaa,18 anos)]]">flags/MPAA/mpaa_brazil_18.png</value>
 		<value>flags/MPAA/NoRating.png</value>
 	</variable>
 	<variable name="MediaFlag_Rating">
@@ -498,9 +496,6 @@
 	</variable>
 	<variable name="PosterThumb">
 		<value condition="!String.Contains(Container.FolderPath,plugin) + !String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
-		<value>$INFO[ListItem.Icon]</value>
-	</variable>
-	<variable name="SquarePosterThumb">
 		<value>$INFO[ListItem.Icon]</value>
 	</variable>
 	<variable name="LandscapeFanart">
@@ -517,17 +512,53 @@
 		<value>$INFO[Player.Art(tvshow.clearart)]</value>
 	</variable>
 	<variable name="VideoPlayerTitle">
+		<value condition="!String.IsEmpty(RetroPlayer.Title) + Window.IsActive(GameOSD)">$INFO[RetroPlayer.Title]</value>
+		<value condition="!String.IsEmpty(Player.Title) + Window.IsActive(GameOSD)">$INFO[Player.Title]</value>
+		<!-- The player supplies the edition of the playing movie. Core string 40400 is Standard Edition. -->
+		<value condition="VideoPlayer.Content(Movies) + !Window.IsActive(GameOSD) + !String.IsEmpty(VideoPlayer.Title) + !String.IsEmpty(VideoPlayer.VideoVersionName) + !String.IsEqual(VideoPlayer.VideoVersionName,$LOCALIZE[40400]) + !String.Contains(VideoPlayer.Title,VideoPlayer.VideoVersionName)">$INFO[VideoPlayer.Title]$INFO[VideoPlayer.VideoVersionName, (,)]$INFO[VideoPlayer.Year, (,)]</value>
 		<value condition="!String.IsEmpty(VideoPlayer.Year) + !VideoPlayer.Content(MusicVideos)">$INFO[VideoPlayer.Season,,x]$INFO[VideoPlayer.Episode,,. ]$INFO[VideoPlayer.TVShowTitle,, - ]$INFO[VideoPlayer.Title]$INFO[VideoPlayer.Year, (,)]</value>
 		<value condition="String.IsEmpty(VideoPlayer.Year) + !VideoPlayer.Content(MusicVideos) + !Window.IsActive(GameOSD)">$INFO[VideoPlayer.Season,,x]$INFO[VideoPlayer.Episode,,. ]$INFO[VideoPlayer.TVShowTitle,, - ]$INFO[VideoPlayer.Title]</value>
-		<value condition="!String.IsEmpty(Game.Title) + Window.IsActive(GameOSD)">$INFO[Game.Title]</value>
-		<value condition="!String.IsEmpty(Player.Title) + Window.IsActive(GameOSD)">$INFO[Player.Title]</value>
-	<value>$INFO[VideoPlayer.Title]</value>
+		<value>$INFO[VideoPlayer.Title]</value>
+	</variable>
+	<expression name="GameOSDHasDetails">ControlGroup(100).HasFocus | !String.IsEmpty(RetroPlayer.Platform) | !String.IsEmpty(RetroPlayer.GameClientName) | !String.IsEmpty(RetroPlayer.Genres) | !String.IsEmpty(RetroPlayer.Developer) | !String.IsEmpty(RetroPlayer.Publisher) | !String.IsEmpty(RetroPlayer.Overview)</expression>
+	<variable name="GameOSDDetails">
+		<!-- Show the focused GameOSD action before falling back to game information. -->
+		<value condition="Control.HasFocus(10)">$LOCALIZE[13007]</value>
+		<value condition="Control.HasFocus(15)">$LOCALIZE[35309]</value>
+		<value condition="Control.HasFocus(20)">$LOCALIZE[35222]</value>
+		<value condition="Control.HasFocus(25) + [Player.Paused | Player.Forwarding | Player.Rewinding]">$LOCALIZE[35277]</value>
+		<value condition="Control.HasFocus(25)">$LOCALIZE[36045]</value>
+		<value condition="Control.HasFocus(44)">$LOCALIZE[35249]</value>
+		<value condition="Control.HasFocus(45)">$LOCALIZE[35058]</value>
+		<value condition="Control.HasFocus(43)">$LOCALIZE[35172]</value>
+		<value condition="Control.HasFocus(46)">$LOCALIZE[35272]</value>
+		<value condition="Control.HasFocus(48)">$LOCALIZE[35287]</value>
+		<value condition="Control.HasFocus(49) + !RetroPlayer.HasCheats">$LOCALIZE[35320]  •  $LOCALIZE[35323]</value>
+		<value condition="Control.HasFocus(49)">$LOCALIZE[35320]</value>
+		<value condition="Control.HasFocus(50)">$LOCALIZE[35233]</value>
+		<value condition="Control.HasFocus(51)">$LOCALIZE[35227]</value>
+		<value condition="Control.HasFocus(53)">$LOCALIZE[35226]</value>
+		<value condition="Control.HasFocus(55)">$LOCALIZE[35225]</value>
+		<value condition="Control.HasFocus(60)">$LOCALIZE[13376]</value>
+		<value condition="!String.IsEmpty(RetroPlayer.Platform)">$INFO[RetroPlayer.Platform]$INFO[RetroPlayer.GameClientName, - ]$INFO[RetroPlayer.Genres, - ]</value>
+		<value condition="!String.IsEmpty(RetroPlayer.GameClientName)">$INFO[RetroPlayer.GameClientName]$INFO[RetroPlayer.Genres, - ]</value>
+		<value condition="!String.IsEmpty(RetroPlayer.Genres)">$INFO[RetroPlayer.Genres]</value>
+		<value condition="!String.IsEmpty(RetroPlayer.Developer)">$INFO[RetroPlayer.Developer]</value>
+		<value condition="!String.IsEmpty(RetroPlayer.Publisher)">$INFO[RetroPlayer.Publisher]</value>
+		<value>$INFO[RetroPlayer.Overview]</value>
 	</variable>
 	<variable name="VideoPlayerTitle2">
+		<value condition="Window.IsActive(GameOSD)">$VAR[GameOSDDetails]</value>
 		<value condition="!String.IsEmpty(VideoPlayer.Year) + [!String.IsEmpty(VideoPlayer.Artist) | !String.IsEmpty(VideoPlayer.Album)] + VideoPlayer.Content(MusicVideos)">$INFO[VideoPlayer.Artist]$INFO[VideoPlayer.Album, - ]$INFO[VideoPlayer.Year, (,)]</value>
 		<value condition="String.IsEmpty(VideoPlayer.Year) + [!String.IsEmpty(VideoPlayer.Artist) | !String.IsEmpty(VideoPlayer.Album)] + VideoPlayer.Content(MusicVideos)">$INFO[VideoPlayer.Artist]$INFO[VideoPlayer.Album, - ]</value>
 		<value condition="Integer.IsGreater(Player.ChapterCount,1) + !VideoPlayer.Content(LiveTV)">$INFO[Player.Chapter,$LOCALIZE[21396]: ]$INFO[Player.ChapterCount, / ]$INFO[Player.ChapterName,[COLOR=TitleText] - (,)[/COLOR]]</value>
 		<value>$INFO[VideoPlayer.Tagline]</value>
+	</variable>
+	<!-- A completed seek can retain its last step after the pending size clears. -->
+	<expression name="PendingSeekStep">Player.Seeking + String.IsEmpty(Player.SeekNumeric) + !String.IsEmpty(Player.SeekStepSize) + !String.IsEmpty(Player.SeekStepValue) + ![Player.Forwarding | Player.Rewinding]</expression>
+	<variable name="SeekStepLabel">
+		<value condition="Player.IsTempo">$INFO[Player.PlaySpeed,+,X] $INFO[Player.SeekStepValue]</value>
+		<value>$INFO[Player.SeekStepValue]</value>
 	</variable>
 	<variable name="SeekTimeLabel">
  		<value condition="!String.IsEmpty(Player.SeekNumeric)">[B]$INFO[Player.SeekNumeric(hh:mm:ss)][/B]</value>
@@ -558,12 +589,25 @@
 		<value>$INFO[Window(Home).Property(NextAired.Status)]</value>
     </variable>
 
+	<expression name="HasAudioTrackLanguage">!String.IsEmpty(VideoPlayer.AudioLanguageEx) + !String.IsEqual(VideoPlayer.AudioLanguageEx,$LOCALIZE[13205])</expression>
+	<variable name="AudioTrackDescription">
+		<value condition="!$EXP[HasAudioTrackLanguage] | String.Contains(VideoPlayer.AudioName,VideoPlayer.AudioLanguageEx)">$INFO[VideoPlayer.AudioName]</value>
+		<value>$INFO[VideoPlayer.AudioLanguageEx]$INFO[VideoPlayer.AudioName, – ]</value>
+	</variable>
+	<expression name="HasSubtitleTrackLanguage">!String.IsEmpty(VideoPlayer.SubtitleLanguageEx) + !String.IsEqual(VideoPlayer.SubtitleLanguageEx,$LOCALIZE[13205])</expression>
+	<variable name="SubtitleTrackDescription">
+		<value condition="!$EXP[HasSubtitleTrackLanguage] | String.Contains(VideoPlayer.SubtitleName,VideoPlayer.SubtitleLanguageEx)">$INFO[VideoPlayer.SubtitleName]</value>
+		<value>$INFO[VideoPlayer.SubtitleLanguageEx]$INFO[VideoPlayer.SubtitleName, – ]</value>
+	</variable>
 	<variable name="VideoHWDecoder">
 		<value condition="Player.Process(videohwdecoder)">HW</value>
 		<value>SW</value>
 	</variable>
 
 	<variable name="GlobalHeadingLeft">
+		<value condition="Window.IsActive(videos) + Container.Content(videoversions)">$INFO[System.CurrentWindow,, · ]$LOCALIZE[40210]$INFO[Container.Property(customtitle), · ]</value>
+		<value condition="Window.IsActive(videos) + Container.Content(videoextras)">$INFO[System.CurrentWindow,, · ]$LOCALIZE[40211]$INFO[Container.Property(customtitle), · ]</value>
+		<value condition="Window.IsActive(videos) + Container.Content(videoassets)">$INFO[System.CurrentWindow,, · ]$LOCALIZE[40209]$INFO[Container.Property(customtitle), · ]</value>
 		<value condition="[String.EndsWith(System.CurrentWindow, Videos) | String.EndsWith(System.CurrentWindow, Music) | String.EndsWith(System.CurrentWindow, Programs) | String.EndsWith(System.CurrentWindow, Pictures)] + String.IsEmpty(Container.FolderPath)">$INFO[System.CurrentWindow]</value>
 		<value condition="[String.EndsWith(Container.FolderPath, library://video/movies/) | String.EndsWith(Container.FolderPath, library://video/tvshows/) | String.EndsWith(Container.FolderPath, sources://video/) | String.EndsWith(Container.FolderPath, special://videoplaylists/) | String.EndsWith(Container.FolderPath, addons://sources/video) | String.EndsWith(Container.FolderPath, addons://sources/executable) | String.EndsWith(Container.FolderPath, addons://sources/image)]">$INFO[System.CurrentWindow]$INFO[Container.FolderName, · ]</value>
 		<value condition="String.StartsWith(Container.FolderPath, special://videoplaylists/) + !String.EndsWith(Container.FolderPath, special://videoplaylists/)">$INFO[System.CurrentWindow,, · ]$LOCALIZE[20011]$INFO[Container.FolderName, · ]</value>
@@ -604,7 +648,7 @@
 		<value condition="String.StartsWith(Container.FolderPath, videodb://tvshows/)">$INFO[System.CurrentWindow,, · ]$LOCALIZE[20343]</value>
 
 		<!-- Left side files titles -->
-		<value condition="[System.CurrentWindow(Videos) + Container.Content(files)]">$INFO[System.CurrentWindow],, · ]$LOCALIZE[744]$INFO[Container.FolderName, · ]</value>
+		<value condition="Window.IsActive(videos) + Container.Content(files)">$INFO[System.CurrentWindow,, · ]$LOCALIZE[744]$INFO[Container.FolderName, · ]</value>
 
 		<!-- Left side playlist titles -->
 		<value condition="[String.StartsWith(Container.FolderPath, special://profile/playlists/) + !String.EndsWith(Container.FolderPath, special://profile/playlists/)]">$INFO[System.CurrentWindow,, · ]$LOCALIZE[136]$INFO[Container.FolderName, · ]</value>
@@ -687,5 +731,14 @@
 		<value condition="Container.Content(favourites)">$LOCALIZE[1036]</value>
 		<value condition="String.IsEmpty(Container.FolderPath)">$INFO[System.CurrentWindow]</value>
 		<value>$INFO[Container.FolderName]</value>
+	</variable>
+	<variable name="PVRClient">
+		<value condition="Integer.IsGreater(PVR.ClientCount,1) + !String.IsEmpty(ListItem.PVRInstanceName)">$INFO[ListItem.PVRInstanceName]</value>
+		<value condition="Integer.IsGreater(PVR.ClientCount,1) + !String.IsEmpty(ListItem.PVRClientName)">$INFO[ListItem.PVRClientName]</value>
+	</variable>
+	<variable name="RadioProviderTitle">
+		<value condition="PVR.IsPlayingRadio + String.IsEmpty(MusicPlayer.Title)">$INFO[MusicPlayer.MediaProviders]</value>
+		<value condition="PVR.IsPlayingRadio">$INFO[MusicPlayer.Title]$INFO[MusicPlayer.MediaProviders,  •  ]</value>
+		<value>$INFO[MusicPlayer.Title]</value>
 	</variable>
 </includes>

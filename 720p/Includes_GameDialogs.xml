@@ -1,0 +1,1727 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<include name="GameDialogDefaults">
+		<defaultcontrol>3</defaultcontrol>
+		<include>Animation_OpenCloseFade</include>
+	</include>
+	<include name="GameDialogControllers">
+		<control type="group">
+			<visible>!Window.IsActive(GamePorts)</visible>
+			<width>1280</width>
+			<height>720</height>
+
+			<control type="image">
+				<posx>0</posx>
+				<posy>0</posy>
+				<width>1280</width>
+				<height>720</height>
+				<texture background="true">frames/Menu_Glass2c.png</texture>
+				<colordiffuse>BackgroundColor</colordiffuse>
+			</control>
+
+			<control type="group">
+				<width>1820</width>
+				<height>690</height>
+				<control type="label" id="2">
+					<description>Window Title</description>
+					<left>470</left>
+					<top>30</top>
+					<right>100</right>
+					<height>70</height>
+					<font>METF_TitleTextMedium</font>
+					<label>$LOCALIZE[35058]</label>
+					<aligny>center</aligny>
+					<textcolor>GlobalHeading</textcolor>
+					<shadowcolor>black</shadowcolor>
+				</control>
+			</control>
+
+			<!-- controller selection column -->
+			<control type="group">
+				<left>65</left>
+				<width>300</width>
+				<top>90</top>
+				<height>590</height>
+
+				<control type="label">
+					<description>Controller profiles grouplist heading</description>
+					<top>0</top>
+					<left>0</left>
+					<width>300</width>
+					<height>25</height>
+					<font>METF_TitleTextMedium</font>
+					<label>$LOCALIZE[35050]</label>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textcolor>GlobalHeading</textcolor>
+				</control>
+
+				<control type="grouplist" id="3">
+					<description>Controller profiles grouplist</description>
+					<top>30</top>
+					<left>0</left>
+					<width>300</width>
+					<height>520</height>
+					<onleft condition="Control.IsVisible(9001)">9001</onleft>
+					<onright>5</onright>
+					<onup>3</onup>
+					<ondown>3</ondown>
+				</control>
+
+				<control type="button" id="10">
+					<description>Default controller button</description>
+					<height>30</height>
+					<width>300</width>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>METF_ContextValue</font>
+					<textcolor>DialogDropdownColor</textcolor>
+					<shadowcolor>black</shadowcolor>
+					<texturefocus colordiffuse="FocusBar">ButtonFO2Wide.png</texturefocus>
+					<texturenofocus />
+				</control>
+			</control>
+
+			<!-- Game controller image -->
+			<control type="gamecontroller" id="31">
+				<left>400</left>
+				<top>140</top>
+				<width>480</width>
+				<height>480</height>
+			</control>
+
+			<control type="button" id="9001">
+				<left>479</left>
+				<top>622</top>
+				<include>GamePortButton</include>
+				<label>$LOCALIZE[35111]</label>
+				<visible>Player.HasGame + !String.IsEmpty(RetroPlayer.GameClient)</visible>
+				<onleft>5</onleft>
+				<onright>3</onright>
+				<onup>3</onup>
+				<ondown>5</ondown>
+				<onclick>ActivateWindow(GamePorts)</onclick>
+			</control>
+
+			<!-- button selection column -->
+			<control type="group">
+				<left>900</left>
+				<width>300</width>
+				<top>90</top>
+				<height>590</height>
+				<control type="label">
+					<description>Feature list heading</description>
+					<top>0</top>
+					<left>0</left>
+					<width>300</width>
+					<height>25</height>
+					<font>METF_TitleTextMedium</font>
+					<label>$LOCALIZE[35059]</label>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textcolor>GlobalHeading</textcolor>
+				</control>
+				<control type="grouplist" id="5">
+					<description>Features grouplist</description>
+					<top>30</top>
+					<left>0</left>
+					<width>300</width>
+					<height>520</height>
+					<onleft>3</onleft>
+					<onright>998</onright>
+					<onup>5</onup>
+					<ondown>5</ondown>
+					<pagecontrol>998</pagecontrol>
+				</control>
+				<control type="button" id="7">
+					<description>Default feature button</description>
+					<height>30</height>
+					<width>300</width>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>METF_ContextValue</font>
+					<textcolor>DialogDropdownColor</textcolor>
+					<shadowcolor>black</shadowcolor>
+					<texturefocus colordiffuse="FocusBar">ButtonFO2Wide.png</texturefocus>
+					<texturenofocus />
+				</control>
+				<control type="label" id="8">
+					<description>Feature group title</description>
+					<top>0</top>
+					<left>0</left>
+					<height>30</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>METF_TitleTextMedium</font>
+					<textcolor>grey</textcolor>
+					<shadowcolor>black</shadowcolor>
+				</control>
+			</control>
+
+			<control type="image" id="9">
+				<description>Feature separator image</description>
+				<height>1</height>
+				<texture colordiffuse="AAAAAAAA" border="1">FocusLine.png</texture>
+			</control>
+
+			<!-- Scroll Bar -->
+			<control type="scrollbar" id="998">
+				<include>Animation_OpenCloseFade</include>
+				<include>Animation_FadedByMenu</include>
+				<posx>365</posx>
+				<posy>128</posy>
+				<width>22</width>
+				<height>376</height>
+				<visible allowhiddenfocus="true">Control.HasFocus(998) | Container.Scrolling</visible>
+				<texturesliderbackground></texturesliderbackground>
+				<textureslidernib>ScrollbarVnibFO.png</textureslidernib>
+				<textureslidernibfocus>ScrollbarVnibFO.png</textureslidernibfocus>
+				<onleft>5</onleft>
+				<onright condition="Control.IsVisible(9001)">9001</onright>
+				<showonepage>true</showonepage>
+				<orientation>vertical</orientation>
+				<animation effect="fade" start="0" end="100" time="400" condition="Control.HasFocus(998) | Container.Scrolling">Conditional</animation>
+			</control>
+		</control>
+	</include>
+
+	<variable name="GamePlayerSymbolColor">
+		<value condition="Control.HasFocus(43)">Black</value>
+		<value>TextNF</value>
+	</variable>
+	<include name="GamePlayerSymbol">
+		<control type="group">
+			<left>$PARAM[left]</left>
+			<top>16</top>
+			<width>20</width>
+			<height>25</height>
+			<control type="image">
+				<left>3</left>
+				<width>14</width>
+				<height>14</height>
+				<texture colordiffuse="$VAR[GamePlayerSymbolColor]">Dot.png</texture>
+			</control>
+			<control type="image">
+				<top>12</top>
+				<width>20</width>
+				<height>13</height>
+				<texture colordiffuse="$VAR[GamePlayerSymbolColor]">Dot.png</texture>
+			</control>
+		</control>
+	</include>
+
+	<!-- Align the disabled-input slot and up to twelve active ports across every row. -->
+	<include name="GamePlayerSlots">
+		<left>380</left>
+		<top>4</top>
+		<width>702</width>
+		<height>56</height>
+		<orientation>horizontal</orientation>
+		<align>right</align>
+		<enable>false</enable>
+	</include>
+	<include name="GamePlayerController">
+		<left>1</left>
+		<top>2</top>
+		<width>52</width>
+		<height>52</height>
+		<aspectratio>keep</aspectratio>
+		<texture>$INFO[ListItem.Icon]</texture>
+		<controllerid>$INFO[ListItem.Property(game.controllerid)]</controllerid>
+		<controllerdiffuse>DialogTextFO</controllerdiffuse>
+	</include>
+	<include name="GamePlayerPort">
+		<control type="gamecontroller">
+			<include>GamePlayerController</include>
+			<controlleraddress>$INFO[ListItem.FilenameAndPath]</controlleraddress>
+		</control>
+	</include>
+	<include name="GamePlayerDevice">
+		<control type="gamecontroller">
+			<include>GamePlayerController</include>
+			<peripherallocation>$INFO[ListItem.FilenameAndPath]</peripherallocation>
+		</control>
+	</include>
+	<include name="GamePlayerRow">
+		<control type="label">
+			<left>14</left>
+			<width>352</width>
+			<height>64</height>
+			<font>METF_ContextValue</font>
+			<textcolor>$PARAM[titlecolor]</textcolor>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+		<control type="gamecontrollerlist">
+			<include>GamePlayerSlots</include>
+			<visible>!String.IsEmpty(ListItem.FilenameAndPath)</visible>
+			<itemlayout width="54" height="56">
+				<include>GamePlayerDevice</include>
+			</itemlayout>
+			<focusedlayout width="54" height="56">
+				<include>GamePlayerDevice</include>
+			</focusedlayout>
+		</control>
+	</include>
+	<include name="GameDialogAgents">
+		<control type="group">
+			<visible>!Window.IsActive(GamePorts) + !Window.IsActive(peripheralsettings)</visible>
+			<control type="image">
+				<width>1280</width>
+				<height>720</height>
+				<texture>frames/Menu_Glass2c.png</texture>
+				<colordiffuse>BackgroundColor</colordiffuse>
+			</control>
+			<control type="label" id="2">
+				<left>76</left>
+				<top>62</top>
+				<width>1128</width>
+				<height>46</height>
+				<font>METF_TitleTextMedium</font>
+				<textcolor>GlobalHeading</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+				<label>$LOCALIZE[35172]</label>
+			</control>
+			<control type="group">
+				<left>76</left>
+				<top>116</top>
+				<width>1096</width>
+				<height>64</height>
+				<control type="button" id="3">
+					<width>1096</width>
+					<height>64</height>
+					<font>METF_ContextValue</font>
+					<textcolor>GlobalHeading</textcolor>
+					<focusedcolor>DialogTextFO</focusedcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<textoffsetx>14</textoffsetx>
+					<textwidth>352</textwidth>
+					<texturefocus>ButtonFO.png</texturefocus>
+					<texturenofocus />
+					<label>$LOCALIZE[35110]</label>
+					<enable>Player.HasGame + !String.IsEmpty(RetroPlayer.GameClient)</enable>
+					<onup>18</onup>
+					<ondown>7</ondown>
+					<onclick>ActivateWindow(GamePorts)</onclick>
+				</control>
+				<control type="gamecontrollerlist" id="4">
+					<include>GamePlayerSlots</include>
+					<itemlayout width="54" height="56">
+						<include>GamePlayerPort</include>
+					</itemlayout>
+					<focusedlayout width="54" height="56">
+						<include>GamePlayerPort</include>
+					</focusedlayout>
+				</control>
+			</control>
+			<!-- Kodi populates the device list and opens peripheral settings on selection. -->
+			<control type="list" id="7">
+				<left>76</left>
+				<top>196</top>
+				<width>1096</width>
+				<height>384</height>
+				<orientation>vertical</orientation>
+				<scrolltime tween="sine">200</scrolltime>
+				<pagecontrol>61</pagecontrol>
+				<onup>3</onup>
+				<ondown>18</ondown>
+				<onleft>3</onleft>
+				<onright>61</onright>
+				<itemlayout width="1096" height="64">
+					<include content="GamePlayerRow">
+						<param name="titlecolor" value="TextNF" />
+						<param name="scroll" value="false" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="1096" height="64">
+					<control type="image">
+						<width>1096</width>
+						<height>64</height>
+						<texture>ButtonFO.png</texture>
+						<animation effect="fade" start="100" end="45" condition="!Control.HasFocus(7)">Conditional</animation>
+					</control>
+					<include content="GamePlayerRow">
+						<param name="titlecolor" value="DialogTextFO" />
+						<param name="scroll" value="true" />
+					</include>
+				</focusedlayout>
+			</control>
+			<control type="scrollbar" id="61">
+				<left>1180</left>
+				<top>196</top>
+				<width>24</width>
+				<height>384</height>
+				<orientation>vertical</orientation>
+				<texturesliderbackground />
+				<textureslidernib>ScrollbarVnibFO.png</textureslidernib>
+				<textureslidernibfocus>ScrollbarVnibFO.png</textureslidernibfocus>
+				<showonepage>false</showonepage>
+				<onleft>7</onleft>
+				<onright>18</onright>
+			</control>
+			<control type="button" id="18">
+				<left>479</left>
+				<top>600</top>
+				<include>GamePortButton</include>
+				<label>$LOCALIZE[15067]</label>
+				<onup>7</onup>
+				<ondown>3</ondown>
+			</control>
+		</control>
+	</include>
+
+	<include name="GamePortDefaults">
+		<!-- Kodi focuses the port list after populating it. Fall back to Close for an empty list. -->
+		<defaultcontrol always="true">18</defaultcontrol>
+		<include>Animation_OpenCloseFade</include>
+	</include>
+	<include name="GamePortButton">
+		<width>322</width>
+		<height>44</height>
+		<font>METF_ContextValue</font>
+		<textcolor>TextNF</textcolor>
+		<focusedcolor>DialogTextFO</focusedcolor>
+		<disabledcolor>TextDisabled</disabledcolor>
+		<align>center</align>
+		<aligny>center</aligny>
+		<texturefocus>ButtonFO.png</texturefocus>
+		<texturenofocus />
+	</include>
+	<include name="GamePortRow">
+		<control type="label">
+			<left>14</left>
+			<width>328</width>
+			<height>64</height>
+			<font>METF_ContextValue</font>
+			<textcolor>$PARAM[titlecolor]</textcolor>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+		<control type="label">
+			<left>358</left>
+			<width>312</width>
+			<height>64</height>
+			<font>METF_ContextValue</font>
+			<textcolor>SettingsDetail</textcolor>
+			<align>right</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Label2]</label>
+		</control>
+		<control type="gamecontroller">
+			<left>684</left>
+			<top>4</top>
+			<width>68</width>
+			<height>56</height>
+			<aspectratio>keep</aspectratio>
+			<texture>$INFO[ListItem.Icon]</texture>
+			<portaddress>$INFO[ListItem.FilenameAndPath]</portaddress>
+			<controllerdiffuse>DialogTextFO</controllerdiffuse>
+		</control>
+	</include>
+	<include name="GameDialogPorts">
+		<control type="group">
+			<control type="image">
+				<width>1280</width>
+				<height>720</height>
+				<texture>frames/Menu_Glass2c.png</texture>
+				<colordiffuse>BackgroundColor</colordiffuse>
+			</control>
+			<control type="label" id="2">
+				<left>76</left>
+				<top>62</top>
+				<width>1128</width>
+				<height>46</height>
+				<font>METF_TitleTextMedium</font>
+				<textcolor>GlobalHeading</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+			</control>
+			<control type="list" id="3">
+				<left>76</left>
+				<top>128</top>
+				<width>766</width>
+				<height>512</height>
+				<orientation>vertical</orientation>
+				<scrolltime tween="sine">200</scrolltime>
+				<pagecontrol>62</pagecontrol>
+				<onleft>18</onleft>
+				<onright>62</onright>
+				<onup>3</onup>
+				<ondown>3</ondown>
+				<itemlayout width="766" height="64">
+					<include content="GamePortRow">
+						<param name="titlecolor" value="TextNF" />
+						<param name="scroll" value="false" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="766" height="64">
+					<control type="image">
+						<width>766</width>
+						<height>64</height>
+						<texture>ButtonFO.png</texture>
+						<animation effect="fade" start="100" end="45" condition="!Control.HasFocus(3)">Conditional</animation>
+					</control>
+					<include content="GamePortRow">
+						<param name="titlecolor" value="DialogTextFO" />
+						<param name="scroll" value="true" />
+					</include>
+				</focusedlayout>
+			</control>
+			<control type="label">
+				<left>76</left>
+				<top>128</top>
+				<width>766</width>
+				<height>64</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<label>$LOCALIZE[35173]</label>
+				<visible>Integer.IsEqual(Container(3).NumItems,0)</visible>
+			</control>
+			<control type="scrollbar" id="62">
+				<left>846</left>
+				<top>128</top>
+				<width>24</width>
+				<height>512</height>
+				<orientation>vertical</orientation>
+				<texturesliderbackground />
+				<textureslidernib>ScrollbarVnibFO.png</textureslidernib>
+				<textureslidernibfocus>ScrollbarVnibFO.png</textureslidernibfocus>
+				<showonepage>false</showonepage>
+				<onleft>3</onleft>
+				<onright>18</onright>
+			</control>
+			<!-- Kodi handles Close and Reset. Reset saves the default port assignments immediately. -->
+			<control type="button" id="18">
+				<left>882</left>
+				<top>128</top>
+				<include>GamePortButton</include>
+				<label>$LOCALIZE[15067]</label>
+				<onleft>62</onleft>
+				<onright>3</onright>
+				<onup>19</onup>
+				<ondown>19</ondown>
+			</control>
+			<control type="button" id="19">
+				<left>882</left>
+				<top>180</top>
+				<include>GamePortButton</include>
+				<label>$LOCALIZE[13007]</label>
+				<enable>Integer.IsGreater(Container(3).NumItems,0)</enable>
+				<onleft>62</onleft>
+				<onright>3</onright>
+				<onup>18</onup>
+				<ondown>18</ondown>
+			</control>
+		</control>
+	</include>
+
+	<variable name="GameDiscHeading">
+		<!-- Keep the originating action visible when choosing a disc to select or remove. -->
+		<value condition="String.IsEqual(Window.Property(GameDiscManager.ShowDiscList),true)">$INFO[Container(3).ListItem.Label]</value>
+		<value>$LOCALIZE[35272]</value>
+	</variable>
+	<variable name="GameDiscSelection">
+		<value condition="RetroPlayer.EmptyTray">$LOCALIZE[35274]</value>
+		<value>$INFO[RetroPlayer.DiscLabel]</value>
+	</variable>
+
+	<include name="GameDiscFocus">
+		<control type="image">
+			<width>760</width>
+			<height>64</height>
+			<texture>ButtonFO.png</texture>
+			<animation effect="fade" start="100" end="50" condition="Control.HasFocus(108322)">Conditional</animation>
+		</control>
+	</include>
+	<include name="GameDiscMenuRow">
+		<control type="label">
+			<left>20</left>
+			<width>300</width>
+			<height>64</height>
+			<aligny>center</aligny>
+			<font>METF_DialogLarge</font>
+			<label>$INFO[ListItem.Label]</label>
+			<animation effect="fade" start="100" end="45" time="100" condition="String.IsEqual(ListItem.Property(EnableOnEject),true) + !RetroPlayer.DiscEjected">Conditional</animation>
+		</control>
+		<control type="label">
+			<left>340</left>
+			<width>400</width>
+			<height>64</height>
+			<align>right</align>
+			<aligny>center</aligny>
+			<font>METF_ContextValue</font>
+			<label>$INFO[ListItem.Label2]</label>
+		</control>
+	</include>
+	<include name="GameDiscListRow">
+		<control type="image">
+			<left>20</left>
+			<top>12</top>
+			<width>40</width>
+			<height>40</height>
+			<texture>CD.png</texture>
+			<visible>!String.IsEqual(ListItem.Property(GameDiscManager.IsNoDisc),true)</visible>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<width>660</width>
+			<height>64</height>
+			<aligny>center</aligny>
+			<font>METF_DialogLarge</font>
+			<selectedcolor>DialogTextFO</selectedcolor>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+	</include>
+
+	<include name="GameDialogDiscManager">
+		<control type="group">
+			<left>180</left>
+			<top>102</top>
+			<width>920</width>
+			<height>516</height>
+			<control type="image">
+				<width>920</width>
+				<height>516</height>
+				<texture>frames/Menu_Glass2c.png</texture>
+				<colordiffuse>BackgroundColor</colordiffuse>
+			</control>
+			<control type="label">
+				<left>80</left>
+				<top>60</top>
+				<width>760</width>
+				<height>48</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>METF_TitleTextMedium</font>
+				<textcolor>GlobalHeading</textcolor>
+				<shadowcolor>black</shadowcolor>
+				<label>$VAR[GameDiscHeading]</label>
+			</control>
+			<control type="group">
+				<left>80</left>
+				<top>124</top>
+				<visible>String.IsEqual(Window.Property(GameDiscManager.ShowMenu),true)</visible>
+				<control type="list" id="3">
+					<width>760</width>
+					<height>320</height>
+					<onup>3</onup>
+					<ondown>3</ondown>
+					<itemlayout width="760" height="64">
+						<include>GameDiscMenuRow</include>
+					</itemlayout>
+					<focusedlayout width="760" height="64">
+						<include>GameDiscFocus</include>
+						<include>GameDiscMenuRow</include>
+					</focusedlayout>
+					<!-- Kodi dispatches these five actions by position and updates both status labels. -->
+					<content>
+						<item id="108323">
+							<label>$LOCALIZE[35280]</label>
+							<label2>$LOCALIZE[35274]</label2>
+							<property name="EnableOnEject">true</property>
+						</item>
+						<item id="108324">
+							<label>$LOCALIZE[35275]</label>
+						</item>
+						<item id="108325">
+							<label>$LOCALIZE[15019]</label>
+							<property name="EnableOnEject">true</property>
+						</item>
+						<item id="108326">
+							<label>$LOCALIZE[15015]</label>
+							<property name="EnableOnEject">true</property>
+						</item>
+						<item id="108327">
+							<label>$LOCALIZE[35277]</label>
+						</item>
+					</content>
+				</control>
+			</control>
+			<control type="group">
+				<left>80</left>
+				<top>124</top>
+				<visible>String.IsEqual(Window.Property(GameDiscManager.ShowDiscList),true)</visible>
+				<control type="list" id="108321">
+					<width>760</width>
+					<height>256</height>
+					<onup>108321</onup>
+					<ondown>108321</ondown>
+					<onright>108322</onright>
+					<pagecontrol>108322</pagecontrol>
+					<itemlayout width="760" height="64">
+						<include>GameDiscListRow</include>
+					</itemlayout>
+					<focusedlayout width="760" height="64">
+						<include>GameDiscFocus</include>
+						<include>GameDiscListRow</include>
+					</focusedlayout>
+				</control>
+				<control type="scrollbar" id="108322">
+					<left>770</left>
+					<width>18</width>
+					<height>256</height>
+					<orientation>vertical</orientation>
+					<texturesliderbackground />
+					<textureslidernib>ScrollbarVnibFO.png</textureslidernib>
+					<textureslidernibfocus>ScrollbarVnibFO.png</textureslidernibfocus>
+					<showonepage>false</showonepage>
+					<onleft>108321</onleft>
+				</control>
+				<control type="label">
+					<left>20</left>
+					<top>268</top>
+					<width>720</width>
+					<height>52</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>METF_ContextValue</font>
+					<label>[COLOR GlobalHeading]$LOCALIZE[35273]:[/COLOR] $VAR[GameDiscSelection]</label>
+					<scroll>true</scroll>
+				</control>
+			</control>
+		</control>
+	</include>
+
+	<include name="GameIndicatorBackground">
+		<control type="image">
+			<width>340</width>
+			<height>100%</height>
+			<texture border="14">dialogs/DialogBG_Icon2.png</texture>
+			<colordiffuse>DialogBackgroundColor</colordiffuse>
+		</control>
+	</include>
+	<include name="GameIndicatorHeading">
+		<include>GameIndicatorBackground</include>
+		<control type="image">
+			<left>10</left>
+			<centertop>50%</centertop>
+			<width>40</width>
+			<height>40</height>
+			<aspectratio>keep</aspectratio>
+			<texture background="true">$INFO[$PARAM[badge]]</texture>
+			<visible>!String.IsEmpty($PARAM[badge])</visible>
+		</control>
+		<control type="label">
+			<left>60</left>
+			<top>4</top>
+			<width>266</width>
+			<height>$PARAM[height]</height>
+			<font>METF_DialogSmallBold</font>
+			<textcolor>DialogTextFO</textcolor>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label>$INFO[$PARAM[title]]</label>
+		</control>
+	</include>
+	<include name="GameChallengeIndicator">
+		<control type="group">
+			<width>340</width>
+			<height>56</height>
+			<visible>!String.IsEmpty(RetroPlayer.AchievementsChallengeTitle($PARAM[slot]))</visible>
+			<include content="GameIndicatorHeading">
+				<param name="badge" value="RetroPlayer.AchievementsChallengeBadge($PARAM[slot])" />
+				<param name="title" value="RetroPlayer.AchievementsChallengeTitle($PARAM[slot])" />
+				<param name="height" value="48" />
+			</include>
+		</control>
+	</include>
+	<include name="GameDialogIndicators">
+		<control type="grouplist">
+			<right>24</right>
+			<top>24</top>
+			<width>340</width>
+			<height>294</height>
+			<orientation>vertical</orientation>
+			<itemgap>4</itemgap>
+			<enable>false</enable>
+			<visible>!System.HasVisibleModalDialog</visible>
+			<include content="GameChallengeIndicator">
+				<param name="slot" value="1" />
+			</include>
+			<include content="GameChallengeIndicator">
+				<param name="slot" value="2" />
+			</include>
+			<include content="GameChallengeIndicator">
+				<param name="slot" value="3" />
+			</include>
+			<control type="group">
+				<width>340</width>
+				<height>68</height>
+				<visible>!String.IsEmpty(RetroPlayer.AchievementsIndicatorTitle)</visible>
+				<include content="GameIndicatorHeading">
+					<param name="badge" value="RetroPlayer.AchievementsIndicatorBadge" />
+					<param name="title" value="RetroPlayer.AchievementsIndicatorTitle" />
+					<param name="height" value="30" />
+				</include>
+				<control type="label">
+					<left>60</left>
+					<top>34</top>
+					<width>186</width>
+					<height>30</height>
+					<font>METF_DialogSmall</font>
+					<textcolor>TextNF</textcolor>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$INFO[RetroPlayer.AchievementsIndicatorProgress]</label>
+				</control>
+				<!-- Piers supplies the percentage as a label. Some measured values already include it. -->
+				<control type="label">
+					<left>250</left>
+					<top>34</top>
+					<width>76</width>
+					<height>30</height>
+					<font>METF_DialogSmallBold</font>
+					<textcolor>TextNF</textcolor>
+					<align>right</align>
+					<aligny>center</aligny>
+					<label>$INFO[RetroPlayer.AchievementsIndicatorPercent,,%]</label>
+					<visible>!String.Contains(RetroPlayer.AchievementsIndicatorProgress,%)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<width>340</width>
+				<height>42</height>
+				<visible>!String.IsEmpty(RetroPlayer.LeaderboardTracker)</visible>
+				<include>GameIndicatorBackground</include>
+				<control type="label">
+					<left>14</left>
+					<width>312</width>
+					<height>42</height>
+					<font>METF_DialogSmallBold</font>
+					<textcolor>TextNF</textcolor>
+					<align>right</align>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$INFO[RetroPlayer.LeaderboardTracker]</label>
+				</control>
+			</control>
+		</control>
+	</include>
+
+	<variable name="GameAchievementStarColor">
+		<value condition="Control.HasFocus(48)">Black</value>
+		<value>TextNF</value>
+	</variable>
+	<variable name="GameAchievementHeading">
+		<value condition="RetroPlayer.AchievementsLoggedIn + Player.HasGame + !String.IsEmpty(Window.Property(Header))">$INFO[Window.Property(Header)]</value>
+		<value>$LOCALIZE[35287]</value>
+	</variable>
+	<variable name="GameAchievementStatus">
+		<value condition="!String.IsEmpty(Window.Property(Achievements.HasSets))">$INFO[Window.Property(Achievements.Beaten)]</value>
+		<value>$INFO[RetroPlayer.AchievementsProgress]$INFO[Window.Property(Achievements.Beaten),   •   ,]</value>
+	</variable>
+	<variable name="GameAchievementAttempt">
+		<value condition="!String.IsEmpty(ListItem.Property(achievement.attempting))">$LOCALIZE[35718]</value>
+	</variable>
+	<variable name="GameAchievementMissable">
+		<value condition="!String.IsEmpty(ListItem.Property(achievement.missable))">$LOCALIZE[35710]</value>
+	</variable>
+	<variable name="GameAchievementHelp">
+		<value condition="Control.HasFocus(108340)">$LOCALIZE[35302]</value>
+		<value condition="Control.HasFocus(108331)">$LOCALIZE[35304][CR][CR]$LOCALIZE[35719]</value>
+		<value condition="Control.HasFocus(108332)">$LOCALIZE[35366]</value>
+	</variable>
+
+	<include name="GameAchievementRow">
+		<control type="image">
+			<left>12</left>
+			<top>13</top>
+			<width>72</width>
+			<height>72</height>
+			<aspectratio>keep</aspectratio>
+			<texture background="true">$INFO[ListItem.Icon]</texture>
+			<animation effect="fade" start="100" end="55" time="0" condition="String.IsEmpty(ListItem.Property(achievement.earned))">Conditional</animation>
+		</control>
+		<control type="label">
+			<left>98</left>
+			<top>2</top>
+			<width>584</width>
+			<height>32</height>
+			<font>METF_DialogSmallBold</font>
+			<textcolor>$PARAM[titlecolor]</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+		<control type="label">
+			<left>98</left>
+			<top>34</top>
+			<width>652</width>
+			<height>30</height>
+			<font>METF_DialogSmall</font>
+			<textcolor>TextNF</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Label2]</label>
+		</control>
+		<control type="label">
+			<left>98</left>
+			<top>64</top>
+			<width>344</width>
+			<height>30</height>
+			<font>METF_DialogSmall</font>
+			<textcolor>SettingsTitle</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$VAR[GameAchievementAttempt,,   •   ]$INFO[ListItem.Property(achievement.points)]$INFO[ListItem.Property(achievement.raritycategory),   •   ,]$VAR[GameAchievementMissable,   •   ,]</label>
+		</control>
+		<control type="label">
+			<left>450</left>
+			<top>64</top>
+			<width>300</width>
+			<height>30</height>
+			<font>METF_DialogSmall</font>
+			<textcolor>SettingsDetail</textcolor>
+			<align>right</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Property(achievement.unlockeddate)]</label>
+			<visible>String.IsEmpty(ListItem.Property(achievement.measured))</visible>
+		</control>
+		<control type="label">
+			<left>450</left>
+			<top>64</top>
+			<width>134</width>
+			<height>30</height>
+			<font>METF_DialogSmall</font>
+			<textcolor>TextNF</textcolor>
+			<align>right</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Property(achievement.measuredprogress)]</label>
+			<visible>!String.IsEmpty(ListItem.Property(achievement.measured))</visible>
+		</control>
+		<control type="image">
+			<left>596</left>
+			<top>73</top>
+			<width>154</width>
+			<height>12</height>
+			<texture>osd/osd_progress_back.png</texture>
+			<visible>!String.IsEmpty(ListItem.Property(achievement.measuredzero))</visible>
+		</control>
+		<control type="progress">
+			<left>596</left>
+			<top>73</top>
+			<width>154</width>
+			<height>12</height>
+			<info>ListItem.Property(achievement.measuredpercent)</info>
+			<visible>!String.IsEmpty(ListItem.Property(achievement.measured)) + String.IsEmpty(ListItem.Property(achievement.measuredzero))</visible>
+		</control>
+		<control type="image">
+			<left>688</left>
+			<top>6</top>
+			<width>24</width>
+			<height>24</height>
+			<texture colordiffuse="DialogTextFO">Arrow2Up.png</texture>
+			<aspectratio>keep</aspectratio>
+			<visible>!String.IsEmpty(ListItem.Property(achievement.progression))</visible>
+		</control>
+		<control type="image">
+			<left>688</left>
+			<top>6</top>
+			<width>24</width>
+			<height>24</height>
+			<texture colordiffuse="DialogTextFO">Star.png</texture>
+			<visible>!String.IsEmpty(ListItem.Property(achievement.win))</visible>
+		</control>
+		<control type="image">
+			<left>724</left>
+			<top>5</top>
+			<width>26</width>
+			<height>26</height>
+			<texture>OverlayWatched.png</texture>
+			<visible>!String.IsEmpty(ListItem.Property(achievement.earned))</visible>
+		</control>
+	</include>
+
+	<include name="GameAchievementOption">
+		<width>322</width>
+		<height>46</height>
+		<font>METF_ContextValue</font>
+		<textcolor>TextNF</textcolor>
+		<focusedcolor>DialogTextFO</focusedcolor>
+		<align>left</align>
+		<aligny>center</aligny>
+		<textoffsetx>12</textoffsetx>
+		<texturefocus>ButtonFO.png</texturefocus>
+		<texturenofocus />
+	</include>
+	<include name="GameAchievementToggle">
+		<include>GameAchievementOption</include>
+		<textwidth>278</textwidth>
+		<radiowidth>34</radiowidth>
+		<radioheight>34</radioheight>
+	</include>
+	<include name="GameAchievementOptions">
+		<control type="label">
+			<left>882</left>
+			<top>116</top>
+			<width>322</width>
+			<height>40</height>
+			<font>METF_Heading</font>
+			<textcolor>SettingsHeading</textcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label>$LOCALIZE[5]</label>
+		</control>
+		<!-- Kodi handles clicks, confirmation and the availability of Hardcore mode. -->
+		<control type="grouplist" id="108334">
+			<left>882</left>
+			<top>160</top>
+			<width>322</width>
+			<height>296</height>
+			<orientation>vertical</orientation>
+			<itemgap>4</itemgap>
+			<onup>108334</onup>
+			<ondown>108334</ondown>
+			<onleft>3</onleft>
+			<onright>3</onright>
+			<control type="button" id="108345">
+				<include>GameAchievementOption</include>
+				<label>$LOCALIZE[35711]  •  $INFO[Window.Property(Achievements.SetTitle)]</label>
+				<visible>!String.IsEmpty(Window.Property(Achievements.HasSets))</visible>
+			</control>
+			<control type="radiobutton" id="108346">
+				<include>GameAchievementToggle</include>
+				<label>$LOCALIZE[305]</label>
+				<selected>!String.IsEmpty(Window.Property(Achievements.SetEnabled))</selected>
+				<visible>!String.IsEmpty(Window.Property(Achievements.SetToggleable))</visible>
+			</control>
+			<control type="button" id="108333">
+				<include>GameAchievementOption</include>
+				<label>$LOCALIZE[35331]</label>
+				<onclick>ActivateWindow(GameLeaderboards)</onclick>
+			</control>
+			<control type="radiobutton" id="108340">
+				<include>GameAchievementToggle</include>
+				<label>$LOCALIZE[35700]</label>
+				<selected>RetroPlayer.AchievementsHardcore</selected>
+			</control>
+			<control type="radiobutton" id="108331">
+				<include>GameAchievementToggle</include>
+				<label>$LOCALIZE[35303]</label>
+				<selected>System.GetBool(gamesachievements.encore)</selected>
+			</control>
+			<control type="radiobutton" id="108332">
+				<include>GameAchievementToggle</include>
+				<label>$LOCALIZE[35365]</label>
+				<selected>System.GetBool(gamesachievements.challengeindicator)</selected>
+			</control>
+		</control>
+		<control type="textbox">
+			<left>894</left>
+			<top>466</top>
+			<width>298</width>
+			<height>178</height>
+			<font>METF_DialogSmall</font>
+			<textcolor>SettingsDetail</textcolor>
+			<label>$VAR[GameAchievementHelp]</label>
+			<autoscroll time="2500" delay="4000" repeat="5000">true</autoscroll>
+		</control>
+	</include>
+
+	<include name="GameAchievementList">
+		<control type="list" id="3">
+			<left>76</left>
+			<top>116</top>
+			<width>766</width>
+			<height>490</height>
+			<viewtype label="535">list</viewtype>
+			<orientation>vertical</orientation>
+			<scrolltime tween="sine">200</scrolltime>
+			<pagecontrol>108335</pagecontrol>
+			<onleft>108334</onleft>
+			<onright>108334</onright>
+			<onup>3</onup>
+			<ondown>3</ondown>
+			<animation effect="fade" start="100" end="55" time="0" condition="String.IsEmpty(Window.Property(Achievements.SetEnabled))">Conditional</animation>
+			<itemlayout width="766" height="98">
+				<include content="GameAchievementRow">
+					<param name="titlecolor" value="TextNF" />
+					<param name="scroll" value="false" />
+				</include>
+			</itemlayout>
+			<focusedlayout width="766" height="98">
+				<control type="image">
+					<width>766</width>
+					<height>98</height>
+					<texture>ButtonFO.png</texture>
+					<animation effect="fade" start="100" end="45" condition="!Control.HasFocus(3)">Conditional</animation>
+				</control>
+				<include content="GameAchievementRow">
+					<param name="titlecolor" value="DialogTextFO" />
+					<param name="scroll" value="true" />
+				</include>
+			</focusedlayout>
+		</control>
+		<control type="scrollbar" id="108335">
+			<left>846</left>
+			<top>116</top>
+			<width>24</width>
+			<height>490</height>
+			<orientation>vertical</orientation>
+			<texturesliderbackground />
+			<textureslidernib>ScrollbarVnibFO.png</textureslidernib>
+			<textureslidernibfocus>ScrollbarVnibFO.png</textureslidernibfocus>
+			<showonepage>false</showonepage>
+			<onleft>3</onleft>
+			<onright>108334</onright>
+		</control>
+		<control type="label">
+			<left>76</left>
+			<top>612</top>
+			<width>580</width>
+			<height>36</height>
+			<font>METF_ContextValue</font>
+			<textcolor>SettingsDetail</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label>$VAR[GameAchievementStatus]</label>
+		</control>
+		<control type="label">
+			<left>668</left>
+			<top>612</top>
+			<width>174</width>
+			<height>36</height>
+			<font>METF_ContextValue</font>
+			<textcolor>SettingsDetail</textcolor>
+			<align>right</align>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label>$INFO[Container(3).CurrentPage] / $INFO[Container(3).NumPages]</label>
+			<visible>Integer.IsGreater(Container(3).NumPages,1)</visible>
+		</control>
+	</include>
+
+	<include name="GameDialogAchievements">
+		<control type="group">
+			<visible>!Window.IsActive(GameLeaderboards)</visible>
+			<control type="image">
+				<width>1280</width>
+				<height>720</height>
+				<texture>frames/Menu_Glass2c.png</texture>
+				<colordiffuse>BackgroundColor</colordiffuse>
+			</control>
+			<control type="label">
+				<left>76</left>
+				<top>62</top>
+				<width>1128</width>
+				<height>46</height>
+				<font>METF_TitleTextMedium</font>
+				<textcolor>GlobalHeading</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+				<label>$VAR[GameAchievementHeading]</label>
+			</control>
+			<control type="group">
+				<visible>!RetroPlayer.AchievementsLoggedIn</visible>
+				<control type="label">
+					<left>76</left>
+					<top>112</top>
+					<width>1128</width>
+					<height>44</height>
+					<font>METF_ContextValue</font>
+					<textcolor>TextNF</textcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$LOCALIZE[35367]</label>
+				</control>
+				<control type="image">
+					<left>448</left>
+					<top>164</top>
+					<width>384</width>
+					<height>384</height>
+					<aspectratio>keep</aspectratio>
+					<texture>special://xbmc/media/qr/games/retroachievements.png</texture>
+				</control>
+				<control type="label">
+					<left>76</left>
+					<top>558</top>
+					<width>1128</width>
+					<height>40</height>
+					<font>METF_ContextValue</font>
+					<textcolor>SettingsTitle</textcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$LOCALIZE[35285]</label>
+				</control>
+			</control>
+			<control type="label">
+				<left>76</left>
+				<top>600</top>
+				<width>1128</width>
+				<height>42</height>
+				<font>METF_ContextValue</font>
+				<textcolor>SettingsDetail</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+				<label>$LOCALIZE[35368]</label>
+				<visible>!RetroPlayer.AchievementsLoggedIn | !Player.HasGame</visible>
+			</control>
+			<control type="label">
+				<left>76</left>
+				<top>336</top>
+				<width>1128</width>
+				<height>48</height>
+				<font>METF_ContextValue</font>
+				<textcolor>TextNF</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+				<label>$LOCALIZE[19055]</label>
+				<visible>RetroPlayer.AchievementsLoggedIn + !Player.HasGame</visible>
+			</control>
+			<control type="group">
+				<visible>RetroPlayer.AchievementsLoggedIn + Player.HasGame</visible>
+				<include>GameAchievementList</include>
+				<include>GameAchievementOptions</include>
+			</control>
+		</control>
+	</include>
+
+	<include name="GameLeaderboardFrame">
+		<control type="image">
+			<width>1280</width>
+			<height>720</height>
+			<texture>frames/Menu_Glass2c.png</texture>
+			<colordiffuse>BackgroundColor</colordiffuse>
+		</control>
+		<control type="label">
+			<left>76</left>
+			<top>62</top>
+			<width>1128</width>
+			<height>46</height>
+			<font>METF_TitleTextMedium</font>
+			<textcolor>GlobalHeading</textcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label>$PARAM[heading]</label>
+		</control>
+		<control type="label">
+			<left>76</left>
+			<top>108</top>
+			<width>1128</width>
+			<height>40</height>
+			<font>METF_ContextValue</font>
+			<textcolor>SettingsDetail</textcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label>$PARAM[subtitle]</label>
+		</control>
+		<control type="label">
+			<left>76</left>
+			<top>330</top>
+			<width>1128</width>
+			<height>60</height>
+			<font>METF_ContextValue</font>
+			<textcolor>TextNF</textcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label>$INFO[Window.Property(Leaderboards.Status)]</label>
+			<visible>!String.IsEmpty(Window.Property(Leaderboards.Status))</visible>
+		</control>
+		<control type="label">
+			<left>1030</left>
+			<top>610</top>
+			<width>174</width>
+			<height>40</height>
+			<font>METF_ContextValue</font>
+			<textcolor>SettingsDetail</textcolor>
+			<align>right</align>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label>$INFO[Container(3).CurrentPage] / $INFO[Container(3).NumPages]</label>
+			<visible>String.IsEmpty(Window.Property(Leaderboards.Status)) + Integer.IsGreater(Container(3).NumPages,1)</visible>
+		</control>
+	</include>
+
+	<!-- Kodi binds and focuses list 3 when the requested page is ready. -->
+	<include name="GameLeaderboardList">
+		<control type="list" id="3">
+			<left>76</left>
+			<top>$PARAM[top]</top>
+			<width>1092</width>
+			<height>$PARAM[height]</height>
+			<visible>String.IsEmpty(Window.Property(Leaderboards.Status))</visible>
+			<viewtype label="535">list</viewtype>
+			<orientation>vertical</orientation>
+			<scrolltime tween="sine">200</scrolltime>
+			<pagecontrol>62</pagecontrol>
+			<onup>3</onup>
+			<ondown>3</ondown>
+			<onleft>3</onleft>
+			<onright>62</onright>
+			<itemlayout width="1092" height="$PARAM[rowheight]">
+				<include content="$PARAM[row]">
+					<param name="scroll" value="false" />
+					<param name="titlecolor" value="TextNF" />
+				</include>
+			</itemlayout>
+			<focusedlayout width="1092" height="$PARAM[rowheight]">
+				<control type="image">
+					<width>1092</width>
+					<height>$PARAM[rowheight]</height>
+					<texture>ButtonFO.png</texture>
+					<animation effect="fade" start="100" end="45" condition="!Control.HasFocus(3)">Conditional</animation>
+				</control>
+				<include content="$PARAM[row]">
+					<param name="scroll" value="true" />
+					<param name="titlecolor" value="DialogTextFO" />
+				</include>
+			</focusedlayout>
+		</control>
+		<control type="scrollbar" id="62">
+			<left>1180</left>
+			<top>$PARAM[top]</top>
+			<width>24</width>
+			<height>$PARAM[height]</height>
+			<visible>String.IsEmpty(Window.Property(Leaderboards.Status))</visible>
+			<orientation>vertical</orientation>
+			<texturesliderbackground />
+			<textureslidernib>ScrollbarVnibFO.png</textureslidernib>
+			<textureslidernibfocus>ScrollbarVnibFO.png</textureslidernibfocus>
+			<showonepage>false</showonepage>
+			<onleft>3</onleft>
+			<onright>3</onright>
+		</control>
+	</include>
+
+	<include name="GameLeaderboardRow">
+		<control type="label">
+			<left>14</left>
+			<top>0</top>
+			<width>732</width>
+			<height>30</height>
+			<font>METF_DialogSmallBold</font>
+			<textcolor>$PARAM[titlecolor]</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+		<control type="label">
+			<left>758</left>
+			<top>0</top>
+			<width>320</width>
+			<height>30</height>
+			<font>METF_DialogSmall</font>
+			<textcolor>SettingsDetail</textcolor>
+			<align>right</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Property(Format)]</label>
+		</control>
+		<control type="label">
+			<left>14</left>
+			<top>30</top>
+			<width>1064</width>
+			<height>30</height>
+			<font>METF_DialogSmall</font>
+			<textcolor>TextNF</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Label2]</label>
+		</control>
+		<control type="label">
+			<left>14</left>
+			<top>60</top>
+			<width>404</width>
+			<height>30</height>
+			<font>METF_DialogSmall</font>
+			<textcolor>SettingsTitle</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$LOCALIZE[35377] $INFO[ListItem.Property(PlayerStanding)]$INFO[ListItem.Property(PlayerScore),   •   ,]</label>
+			<visible>!String.IsEmpty(ListItem.Property(PlayerStanding))</visible>
+		</control>
+		<control type="label">
+			<left>430</left>
+			<top>60</top>
+			<width>232</width>
+			<height>30</height>
+			<font>METF_DialogSmall</font>
+			<textcolor>SettingsDetail</textcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Property(TotalEntries)]</label>
+		</control>
+		<control type="label">
+			<left>674</left>
+			<top>60</top>
+			<width>404</width>
+			<height>30</height>
+			<font>METF_DialogSmall</font>
+			<textcolor>TextNF</textcolor>
+			<align>right</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Property(TopUsername),#1  ,]$INFO[ListItem.Property(TopScore),   •   ,]</label>
+			<visible>!String.IsEmpty(ListItem.Property(TopUsername))</visible>
+		</control>
+	</include>
+	<include name="GameDialogLeaderboards">
+		<control type="group">
+			<visible>!Window.IsActive(GameLeaderboardEntries)</visible>
+			<include content="GameLeaderboardFrame">
+				<param name="heading" value="$LOCALIZE[35331]" />
+				<param name="subtitle" value="$INFO[Window.Property(Leaderboards.GameTitle)]" />
+			</include>
+			<include content="GameLeaderboardList">
+				<param name="top" value="152" />
+				<param name="height" value="450" />
+				<param name="rowheight" value="90" />
+				<param name="row" value="GameLeaderboardRow" />
+			</include>
+			<control type="label">
+				<left>76</left>
+				<top>610</top>
+				<width>938</width>
+				<height>40</height>
+				<font>METF_DialogSmall</font>
+				<textcolor>SettingsDetail</textcolor>
+				<align>left</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+				<label>$LOCALIZE[35332]</label>
+				<visible>String.IsEmpty(Window.Property(Leaderboards.Status)) + !RetroPlayer.AchievementsHardcore</visible>
+			</control>
+		</control>
+	</include>
+
+	<variable name="GameLeaderboardMedalColor">
+		<value condition="String.IsEqual(ListItem.Property(Medal),gold)">DialogTextFO</value>
+		<value condition="String.IsEqual(ListItem.Property(Medal),silver)">FFD4DCE6</value>
+		<value condition="String.IsEqual(ListItem.Property(Medal),bronze)">FFDF945A</value>
+	</variable>
+	<variable name="GameLeaderboardPlayer">
+		<value condition="!String.IsEmpty(ListItem.Property(IsPlayer))">[COLOR DialogTextFO]$LOCALIZE[35377][/COLOR] $INFO[ListItem.Label]</value>
+		<value>$INFO[ListItem.Label]</value>
+	</variable>
+	<include name="GameLeaderboardEntryRow">
+		<control type="image">
+			<left>10</left>
+			<top>17</top>
+			<width>24</width>
+			<height>24</height>
+			<texture colordiffuse="$VAR[GameLeaderboardMedalColor]">Star.png</texture>
+			<visible>!String.IsEmpty(ListItem.Property(Medal))</visible>
+		</control>
+		<control type="label">
+			<left>40</left>
+			<top>0</top>
+			<width>96</width>
+			<height>58</height>
+			<font>METF_DialogSmallBold</font>
+			<textcolor>TextNF</textcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Property(RankLabel)]</label>
+		</control>
+		<control type="image">
+			<left>148</left>
+			<top>6</top>
+			<width>46</width>
+			<height>46</height>
+			<aspectratio>keep</aspectratio>
+			<texture background="true" fallback="UnknownUser.png">$INFO[ListItem.Icon]</texture>
+		</control>
+		<control type="label">
+			<left>208</left>
+			<top>0</top>
+			<width>342</width>
+			<height>58</height>
+			<font>METF_DialogSmallBold</font>
+			<textcolor>$PARAM[titlecolor]</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$VAR[GameLeaderboardPlayer]</label>
+		</control>
+		<control type="label">
+			<left>562</left>
+			<top>0</top>
+			<width>230</width>
+			<height>58</height>
+			<font>METF_DialogSmall</font>
+			<textcolor>SettingsDetail</textcolor>
+			<align>right</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Property(DateRelative)]</label>
+		</control>
+		<control type="label">
+			<left>806</left>
+			<top>0</top>
+			<width>272</width>
+			<height>58</height>
+			<font>METF_ContextValue</font>
+			<textcolor>TextNF</textcolor>
+			<align>right</align>
+			<aligny>center</aligny>
+			<scroll>$PARAM[scroll]</scroll>
+			<label>$INFO[ListItem.Label2]</label>
+		</control>
+	</include>
+	<include name="GameDialogLeaderboardEntries">
+		<control type="group">
+			<include content="GameLeaderboardFrame">
+				<param name="heading" value="$INFO[Window.Property(Leaderboards.Title)]" />
+				<param name="subtitle" value="$INFO[Window.Property(Leaderboards.Description)]" />
+			</include>
+			<include content="GameLeaderboardList">
+				<param name="top" value="196" />
+				<param name="height" value="406" />
+				<param name="rowheight" value="58" />
+				<param name="row" value="GameLeaderboardEntryRow" />
+			</include>
+			<control type="group">
+				<visible>String.IsEmpty(Window.Property(Leaderboards.Status))</visible>
+				<control type="label">
+					<left>116</left>
+					<top>152</top>
+					<width>96</width>
+					<height>38</height>
+					<font>METF_DialogSmallBold</font>
+					<textcolor>SettingsTitle</textcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$LOCALIZE[35344]</label>
+				</control>
+				<control type="label">
+					<left>284</left>
+					<top>152</top>
+					<width>342</width>
+					<height>38</height>
+					<font>METF_DialogSmallBold</font>
+					<textcolor>SettingsTitle</textcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$LOCALIZE[14200]</label>
+				</control>
+				<control type="label">
+					<left>638</left>
+					<top>152</top>
+					<width>230</width>
+					<height>38</height>
+					<font>METF_DialogSmallBold</font>
+					<textcolor>SettingsTitle</textcolor>
+					<align>right</align>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$LOCALIZE[35375]</label>
+				</control>
+				<control type="label">
+					<left>882</left>
+					<top>152</top>
+					<width>272</width>
+					<height>38</height>
+					<font>METF_DialogSmallBold</font>
+					<textcolor>SettingsTitle</textcolor>
+					<align>right</align>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$LOCALIZE[35345]</label>
+				</control>
+				<control type="label">
+					<left>76</left>
+					<top>610</top>
+					<width>550</width>
+					<height>40</height>
+					<font>METF_ContextValue</font>
+					<textcolor>SettingsTitle</textcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$LOCALIZE[35374]  •  $INFO[Window.Property(Leaderboards.PlayerBest)]</label>
+					<visible>!String.IsEmpty(Window.Property(Leaderboards.PlayerBest))</visible>
+				</control>
+				<control type="label">
+					<left>638</left>
+					<top>610</top>
+					<width>376</width>
+					<height>40</height>
+					<font>METF_DialogSmall</font>
+					<textcolor>SettingsDetail</textcolor>
+					<align>right</align>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$LOCALIZE[552]  •  $INFO[Container(3).ListItem.Property(Date)]</label>
+					<visible>Control.HasFocus(3) + !String.IsEmpty(Container(3).ListItem.Property(Date))</visible>
+				</control>
+			</control>
+		</control>
+	</include>
+
+	<variable name="GameCheatFileColor">
+		<value condition="String.IsEqual(Window.Property(GameCheats.HasMatch),true)">TextNF</value>
+		<value>TextDisabled</value>
+	</variable>
+	<include name="GameCheatButton">
+		<width>$PARAM[width]</width>
+		<height>54</height>
+		<font>METF_ContextValue</font>
+		<textcolor>TextNF</textcolor>
+		<focusedcolor>DialogTextFO</focusedcolor>
+		<align>$PARAM[align]</align>
+		<aligny>center</aligny>
+		<textoffsetx>14</textoffsetx>
+		<texturefocus>ButtonFO.png</texturefocus>
+		<texturenofocus />
+	</include>
+	<include name="GameDialogCheats">
+		<control type="group">
+			<control type="image">
+				<width>1280</width>
+				<height>720</height>
+				<texture>frames/Menu_Glass2c.png</texture>
+				<colordiffuse>BackgroundColor</colordiffuse>
+			</control>
+			<control type="label" id="1083900">
+				<left>76</left>
+				<top>62</top>
+				<width>1128</width>
+				<height>46</height>
+				<font>METF_TitleTextMedium</font>
+				<textcolor>GlobalHeading</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+			</control>
+			<control type="label" id="1083898">
+				<left>76</left>
+				<top>108</top>
+				<width>1128</width>
+				<height>40</height>
+				<font>METF_ContextValue</font>
+				<textcolor>$VAR[GameCheatFileColor]</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+			</control>
+			<control type="label" id="1083902">
+				<left>76</left>
+				<top>148</top>
+				<width>1128</width>
+				<height>40</height>
+				<font>METF_ContextValue</font>
+				<textcolor>SettingsTitle</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+			</control>
+			<control type="grouplist" id="1083901">
+				<left>76</left>
+				<top>206</top>
+				<width>766</width>
+				<height>432</height>
+				<orientation>vertical</orientation>
+				<scrolltime tween="sine">200</scrolltime>
+				<pagecontrol>1083906</pagecontrol>
+				<onup>1083901</onup>
+				<ondown>1083901</ondown>
+				<onleft>1083908</onleft>
+				<onright>1083906</onright>
+			</control>
+			<!-- Kodi hides these templates and inserts copies into 1083901 starting at 1083909. -->
+			<control type="button" id="1083903">
+				<include content="GameCheatButton">
+					<param name="width" value="766" />
+					<param name="align" value="left" />
+				</include>
+			</control>
+			<control type="radiobutton" id="1083904">
+				<include content="GameCheatButton">
+					<param name="width" value="766" />
+					<param name="align" value="left" />
+				</include>
+				<textwidth>706</textwidth>
+				<radiowidth>34</radiowidth>
+				<radioheight>34</radioheight>
+			</control>
+			<control type="scrollbar" id="1083906">
+				<left>846</left>
+				<top>206</top>
+				<width>24</width>
+				<height>432</height>
+				<orientation>vertical</orientation>
+				<texturesliderbackground />
+				<textureslidernib>ScrollbarVnibFO.png</textureslidernib>
+				<textureslidernibfocus>ScrollbarVnibFO.png</textureslidernibfocus>
+				<showonepage>false</showonepage>
+				<onleft>1083901</onleft>
+				<onright>1083908</onright>
+			</control>
+			<control type="grouplist" id="1083908">
+				<left>882</left>
+				<top>206</top>
+				<width>322</width>
+				<height>116</height>
+				<orientation>vertical</orientation>
+				<itemgap>8</itemgap>
+				<onup>1083908</onup>
+				<ondown>1083908</ondown>
+				<onleft>1083906</onleft>
+				<onright>1083901</onright>
+				<control type="button" id="1083907">
+					<include content="GameCheatButton">
+						<param name="width" value="322" />
+						<param name="align" value="center" />
+					</include>
+				</control>
+				<control type="button" id="1083905">
+					<include content="GameCheatButton">
+						<param name="width" value="322" />
+						<param name="align" value="center" />
+					</include>
+				</control>
+			</control>
+			<control type="textbox" id="1083899">
+				<left>896</left>
+				<top>338</top>
+				<width>294</width>
+				<height>300</height>
+				<font>METF_DialogSmall</font>
+				<textcolor>SettingsDetail</textcolor>
+				<visible>Control.IsVisible(1083907)</visible>
+				<autoscroll time="2500" delay="4000" repeat="5000">true</autoscroll>
+			</control>
+			<!-- Without a match Kodi can still supply a Get more button in the first row. -->
+			<control type="textbox">
+				<left>90</left>
+				<top>280</top>
+				<width>738</width>
+				<height>292</height>
+				<font>METF_ContextValue</font>
+				<textcolor>SettingsDetail</textcolor>
+				<label>$LOCALIZE[35322]</label>
+				<visible>!String.IsEqual(Window.Property(GameCheats.HasMatch),true)</visible>
+				<autoscroll time="2500" delay="4000" repeat="5000">true</autoscroll>
+			</control>
+		</control>
+	</include>
+</includes>

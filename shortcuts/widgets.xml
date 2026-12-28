@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widgets>
+	<widget name="RecentMovies" type="movies" label="$LOCALIZE[20386]" target="video">
+		<path>library://video/movies/recentlyaddedmovies.xml/</path>
+	</widget>
+	<widget name="RecentEpisodes" type="tvshows" label="$LOCALIZE[20387]" target="video">
+		<path>library://video/tvshows/recentlyaddedepisodes.xml/</path>
+	</widget>
+	<widget name="RecentAlbums" type="music" label="$LOCALIZE[359]" target="music">
+		<path>musicdb://recentlyaddedalbums/</path>
+	</widget>
+	<widget name="RecentMusicVideos" type="musicvideos" label="$LOCALIZE[20390]" target="video">
+		<path>library://video/musicvideos/recentlyaddedmusicvideos.xml/</path>
+	</widget>
+	<widget name="Favourites" type="movies" label="$LOCALIZE[1036]" target="videos">
+		<path>favourites://</path>
+	</widget>
+	<!-- The two built-in widgets use the path as a Metropolis include name. -->
+	<widget name="PVRStatusWidget" type="static" label="$LOCALIZE[31611]">
+		<path>Widget_PVRStatus</path>
+	</widget>
+	<widget name="WeatherForecastWidget" type="weather" label="$LOCALIZE[10508]">
+		<path>Widget_WeatherForecast</path>
+	</widget>
+	<group name="video-nodes" label="$ADDON[script.skinshortcuts 32030]">
+		<content source="nodes" target="video" />
+	</group>
+	<group name="music-nodes" label="$ADDON[script.skinshortcuts 32031]">
+		<content source="nodes" target="music" />
+	</group>
+	<group name="video-sources" label="$ADDON[script.skinshortcuts 32069]">
+		<content source="sources" target="video" />
+	</group>
+	<group name="music-sources" label="$ADDON[script.skinshortcuts 32073]">
+		<content source="sources" target="music" />
+	</group>
+	<group name="pictures-sources" label="$ADDON[script.skinshortcuts 32089]">
+		<content source="sources" target="pictures" />
+	</group>
+	<group name="video-playlists" label="$ADDON[script.skinshortcuts 32004]">
+		<content source="playlists" target="video" />
+	</group>
+	<group name="music-playlists" label="$ADDON[script.skinshortcuts 32005]">
+		<content source="playlists" target="music" />
+	</group>
+	<group name="video-addons" label="$ADDON[script.skinshortcuts 32010]">
+		<content source="addons" target="video" />
+	</group>
+	<group name="music-addons" label="$ADDON[script.skinshortcuts 32011]">
+		<content source="addons" target="music" />
+	</group>
+	<group name="pictures-addons" label="$ADDON[script.skinshortcuts 32012]">
+		<content source="addons" target="pictures" />
+	</group>
+</widgets>

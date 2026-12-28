@@ -20,11 +20,13 @@
 				</control>
 				<control type="label" id="500">
 					<description>header middle label</description>
+					<label>$VAR[ShortcutEditorHeading]</label>
 					<include>Global_HeadingLevelVars</include>
 				</control>
 				<control type="label">
 					<description>header right label</description>
-					<label>$INFO[Container(211).ListItem.Label] $INFO[Container(211).ListItem.Label2]</label>
+					<width>370</width>
+					<label>$INFO[Container(211).ListItem.Label]</label>
 					<include>Global_HeadingDetailVars</include>
 				</control>
 			</control>
@@ -98,7 +100,7 @@
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
 							<animation effect="fade" start="100" end="75" time="0" condition="!Control.HasFocus(211)">Conditional</animation>
-							<visible>String.IsEqual(Container(211).ListItem.Property(skinshortcuts-disabled),False)</visible>
+							<visible>String.IsEqual(ListItem.Property(skinshortcuts-disabled),False)</visible>
 						</control>
 						<control type="label">
 							<left>-75</left>
@@ -111,7 +113,7 @@
 							<aligny>center</aligny>
 							<label>(Disabled) $INFO[ListItem.Label]</label>
 							<animation effect="fade" start="100" end="75" time="0" condition="!Control.HasFocus(211)">Conditional</animation>
-							<visible>String.IsEqual(Container(211).ListItem.Property(skinshortcuts-disabled),True)</visible>
+							<visible>String.IsEqual(ListItem.Property(skinshortcuts-disabled),True)</visible>
 						</control>
 					</itemlayout>
 					<focusedlayout width="403" height="38">
@@ -251,7 +253,7 @@
 					<height>156</height>
 					<texture background="true" >list/listfocus.png</texture>
 					<colordiffuse>BackgroundColor</colordiffuse>
-					<visible>String.IsEqual(Window.Property(groupname),mainmenu)</visible>
+					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 				</control>
 				<!-- Icon backdrop (submenu) -->
 				<control type="image" id="912">
@@ -261,7 +263,7 @@
 					<height>156</height>
 					<texture background="true" >list/listfocus.png</texture>
 					<colordiffuse>BackgroundColor</colordiffuse>
-					<visible>!String.IsEqual(Window.Property(groupname),mainmenu)</visible>
+					<visible>!String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 				</control>
 
 				<!-- Right grouplist -->
@@ -289,10 +291,10 @@
 						<align>left</align>
 						<aligny>center</aligny>
 						<label>$ADDON[script.skinshortcuts 32048]</label>
-						<label2>$INFO[Container(211).ListItem.Property(path)]</label2>
+						<label2>$INFO[Container(211).ListItem.Property(action)]</label2>
 					</control>
 					<!-- Choose thumbnail (Home2 icon, submenu icon) -->
-					<control type="button" id="311">
+					<control type="button" id="306">
 						<description>Choose thumbnail Button</description>
 						<left>0</left>
 						<top>0</top>
@@ -302,7 +304,7 @@
 						<textcolor>white</textcolor>
 						<align>left</align>
 						<aligny>top</aligny>
-						<label>$ADDON[script.skinshortcuts 32026]</label>
+						<label>$ADDON[script.skinshortcuts 32173]</label>
 						<label2>$INFO[Container(211).ListItem.Icon]</label2>
 					</control>
 					<!-- Choose background -->
@@ -317,8 +319,8 @@
 						<align>left</align>
 						<aligny>top</aligny>
 						<label>$ADDON[script.skinshortcuts 32045]</label>
-						<label2>$VAR[HomeBackgroundSkinShortcuts]</label2>
-						<visible>String.IsEqual(Window.Property(groupname),mainmenu)</visible>
+						<label2>$INFO[Container(211).ListItem.Property(backgroundLabel)]</label2>
+						<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					</control>
 					<!-- Thumbnail (Home2 icon) -->
 					<control type="image" id="901">
@@ -327,7 +329,7 @@
 						<width>80</width>
 						<height>120</height>
 						<texture background="true" fallback="DefaultShortcut.png">$INFO[Container(211).ListItem.Icon]</texture>
-						<visible>String.IsEqual(Window.Property(groupname),mainmenu)</visible>
+						<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					</control>
 					<!-- Thumbnail (Submenu icon) -->
 					<control type="image" id="902">
@@ -336,7 +338,7 @@
 						<width>120</width>
 						<height>120</height>
 						<texture background="true" fallback="DefaultShortcut.png">$INFO[Container(211).ListItem.Icon]</texture>
-						<visible>!String.IsEqual(Window.Property(groupname),mainmenu)</visible>
+						<visible>!String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					</control>
 					<!-- Background -->
 					<control type="multiimage" id="903">
@@ -347,9 +349,9 @@
 						<timeperimage>5000</timeperimage>
 						<randomize>true</randomize>
 						<fadetime>500</fadetime>
-						<imagepath background="true">$VAR[HomeBackgroundSkinShortcuts]</imagepath>
+						<imagepath background="true">$INFO[Container(211).ListItem.Property(backgroundPath)]</imagepath>
 						<aspectratio>stretch</aspectratio>
-						<visible>String.IsEqual(Window.Property(groupname),mainmenu)</visible>
+						<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					</control>
 					<!-- Thumbnail Label (Home2) -->
 					<control type="label" id="904">
@@ -362,7 +364,7 @@
 						<align>center</align>
 						<aligny>center</aligny>
 						<label>$LOCALIZE[21371]</label>
-						<visible>String.IsEqual(Window.Property(groupname),mainmenu)</visible>
+						<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					</control>
 					<!-- Thumbnail Label (Submenu) -->
 					<control type="label" id="905">
@@ -375,7 +377,7 @@
 						<align>center</align>
 						<aligny>center</aligny>
 						<label>$LOCALIZE[21371]</label>
-						<visible>!String.IsEqual(Window.Property(groupname),mainmenu)</visible>
+						<visible>!String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					</control>
 					<!-- Background Label -->
 					<control type="label" id="906">
@@ -388,7 +390,7 @@
 						<align>center</align>
 						<aligny>center</aligny>
 						<label>$LOCALIZE[19190]</label>
-						<visible>String.IsEqual(Window.Property(groupname),mainmenu)</visible>
+						<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					</control>
 					<!-- Set label -->
 					<control type="button" id="305">
@@ -404,7 +406,7 @@
 						<label2>$INFO[Container(211).ListItem.Label]</label2>
 					</control>
 					<!-- Select widget -->
-					<control type="button" id="312">
+					<control type="button" id="309">
 						<left>0</left>
 						<top>0</top>
 						<width>700</width>
@@ -414,8 +416,8 @@
 						<align>left</align>
 						<aligny>center</aligny>
 						<label>$ADDON[script.skinshortcuts 32044]</label>
-						<label2>$INFO[Container(211).ListItem.Property(widgetName)]</label2>
-						<visible>String.IsEqual(Window.Property(groupname),mainmenu)</visible>
+						<label2>$INFO[Container(211).ListItem.Property(widgetLabel)]</label2>
+						<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					</control>
 					<!-- Custom action -->
 					<control type="button" id="307">
@@ -428,7 +430,6 @@
 						<align>left</align>
 						<aligny>center</aligny>
 						<label>$ADDON[script.skinshortcuts 32027]</label>
-		<!--				<label2>$INFO[Container(211).ListItem.Property(displaypath)]</label2>  -->
 					</control>
 					<!-- Customize Submenu -->
 					<control type="button" id="405">
@@ -441,7 +442,7 @@
 						<align>left</align>
 						<aligny>center</aligny>
 						<label>$ADDON[script.skinshortcuts 32072]</label>
-						<visible>String.IsEqual(Window.Property(groupname),mainmenu)</visible>
+						<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					</control>
 					<control type="image" id="910">
 						<height>8</height>
@@ -460,24 +461,24 @@
 					<itemgap>0</itemgap>
 					<onleft>211</onleft>
 					<onright>noop</onright>
-					<onup>405</onup>
+					<onup>9000</onup>
 					<ondown>401</ondown>
 					<orientation>horizontal</orientation>
 					<!-- Add item -->
 					<control type="button" id="301">
-						<width>220</width>
+						<width>140</width>
 						<height>38</height>
 						<align>center</align>
 						<font>METF_TitleTextMedium</font>
 						<textcolor>white</textcolor>
 						<focusedcolor>white</focusedcolor>
 						<texturefocus border="5">ButtonFO.png</texturefocus>
-						<texturenofocus border="5">ButtonNf.png</texturenofocus>
+						<texturenofocus border="5">ButtonNF.png</texturenofocus>
 						<label>$ADDON[script.skinshortcuts 32000]</label>
 					</control>
 					<!-- OK Button -->
 					<control type="button" id="10">
-						<width>220</width>
+						<width>140</width>
 						<height>38</height>
 						<label>$LOCALIZE[186]</label>
 						<align>center</align>
@@ -485,20 +486,34 @@
 						<textcolor>white</textcolor>
 						<focusedcolor>white</focusedcolor>
 						<texturefocus border="5">ButtonFO.png</texturefocus>
-						<texturenofocus border="5">ButtonNf.png</texturenofocus>
-						<onclick>Close</onclick>
+						<texturenofocus border="5">ButtonNF.png</texturenofocus>
+						<onclick>Action(Back)</onclick>
 					</control>
-					<!-- Reset -->
-					<control type="button" id="308">
+					<!-- Restore deleted item -->
+					<control type="button" id="311">
+						<enable>String.IsEqual(Window.Property(skinshortcuts-hasdeleted),true)</enable>
 						<width>260</width>
 						<height>38</height>
 						<align>center</align>
-						<font>METF_TitleTextMedium</font>
+						<font>METF_SettingsDetail</font>
 						<textcolor>white</textcolor>
 						<focusedcolor>white</focusedcolor>
 						<texturefocus border="5">ButtonFO.png</texturefocus>
-						<texturenofocus border="5">ButtonNf.png</texturenofocus>
-						<label>$ADDON[script.skinshortcuts 32028]</label>
+						<texturenofocus border="5">ButtonNF.png</texturenofocus>
+						<label>$ADDON[script.skinshortcuts 32137]</label>
+					</control>
+					<!-- Reset current item -->
+					<control type="button" id="312">
+						<enable>String.IsEqual(Container(211).ListItem.Property(isResettable),true)</enable>
+						<width>190</width>
+						<height>38</height>
+						<align>center</align>
+						<font>METF_SettingsDetail</font>
+						<textcolor>white</textcolor>
+						<focusedcolor>white</focusedcolor>
+						<texturefocus border="5">ButtonFO.png</texturefocus>
+						<texturenofocus border="5">ButtonNF.png</texturenofocus>
+						<label>$ADDON[script.skinshortcuts 32138]</label>
 					</control>
 				</control>
 

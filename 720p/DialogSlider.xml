@@ -56,7 +56,9 @@
 				<texturefocus></texturefocus>
 				<texturenofocus></texturenofocus>
 				<texturesliderbar>osd/slider_bg2.png</texturesliderbar>
+				<texturesliderbardisabled colordiffuse="40FFFFFF">osd/slider_bg2.png</texturesliderbardisabled>
 				<textureslidernib border="2">osd/slider_nib_nf.png</textureslidernib>
+				<textureslidernibdisabled border="2" colordiffuse="40FFFFFF">osd/slider_nib_nf.png</textureslidernibdisabled>
 				<textureslidernibfocus border="2">osd/slider_nib_fo.png</textureslidernibfocus>
 			</control>
 		</control>

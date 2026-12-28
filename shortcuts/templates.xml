@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+	<template include="widget" menu="mainmenu">
+		<condition>widget = PVRStatusWidget</condition>
+		<controls>
+			<control type="button" id="8002">
+				<left>1</left>
+				<top>1</top>
+				<width>1</width>
+				<height>1</height>
+				<label>-</label>
+				<onleft>9000</onleft>
+				<onright>9000</onright>
+				<onup>9000</onup>
+				<ondown>9000</ondown>
+				<onclick>ActivateWindow(TVTimers)</onclick>
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),$PROPERTY[name])</visible>
+				<visible>PVR.IsRecording | PVR.HasNonRecordingTimer</visible>
+			</control>
+			<control type="grouplist">
+				<visible>[![Skin.HasSetting(Home2) | Skin.HasSetting(Home3)] + !Skin.HasSetting(HideUnfocusedWidgets)] | Control.HasFocus(8002)</visible>
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),$PROPERTY[name])</visible>
+				<include>$PROPERTY[widgetPath]</include>
+			</control>
+		</controls>
+	</template>
+	<template include="widget" menu="mainmenu">
+		<condition>widget = WeatherForecastWidget</condition>
+		<controls>
+			<control type="button" id="8003">
+				<left>1</left>
+				<top>1</top>
+				<width>1</width>
+				<height>1</height>
+				<label>-</label>
+				<onleft>9000</onleft>
+				<onright>9000</onright>
+				<onup>9000</onup>
+				<ondown>9000</ondown>
+				<onclick>ActivateWindow(Weather)</onclick>
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),$PROPERTY[name])</visible>
+			</control>
+			<control type="grouplist">
+				<visible>[![Skin.HasSetting(Home2) | Skin.HasSetting(Home3)] + !Skin.HasSetting(HideUnfocusedWidgets)] | Control.HasFocus(8003)</visible>
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),$PROPERTY[name])</visible>
+				<include>$PROPERTY[widgetPath]</include>
+			</control>
+		</controls>
+	</template>
+	<template include="widget" menu="mainmenu">
+		<condition>widgetPath</condition>
+		<condition>!widget IN PVRStatusWidget,WeatherForecastWidget</condition>
+		<controls>
+			<control type="image">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),$PROPERTY[name])</visible>
+				<include>Animation_CommonFadeNoHide</include>
+				<include>Animation_FadedByMenu</include>
+				<include>Animation_HiddenByInfo</include>
+				<animation effect="fade" start="100" end="0" time="0">Hidden</animation>
+				<animation effect="fade" start="0" end="100" time="200" delay="100">Visible</animation>
+				<posx>265</posx>
+				<posy>560</posy>
+				<width>250</width>
+				<height>140</height>
+				<aspectratio align="right" aligny="center">keep</aspectratio>
+				<bordertexture border="6">frames/thumb_border_round.png</bordertexture>
+				<bordersize>6</bordersize>
+				<texture diffuse="frames/EpisodeMatte.png">$VAR[GlobalWidgetIcon]</texture>
+				<visible>[![Skin.HasSetting(Home2) | Skin.HasSetting(Home3)] + !Skin.HasSetting(HideUnfocusedWidgets)] | Control.HasFocus(8000)</visible>
+			</control>
+			<control type="list" id="8000">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),$PROPERTY[name])</visible>
+				<include>Widget_VerticalList</include>
+				<content target="$PROPERTY[widgetTarget]">$PROPERTY[widgetPath]</content>
+			</control>
+		</controls>
+	</template>
+</templates>

@@ -232,7 +232,7 @@
 				<font>METF_PlotText</font>
 				<textcolor>TextNF</textcolor>
 				<label>$INFO[ListItem.Tagline]</label>
-				<visible>Container.Content(movies) + !String.IsEmpty(ListItem.Tagline) + !Skin.HasSetting(Hide_MovieTagline)</visible>
+				<visible>[Container.Content(movies) | Container.Content(tvshows)] + !String.IsEmpty(ListItem.Tagline) + !Skin.HasSetting(Hide_MovieTagline)</visible>
 			</control>
 		</control>
 		<control type="grouplist">

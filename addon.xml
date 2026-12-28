@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.metropolis" version="4.2.0" name="Metropolis" provider-name="jingai, Stoli, Amra, MacGyver">
+<addon id="skin.metropolis" version="5.0.0" name="Metropolis" provider-name="jingai, Stoli, Amra, MacGyver">
 	<requires>
-		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="script.skinshortcuts" version="2.0.3"/>
+		<import addon="xbmc.gui" version="5.18.0"/>
+		<import addon="script.skinshortcuts" version="3.0.6"/>
 		<!--<import addon="script.tv.show.next.aired" version="6.0.10"/>-->
 		<!--<import addon="script.skin.helper.service" version="1.1.3"/>-->
 		<import addon="script.image.resource.select" version="3.0.2"/>
@@ -37,7 +37,7 @@
 			<screenshot>resources/screenshot08.jpg</screenshot>
 			<screenshot>resources/screenshot09.jpg</screenshot>
 		</assets>
-		<news>[I]4.2.0[/I][CR]- Add Director to DialogVideoInfo.[CR]- Update media flags.[CR]- Update for Kodi 21.</news>
+		<news>[I]5.0.0[/I][CR]- Require Kodi 22 (Piers) and Skin Shortcuts 3.0.6 or later.[CR]- Show movie versions, extras and exact video dimensions in the library.[CR]- Expand audio codec flags, HDR details and playback diagnostics.[CR]- Update TV and radio guides, weather forecasts and subtitle settings.[CR]- Add game filter previews, save selection, achievements and leaderboards.</news>
 		<summary lang="cs_CZ">Mix retro a moderního.</summary>
 		<summary lang="da_DK">En blanding af retro og moderne.</summary>
 		<summary lang="de_DE">Ein Mix aus Retro und Moderne.</summary>

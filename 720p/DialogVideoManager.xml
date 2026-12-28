@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">50</defaultcontrol>
+	<controls>
+		<include>Animation_OpenCloseFade</include>
+		<control type="image">
+			<include>Dimensions_Fullscreen</include>
+			<texture>BlackBG.png</texture>
+		</control>
+		<include>Global_Background</include>
+
+		<!-- Kodi supplies the manager heading and movie title. -->
+		<control type="label" id="2">
+			<posx>30</posx>
+			<posy>10</posy>
+			<width>910</width>
+			<height>30</height>
+			<font>METF_Heading</font>
+			<textcolor>GlobalHeading</textcolor>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label></label>
+		</control>
+
+		<control type="label">
+			<posx>1250</posx>
+			<posy>10</posy>
+			<width>290</width>
+			<height>30</height>
+			<font>METF_Heading</font>
+			<textcolor>GlobalHeading</textcolor>
+			<align>right</align>
+			<aligny>center</aligny>
+			<label>$INFO[Container(50).CurrentItem,$LOCALIZE[31277] ]$INFO[Container(50).NumItems, $LOCALIZE[20163] ]</label>
+			<visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+		</control>
+		<control type="label">
+			<left>365</left>
+			<top>95</top>
+			<width>300</width>
+			<height>27</height>
+			<font>METF_MediaDetails</font>
+			<textcolor>MediaDetailsDuration</textcolor>
+			<aligny>center</aligny>
+			<label>$INFO[Container(50).ListItem.Duration(hh:mm:ss)]</label>
+		</control>
+		<control type="image">
+			<left>360</left>
+			<top>128</top>
+			<width>890</width>
+			<height>3</height>
+			<texture>VideoInfoLine.png</texture>
+			<colordiffuse>LowListDivider</colordiffuse>
+		</control>
+
+		<!-- Kodi handles asset actions and enables them for the selected item. -->
+		<control type="grouplist" id="7001">
+			<posx>30</posx>
+			<posy>140</posy>
+			<width>306</width>
+			<height>385</height>
+			<orientation>vertical</orientation>
+			<align>top</align>
+			<onup>7001</onup>
+			<ondown>7001</ondown>
+			<onleft>noop</onleft>
+			<onright condition="Integer.IsGreater(Container(50).NumItems,0)">50</onright>
+			<control type="button" id="21">
+				<include>VideoManagerAction</include>
+				<label>$LOCALIZE[208]</label>
+			</control>
+			<control type="button" id="22">
+				<include>VideoManagerAction</include>
+				<label>$LOCALIZE[40014]</label>
+				<visible>Window.IsVisible(managevideoversions)</visible>
+			</control>
+			<control type="button" id="23">
+				<include>VideoManagerAction</include>
+				<label>$LOCALIZE[40015]</label>
+				<visible>Window.IsVisible(managevideoextras)</visible>
+			</control>
+			<control type="button" id="27">
+				<include>VideoManagerAction</include>
+				<label>$LOCALIZE[13511]</label>
+			</control>
+			<control type="button" id="24">
+				<include>VideoManagerAction</include>
+				<label>$LOCALIZE[40004]</label>
+				<visible>Window.IsVisible(managevideoversions)</visible>
+			</control>
+			<control type="button" id="28">
+				<include>VideoManagerAction</include>
+				<label>$LOCALIZE[118]</label>
+				<visible>Window.IsVisible(managevideoextras)</visible>
+			</control>
+			<control type="button" id="26">
+				<include>VideoManagerAction</include>
+				<label>$LOCALIZE[15015]</label>
+			</control>
+			<control type="button" id="29">
+				<include>VideoManagerAction</include>
+				<label>$LOCALIZE[40046]</label>
+				<visible>Window.IsVisible(managevideoversions)</visible>
+			</control>
+			<control type="button" id="25">
+				<include>VideoManagerAction</include>
+				<label>$LOCALIZE[40023]</label>
+				<visible>Window.IsVisible(managevideoversions)</visible>
+			</control>
+			<control type="button" id="30">
+				<include>VideoManagerAction</include>
+				<label>$LOCALIZE[15067]</label>
+				<onclick>Close</onclick>
+			</control>
+		</control>
+
+		<!-- Asset artwork -->
+		<control type="group">
+			<posx>360</posx>
+			<posy>140</posy>
+			<width>262</width>
+			<height>385</height>
+			<visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+			<control type="image">
+				<left>14</left>
+				<top>17</top>
+				<width>234</width>
+				<height>351</height>
+				<texture>frames/ClassicFrame_Background.png</texture>
+				<colordiffuse>FrameBackgroundDiffuse</colordiffuse>
+			</control>
+			<control type="image">
+				<left>14</left>
+				<top>17</top>
+				<width>234</width>
+				<height>351</height>
+				<aspectratio>keep</aspectratio>
+				<fadetime>100</fadetime>
+				<texture background="true" fallback="DefaultVideoCover.png">$INFO[Container(50).ListItem.Art(poster)]</texture>
+				<visible>!String.IsEmpty(Container(50).ListItem.Art(poster)) + !String.IsEqual(Container(50).ListItem.Art(poster),-)</visible>
+			</control>
+			<control type="image">
+				<left>14</left>
+				<top>17</top>
+				<width>234</width>
+				<height>351</height>
+				<aspectratio>keep</aspectratio>
+				<fadetime>100</fadetime>
+				<texture background="true" fallback="DefaultVideoCover.png">$INFO[Container(50).ListItem.Icon]</texture>
+				<visible>String.IsEmpty(Container(50).ListItem.Art(poster)) | String.IsEqual(Container(50).ListItem.Art(poster),-)</visible>
+			</control>
+			<control type="image">
+				<width>262</width>
+				<height>385</height>
+				<texture>frames/ClassicFrame_PosterMedium.png</texture>
+			</control>
+		</control>
+
+		<!-- Kodi marks the default version as selected independently of list focus. -->
+		<control type="list" id="50">
+			<posx>640</posx>
+			<posy>140</posy>
+			<width>610</width>
+			<height>385</height>
+			<onup>50</onup>
+			<ondown>50</ondown>
+			<!-- Select the current row before moving to Play, including after paging. -->
+			<onleft>Action(Select)</onleft>
+			<onright>60</onright>
+			<pagecontrol>60</pagecontrol>
+			<scrolltime>120</scrolltime>
+			<itemlayout width="610" height="35">
+				<include>VideoManagerRow</include>
+				<control type="label">
+					<left>44</left>
+					<width>556</width>
+					<height>33</height>
+					<font>METF_TitleText</font>
+					<textcolor>TextNF</textcolor>
+					<selectedcolor>TextFO</selectedcolor>
+					<aligny>center</aligny>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</itemlayout>
+			<focusedlayout width="610" height="35">
+				<control type="image">
+					<width>610</width>
+					<height>33</height>
+					<texture>FocusLine.png</texture>
+					<colordiffuse>FocusBar</colordiffuse>
+					<animation effect="fade" start="100" end="50" condition="!Control.HasFocus(50)">Conditional</animation>
+				</control>
+				<include>VideoManagerRow</include>
+				<control type="label">
+					<left>44</left>
+					<width>556</width>
+					<height>33</height>
+					<font>METF_TitleText</font>
+					<textcolor>FocusBarText</textcolor>
+					<selectedcolor>FocusBarText</selectedcolor>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</focusedlayout>
+		</control>
+		<control type="scrollbar" id="60">
+			<posx>1256</posx>
+			<posy>140</posy>
+			<width>18</width>
+			<height>385</height>
+			<onleft>50</onleft>
+			<onright>noop</onright>
+			<texturesliderbackground></texturesliderbackground>
+			<textureslidernibfocus>ScrollbarVnibFO.png</textureslidernibfocus>
+			<showonepage>false</showonepage>
+			<orientation>vertical</orientation>
+		</control>
+		<control type="label">
+			<posx>640</posx>
+			<posy>310</posy>
+			<width>610</width>
+			<height>44</height>
+			<font>METF_DialogLarge</font>
+			<textcolor>SettingsDetail</textcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<label>$LOCALIZE[2080]</label>
+			<visible>!Integer.IsGreater(Container(50).NumItems,0)</visible>
+		</control>
+		<control type="label">
+			<posx>30</posx>
+			<posy>610</posy>
+			<width>1000</width>
+			<height>40</height>
+			<font>METF_ContextValue</font>
+			<textcolor>SettingsDetail</textcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<scroll>true</scroll>
+			<label>$INFO[Container(50).ListItem.DecodedFileNameAndPath]</label>
+		</control>
+		<include>Global_Weather</include>
+		<include>Global_Time</include>
+		<include condition="Skin.HasSetting(DebugGrid)">Object_DebugGrid</include>
+	</controls>
+</window>
